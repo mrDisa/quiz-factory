@@ -1,7 +1,7 @@
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #183329;
-  background: #f5f6f0;
+  color: #191919;
+  background: #f6f6f3;
 }
 * {
   box-sizing: border-box;
@@ -14,7 +14,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 25px 5%;
-  border-bottom: 1px solid #dde4d5;
+  border-bottom: 1px solid #d8d8d3;
 }
 header b {
   font-size: 28px;
@@ -22,7 +22,7 @@ header b {
 }
 header span {
   font-size: 12px;
-  color: #647365;
+  color: #62625e;
 }
 main {
   max-width: 720px;
@@ -33,7 +33,7 @@ main {
   text-align: center;
 }
 .intro > span {
-  color: #647365;
+  color: #62625e;
   font-size: 13px;
 }
 h1 {
@@ -48,26 +48,26 @@ p {
 }
 .progress {
   margin-top: 30px;
-  color: #647365;
+  color: #62625e;
   font-size: 12px;
 }
 progress {
   width: 100%;
   height: 4px;
-  accent-color: #7d9e3f;
+  accent-color: #cf3026;
 }
 button {
   font: inherit;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 16px 22px;
-  border: 1px solid #d1dbc9;
-  color: #183329;
+  border: 1px solid #d8d8d3;
+  color: #191919;
   background: white;
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #8eac5c;
+  outline: 3px solid #cf3026;
   outline-offset: 4px;
 }
 button:disabled {
@@ -75,7 +75,7 @@ button:disabled {
   cursor: default;
 }
 .primary {
-  background: #183329;
+  background: #191919;
   color: white;
   border: 0;
   margin: 20px 0;
@@ -92,12 +92,12 @@ button:disabled {
   gap: 15px;
 }
 .options button:hover {
-  background: #eaf0da;
+  background: #ecece7;
 }
 .options span {
-  border-radius: 7px;
-  background: #eff3e6;
-  color: #758953;
+  border-radius: 16px;
+  background: #ecece7;
+  color: #62625e;
   width: 28px;
   flex-shrink: 0;
   padding: 5px;
@@ -107,11 +107,11 @@ button:disabled {
 .note {
   font-size: 11px;
   text-align: center;
-  color: #647365;
+  color: #62625e;
 }
 .media {
   text-align: center;
-  background: #e9edde;
+  background: #eaeae5;
   border-radius: 16px;
   padding: 15px;
 }
@@ -121,7 +121,7 @@ button:disabled {
   object-fit: contain;
 }
 a {
-  color: #45672f;
+  color: #191919;
   text-underline-offset: 4px;
   font-size: 12px;
 }
@@ -131,7 +131,7 @@ a {
 }
 .feedback-icon {
   font-size: 45px;
-  background: #e0edb6;
+  background: #f4ded9;
   border-radius: 50%;
   width: 80px;
   height: 80px;
@@ -140,9 +140,9 @@ a {
   margin: auto;
 }
 .evidence {
-  background: #eaf0da;
+  background: #ecece7;
   padding: 22px;
-  border-radius: 14px;
+  border-radius: 16px;
   margin-top: 25px;
 }
 .score {
@@ -151,13 +151,13 @@ a {
 }
 .score small {
   font-size: 32px;
-  color: #7c8e6e;
+  color: #85857e;
 }
 details {
-  border: 1px solid #dae1d1;
+  border: 1px solid #d8d8d3;
   background: white;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: 16px;
   margin: 14px 0;
 }
 summary {
@@ -199,7 +199,7 @@ summary {
   max-width: 720px;
   padding: 0 24px 30px;
   margin: auto;
-  color: #718166;
+  color: #62625e;
 }
 .credits summary {
   font-size: 11px;
@@ -209,4 +209,92 @@ summary {
 }
 .credits a {
   font-size: 11px;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+}
+h1 {
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+  font-size: 42px;
+  font-weight: 600;
+}
+.primary {
+  background: #cf3026;
+}
+.primary:hover {
+  background: #ae241d;
+}
+.options button:hover {
+  border-color: #cf3026;
+  background: #fff8f6;
+}
+.options span {
+  border-radius: 9px;
+}
+.feedback-icon {
+  color: #cf3026;
+  background: transparent;
+  font-size: 60px;
+}
+.score {
+  letter-spacing: -5px;
+}
+.evidence {
+  text-align: left;
+}
+header b {
+  letter-spacing: -1.8px;
+  font-size: 32px;
+}
+header {
+  padding: 25px 5%;
+}
+.options button {
+  min-height: 64px;
+  line-height: 1.5;
+}
+.credits {
+  padding-top: 20px;
+}
+@media (max-width: 450px) {
+  h1 {
+    font-size: 31px;
+  }
+  .options button {
+    font-size: 15px;
+  }
+  .primary {
+    min-height: 48px;
+  }
+  .options {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+header b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header b svg {
+  width: 38px;
+  height: 38px;
+}
+.media {
+  border-radius: 22px;
+}
+.evidence {
+  border-radius: 20px;
+}
+.feedback-icon {
+  background: #f6e7e3;
+  border-radius: 50%;
 }
