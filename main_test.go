@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -289,6 +291,15 @@ func TestExportReadyGameIsStandaloneAndSafe(t *testing.T) {
 	}
 	if !strings.Contains(w.Header().Get("Content-Security-Policy"), "sha256-") {
 		t.Fatal("inline scripts not protected by hashes")
+	}
+	if !strings.Contains(body, "data:font/ttf;base64,") || strings.Contains(body, "/manrope.ttf") {
+		t.Fatal("export font depends on server")
+	}
+	_, styleStart, _ := strings.Cut(body, "<style>")
+	style, _, _ := strings.Cut(styleStart, "</style>")
+	styleHash := sha256.Sum256([]byte(style))
+	if !strings.Contains(w.Header().Get("Content-Security-Policy"), "'sha256-"+base64.StdEncoding.EncodeToString(styleHash[:])+"'") {
+		t.Fatal("exported styles do not match CSP hash after embedding font")
 	}
 	if a.store.state.Adaptation.Count != 0 || len(a.store.state.Sessions) != 0 {
 		t.Fatal("export modified learning or sessions")
