@@ -2685,3 +2685,320 @@ dialog p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Choosing a game and editing its source are separate actions. */
+.browse-explainer {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 10px 0 0;
+  max-width: 440px;
+}
+.games-head {
+  padding-top: 25px;
+}
+.games-head .page-head {
+  padding: 25px 0 32px;
+}
+.games-head .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+}
+.games-head h1 {
+  font-size: 40px;
+}
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.game-card {
+  --card-color: var(--lilac);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  background: var(--card-color);
+  border-radius: 24px;
+}
+.game-card.palette-1 {
+  --card-color: var(--mint);
+}
+.game-card.palette-2 {
+  --card-color: var(--peach);
+}
+.game-card.palette-3 {
+  --card-color: #f4e7b8;
+}
+.game-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.game-format {
+  font-size: 10px;
+  font-weight: 700;
+}
+.game-card .badge {
+  background: #ffffffa6;
+}
+.game-card h2 {
+  font-size: 28px;
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+.game-card > p {
+  font-size: 12px;
+  color: #625b76;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.game-length {
+  font-size: 10px;
+  color: #625b76;
+  margin-top: auto;
+}
+.game-card-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.game-card-actions .button {
+  font-size: 10px;
+  padding: 11px 14px;
+  min-height: 44px;
+}
+.game-card-actions .button.primary {
+  flex: 1;
+  gap: 12px;
+}
+.game-card-actions .button.secondary {
+  background: #ffffffa6;
+  border-color: #ffffffa6;
+}
+.game-note {
+  font-size: 9px;
+  color: #625b76;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+.brand-mark {
+  display: none;
+}
+/* Motion follows actions, never keystrokes. All updates remain synchronous. */
+button {
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.button.primary:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: none;
+}
+.hero-featured:active {
+  transform: rotate(-2deg) scale(0.98);
+}
+.topic-card:active,
+.pack-card:active {
+  transform: translateY(0) scale(0.98);
+}
+.text-button:hover {
+  color: var(--accent);
+}
+.topic-filters button:active {
+  transform: scale(0.94);
+}
+.play-options button:active:not(:disabled) {
+  transform: translateY(2px) scale(0.99);
+  border-bottom-width: 1px;
+}
+.app-header nav button.active {
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+#app[data-motion="page"] .topic-hero,
+#app[data-motion="page"] .browse-section,
+#app[data-motion="page"] .page-head,
+#app[data-motion="page"] .games-head,
+#app[data-motion="page"] .games-grid,
+#app[data-motion="page"] .pack-grid,
+#app[data-motion="page"] .editor-layout,
+#app[data-motion="page"] .metrics,
+#app[data-motion="page"] .results-section,
+#app[data-motion="page"] .player-main {
+  animation: page-arrive 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+#app[data-motion="filter"] .topic-card {
+  animation: card-arrive 0.22s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+#app[data-motion="filter"] .topic-card:nth-child(2) {
+  animation-delay: 25ms;
+}
+#app[data-motion="filter"] .topic-card:nth-child(3) {
+  animation-delay: 50ms;
+}
+#app[data-motion="filter"] .topic-card:nth-child(n + 4) {
+  animation-delay: 75ms;
+}
+#app[data-motion="quiz"] .editor-layout,
+#app[data-motion="quiz"] .editor-toolbar {
+  animation: panel-arrive 0.22s ease-out both;
+}
+#app[data-motion="question"] .edit-panel {
+  animation: panel-arrive 0.2s ease-out both;
+}
+#app[data-motion="source"] .desktop-source {
+  animation: panel-arrive 0.2s ease-out both;
+}
+#app[data-motion="play"] .player-main {
+  animation: round-arrive 0.24s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+.feedback-icon,
+.result-complete {
+  animation: answer-arrive 0.35s cubic-bezier(0.2, 0.85, 0.3, 1.2) both;
+}
+dialog[open] {
+  animation: dialog-arrive 0.22s ease-out both;
+}
+dialog[open]::backdrop {
+  animation: veil-arrive 0.2s ease-out both;
+}
+.loading-overlay {
+  animation: veil-arrive 0.15s ease-out 0.12s both;
+}
+#operation-error {
+  animation: panel-arrive 0.2s ease-out both;
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes card-arrive {
+  from {
+    opacity: 0.3;
+    transform: translateY(7px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes panel-arrive {
+  from {
+    opacity: 0.35;
+    transform: translateX(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes round-arrive {
+  from {
+    opacity: 0.3;
+    transform: translateY(7px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes answer-arrive {
+  from {
+    opacity: 0.3;
+    transform: rotate(-12deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+@keyframes dialog-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes veil-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 1099px) {
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .game-card {
+    padding: 22px;
+  }
+}
+@media (max-width: 699px) {
+  .games-head {
+    padding-top: 20px;
+  }
+  .games-head h1 {
+    font-size: 32px;
+  }
+  .games-head .page-head {
+    padding: 22px 0 25px;
+  }
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .game-card h2 {
+    font-size: 27px;
+  }
+  .game-card-heading {
+    margin-bottom: 25px;
+  }
+  .game-card-actions .button {
+    font-size: 11px;
+  }
+  .game-note {
+    font-size: 10px;
+  }
+  .browse-explainer {
+    font-size: 10px;
+    max-width: 280px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active:not(:disabled),
+  .button.primary:active:not(:disabled),
+  .hero-featured:active,
+  .topic-card:active,
+  .pack-card:active,
+  .play-options button:active:not(:disabled) {
+    transform: none !important;
+  }
+}

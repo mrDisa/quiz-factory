@@ -409,3 +409,57 @@ details p {
     transition: none !important;
   }
 }
+button {
+  transition:
+    transform 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+#game > .intro,
+#game > .feedback,
+#game > .options {
+  animation: round-arrive 0.24s ease-out both;
+}
+.feedback-icon {
+  animation: answer-arrive 0.35s cubic-bezier(0.2, 0.85, 0.3, 1.2) both;
+}
+@keyframes round-arrive {
+  from {
+    opacity: 0.3;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes answer-arrive {
+  from {
+    opacity: 0.3;
+    transform: rotate(-12deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:active:not(:disabled) {
+    transform: none !important;
+  }
+}
