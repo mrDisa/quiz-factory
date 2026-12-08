@@ -20,7 +20,7 @@ for line in open(sys.argv[1]):
  if not started:continue
  if role=='user' and ('environment_context' in text or 'send_user_message' in text):continue
  if role=='assistant' and text.startswith('::browser-complete'):continue
- text=re.sub(r'/Users/[^\s"<>]+','[локальный путь]',text)
+ text=re.sub(r'/(?:Users|var/folders|private/var)/[^\s"<>]+','[локальный путь]',text)
  if text.strip():parts.append(f"\n## {len(parts)}. {'Пользователь' if role=='user' else 'Codex'}\n\n{text}\n")
 (root/'docs/AI_HISTORY.md').write_text('\n'.join(parts))
 print('Exported',len(parts)-1,'visible messages')
@@ -40,7 +40,7 @@ for line in open(sys.argv[1]):
    if commands:
     code='\n\n'.join(json.loads(c) for c in commands)
    code=code.replace('/Users/disa/Documents/Codex/2026-12-07/new-chat','[workspace]')
-   code=re.sub(r'/Users/disa/[^\s\"<>]+','[локальный путь]',code)
+   code=re.sub(r'/(?:Users/disa|var/folders|private/var)/[^\s\"<>]+','[локальный путь]',code)
    blocks.append(f"\n## {len(blocks)}. Создание или правка файлов\n\n````sh\n{code}\n````\n")
 (root/'docs/AI_IMPLEMENTATION_LOG.md').write_text('\n'.join(blocks))
 print('Exported',len(blocks)-1,'implementation calls')

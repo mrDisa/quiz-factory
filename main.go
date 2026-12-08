@@ -11,6 +11,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"sort"
 	"strings"
 	"time"
 )
@@ -47,14 +48,31 @@ func decode(w http.ResponseWriter, r *http.Request, v any) error {
 }
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/quizzes/{id}/export", a.exportQuiz)
+	mux.HandleFunc("GET /api/quizzes/{id}/preview", a.previewQuiz)
 	mux.HandleFunc("GET /api/state", func(w http.ResponseWriter, r *http.Request) {
 		a.store.mu.Lock()
 		defer a.store.mu.Unlock()
+		results := []map[string]any{}
+		for _, session := range a.store.state.Sessions {
+			if !session.Finished {
+				continue
+			}
+			score := 0
+			for _, answer := range session.Answers {
+				if answer.Correct {
+					score++
+				}
+			}
+			results = append(results, map[string]any{"id": session.ID, "title": session.Title, "score": score, "total": len(session.Answers)})
+		}
+		sort.Slice(results, func(i, j int) bool { return results[i]["id"].(string) > results[j]["id"].(string) })
 		respond(w, 200, struct {
-			Topics     []Topic    `json:"topics"`
-			Packs      []Pack     `json:"packs"`
-			Adaptation Adaptation `json:"adaptation"`
-		}{a.store.state.Topics, a.store.state.Packs, a.store.state.Adaptation})
+			Topics     []Topic          `json:"topics"`
+			Packs      []Pack           `json:"packs"`
+			Adaptation Adaptation       `json:"adaptation"`
+			Results    []map[string]any `json:"results"`
+		}{a.store.state.Topics, a.store.state.Packs, a.store.state.Adaptation, results})
 	})
 	mux.HandleFunc("POST /api/topics/refresh", func(w http.ResponseWriter, r *http.Request) {
 		var in struct {
@@ -345,7 +363,7 @@ func (a *App) sessionView(w http.ResponseWriter, id string) {
 			}
 		}
 	}
-	respond(w, 200, map[string]any{"id": s.ID, "title": s.Title, "version": s.Version, "finished": s.Finished, "score": score, "total": 4, "current": current, "answers": answers, "ability": a.store.state.Adaptation.Ability, "target": target(a.store.state.Adaptation.Ability)})
+	respond(w, 200, map[string]any{"id": s.ID, "quizId": s.QuizID, "title": s.Title, "version": s.Version, "finished": s.Finished, "score": score, "total": 4, "current": current, "answers": answers, "ability": a.store.state.Adaptation.Ability, "target": target(a.store.state.Adaptation.Ability)})
 }
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8080", "listen address")

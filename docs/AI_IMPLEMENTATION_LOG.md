@@ -795,3 +795,18 @@ for p in files:
 print('Sensitive-content scan:',findings)
 PY
 ````
+
+
+## 14. Создание или правка файлов
+
+````sh
+python3 - <<'PY'
+from pathlib import Path
+p=Path('docs/SUBMISSION.md');s=p.read_text().replace('Ссылку на репозиторий добавить после публикации. Форму работодателя автоматически не отправляли.','Репозиторий: https://github.com/mrDisa/quiz-factory\n\nФорму работодателя автоматически не отправляли.');p.write_text(s)
+PY
+node --check web/app.js
+GOCACHE=/tmp/quiz-go-cache go test -race ./... && GOCACHE=/tmp/quiz-go-cache go vet ./...
+git add web docs/SUBMISSION.md
+git commit -m 'Format frontend sources and add submission repository link'
+git push
+````

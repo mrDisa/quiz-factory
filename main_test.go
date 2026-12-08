@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 )
@@ -260,5 +261,42 @@ func TestThumbnailSourcePointsToOriginalFile(t *testing.T) {
 	s.OriginalImage.Source = "https://upload.wikimedia.org/wikipedia/en/2/2e/Poster.jpg"
 	if got := imagePage(s); got != "https://en.wikipedia.org/wiki/File:Poster.jpg" {
 		t.Fatal("local Wikipedia image attributed to Commons", got)
+	}
+}
+
+func TestExportReadyGameIsStandaloneAndSafe(t *testing.T) {
+	a, _ := setup(t)
+	p := generateFixture(t, a)
+	q := p.Quizzes[3]
+	handler := a.routes()
+	for _, path := range []string{"export", "preview"} {
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, httptest.NewRequest("GET", "/api/quizzes/"+q.ID+"/"+path, nil))
+		if w.Code < 400 {
+			t.Fatal("draft shared without review")
+		}
+	}
+	request(t, a, "POST", "/api/quizzes/"+q.ID+"/ready", nil)
+	preview := request(t, a, "GET", "/api/quizzes/"+q.ID+"/preview", nil)
+	if _, ok := preview["correct"]; ok {
+		t.Fatal("preview exposes answer")
+	}
+	w := httptest.NewRecorder()
+	handler.ServeHTTP(w, httptest.NewRequest("GET", "/api/quizzes/"+q.ID+"/export", nil))
+	body := w.Body.String()
+	if w.Code != 200 || !strings.Contains(body, "data:image/jpeg;base64,") || !strings.Contains(body, "quiz-data") {
+		t.Fatal("export missing embedded content")
+	}
+	if !strings.Contains(w.Header().Get("Content-Security-Policy"), "sha256-") {
+		t.Fatal("inline scripts not protected by hashes")
+	}
+	if a.store.state.Adaptation.Count != 0 || len(a.store.state.Sessions) != 0 {
+		t.Fatal("export modified learning or sessions")
+	}
+	a.store.state.Packs[0].Quizzes[3].Questions[0].Prompt = "</script><script>alert('x')</script>"
+	w = httptest.NewRecorder()
+	handler.ServeHTTP(w, httptest.NewRequest("GET", "/api/quizzes/"+q.ID+"/export", nil))
+	if strings.Contains(w.Body.String(), "</script><script>alert") {
+		t.Fatal("HTML injection in export")
 	}
 }
