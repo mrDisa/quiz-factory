@@ -1,0 +1,149 @@
+[
+  {
+    "type": "standard",
+    "title": "Amanda Seyfried",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Amanda Seyfried</span></span>",
+    "namespace": {
+      "id": 0,
+      "text": ""
+    },
+    "wikibase_item": "Q189226",
+    "titles": {
+      "canonical": "Amanda_Seyfried",
+      "normalized": "Amanda Seyfried",
+      "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Amanda Seyfried</span></span>"
+    },
+    "pageid": 1020882,
+    "thumbnail": {
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Amanda_Seyfried_at_the_83rd_Venice_International_Film_Festival.jpg/330px-Amanda_Seyfried_at_the_83rd_Venice_International_Film_Festival.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "width": 330,
+      "height": 523
+    },
+    "originalimage": {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Amanda_Seyfried_at_the_83rd_Venice_International_Film_Festival.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "width": 1573,
+      "height": 2494
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1390243908",
+    "tid": "5998a2ea-f2df-11f1-971c-aef108a5566c",
+    "timestamp": "2026-12-08T08:14:12Z",
+    "description": "American actress (born 1985)",
+    "description_source": "local",
+    "content_urls": {
+      "desktop": {
+        "page": "https://en.wikipedia.org/wiki/Amanda_Seyfried",
+        "revisions": "https://en.wikipedia.org/wiki/Amanda_Seyfried?action=history",
+        "edit": "https://en.wikipedia.org/wiki/Amanda_Seyfried?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Amanda_Seyfried"
+      },
+      "mobile": {
+        "page": "https://en.wikipedia.org/wiki/Amanda_Seyfried",
+        "revisions": "https://en.wikipedia.org/wiki/Special:History/Amanda_Seyfried",
+        "edit": "https://en.wikipedia.org/wiki/Amanda_Seyfried?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Amanda_Seyfried"
+      }
+    },
+    "extract": "Amanda Michelle Seyfried is an American actress and singer. Her accolades include a Golden Globe Award and a Primetime Emmy Award, as well as a nomination for an Academy Award. Named one of the 100 most influential people in the world by Time in 2022, her films as a leading actress have grossed over $2.4 billion worldwide.",
+    "extract_html": "<p><b>Amanda Michelle Seyfried</b> is an American actress and singer. Her accolades include a Golden Globe Award and a Primetime Emmy Award, as well as a nomination for an Academy Award. Named one of the 100 most influential people in the world by <i>Time</i> in 2022, her films as a leading actress have grossed over $2.4 billion worldwide.</p>"
+  },
+  {
+    "type": "standard",
+    "title": "Michael Caine",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Michael Caine</span></span>",
+    "namespace": {
+      "id": 0,
+      "text": ""
+    },
+    "wikibase_item": "Q123351",
+    "titles": {
+      "canonical": "Michael_Caine",
+      "normalized": "Michael Caine",
+      "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Michael Caine</span></span>"
+    },
+    "pageid": 61479,
+    "thumbnail": {
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-330px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "width": 330,
+      "height": 440
+    },
+    "originalimage": {
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Michael_Caine_1967_further_crop.tif/lossless-page1-1280px-Michael_Caine_1967_further_crop.tif.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "width": 1524,
+      "height": 2030
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1390247756",
+    "tid": "06c2eb19-f2e7-11f1-b362-b53c24fd63e4",
+    "timestamp": "2026-12-08T09:09:09Z",
+    "description": "English actor (1933–2026)",
+    "description_source": "local",
+    "content_urls": {
+      "desktop": {
+        "page": "https://en.wikipedia.org/wiki/Michael_Caine",
+        "revisions": "https://en.wikipedia.org/wiki/Michael_Caine?action=history",
+        "edit": "https://en.wikipedia.org/wiki/Michael_Caine?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Michael_Caine"
+      },
+      "mobile": {
+        "page": "https://en.wikipedia.org/wiki/Michael_Caine",
+        "revisions": "https://en.wikipedia.org/wiki/Special:History/Michael_Caine",
+        "edit": "https://en.wikipedia.org/wiki/Michael_Caine?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Michael_Caine"
+      }
+    },
+    "extract": "Sir Michael Caine was an English actor. Known for his distinctive leading man roles, he acted in more than 130 films over a career that spanned nine decades and was a major figure in British culture. His accolades include two Academy Awards, an Actor Award, two BAFTA Awards and three Golden Globe Awards as well as nominations for three Emmy Awards. Caine was honoured with the BFI Fellowship in 1996 and the BAFTA Fellowship, and was knighted by Queen Elizabeth II in 2000.",
+    "extract_html": "<p><b>Sir Michael Caine</b> was an English actor. Known for his distinctive leading man roles, he acted in more than 130 films over a career that spanned nine decades and was a major figure in British culture. His accolades include two Academy Awards, an Actor Award, two BAFTA Awards and three Golden Globe Awards as well as nominations for three Emmy Awards. Caine was honoured with the BFI Fellowship in 1996 and the BAFTA Fellowship, and was knighted by Queen Elizabeth II in 2000.</p>"
+  },
+  {
+    "type": "standard",
+    "title": "Ansel Adams",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Ansel Adams</span></span>",
+    "namespace": {
+      "id": 0,
+      "text": ""
+    },
+    "wikibase_item": "Q60809",
+    "titles": {
+      "canonical": "Ansel_Adams",
+      "normalized": "Ansel Adams",
+      "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Ansel Adams</span></span>"
+    },
+    "pageid": 84317,
+    "thumbnail": {
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Ansel_Adams_and_camera.jpg/330px-Ansel_Adams_and_camera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "width": 330,
+      "height": 417
+    },
+    "originalimage": {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ansel_Adams_and_camera.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "width": 3003,
+      "height": 3799
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1389660219",
+    "tid": "14564676-f03f-11f1-8377-e1026b8c0f8b",
+    "timestamp": "2026-12-05T00:01:54Z",
+    "description": "American photographer and environmentalist (1902–1984)",
+    "description_source": "local",
+    "content_urls": {
+      "desktop": {
+        "page": "https://en.wikipedia.org/wiki/Ansel_Adams",
+        "revisions": "https://en.wikipedia.org/wiki/Ansel_Adams?action=history",
+        "edit": "https://en.wikipedia.org/wiki/Ansel_Adams?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Ansel_Adams"
+      },
+      "mobile": {
+        "page": "https://en.wikipedia.org/wiki/Ansel_Adams",
+        "revisions": "https://en.wikipedia.org/wiki/Special:History/Ansel_Adams",
+        "edit": "https://en.wikipedia.org/wiki/Ansel_Adams?action=edit",
+        "talk": "https://en.wikipedia.org/wiki/Talk:Ansel_Adams"
+      }
+    },
+    "extract": "Ansel Easton Adams was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West. He helped found Group f/64, an association of photographers advocating \"pure\" photography which favored sharp focus and the use of the full tonal range of a photograph. He and Fred Archer developed a system of image-making called the Zone System, a method of achieving a desired final print through a technical understanding of how the tonal range of an image is the result of choices made in exposure, negative development, and printing.",
+    "extract_html": "<p><b>Ansel Easton Adams</b> was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West. He helped found Group f/64, an association of photographers advocating \"pure\" photography which favored sharp focus and the use of the full tonal range of a photograph. He and Fred Archer developed a system of image-making called the Zone System, a method of achieving a desired final print through a technical understanding of how the tonal range of an image is the result of choices made in exposure, negative development, and printing.</p>"
+  }
+]
