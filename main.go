@@ -48,6 +48,7 @@ func decode(w http.ResponseWriter, r *http.Request, v any) error {
 }
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
+	a.challengeRoutes(mux)
 	mux.HandleFunc("GET /api/catalog", func(w http.ResponseWriter, r *http.Request) {
 		v, err := catalogSummary()
 		if err != nil {
@@ -73,7 +74,7 @@ func (a *App) routes() http.Handler {
 		var id string
 		err := a.store.transaction(func(st *State) error {
 			s := st.Sessions[r.PathValue("id")]
-			if s == nil || !s.Finished {
+			if s == nil || !s.Finished || s.Mode == "duel" {
 				return errors.New("сначала завершите игру")
 			}
 			var err error
@@ -330,8 +331,10 @@ func (a *App) routes() http.Handler {
 			}
 			correct := in.Choice == q.Correct
 			s.Answers = append(s.Answers, Answer{q.ID, in.Choice, correct})
-			recordMistake(st, s, q, correct)
-			if s.Mode != "review" {
+			if s.Mode != "duel" {
+				recordMistake(st, s, q, correct)
+			}
+			if s.Mode != "review" && s.Mode != "duel" {
 				before := st.Adaptation.Ability
 				signal := 0.
 				if correct {
@@ -347,7 +350,11 @@ func (a *App) routes() http.Handler {
 			if len(s.Answers) >= sessionGoal(s) {
 				s.Finished = true
 			} else {
-				s.Order = append(s.Order, chooseNext(s, st.Adaptation.Ability))
+				if s.Mode == "duel" {
+					s.Order = append(s.Order, s.Bank[len(s.Answers)].ID)
+				} else {
+					s.Order = append(s.Order, chooseNext(s, st.Adaptation.Ability))
+				}
 			}
 			return nil
 		})
@@ -413,7 +420,11 @@ func (a *App) sessionView(w http.ResponseWriter, id string) {
 			}
 		}
 	}
-	respond(w, 200, map[string]any{"id": s.ID, "quizId": s.QuizID, "title": s.Title, "version": s.Version, "finished": s.Finished, "score": score, "total": sessionGoal(s), "mode": s.Mode, "parentId": s.ParentID, "current": current, "answers": answers, "ability": a.store.state.Adaptation.Ability, "target": target(a.store.state.Adaptation.Ability)})
+	var duel any
+	if c := a.store.state.Challenges[s.ChallengeID]; c != nil {
+		duel = challengeSummary(c, s.Finished)
+	}
+	respond(w, 200, map[string]any{"duel": duel, "id": s.ID, "quizId": s.QuizID, "title": s.Title, "version": s.Version, "finished": s.Finished, "score": score, "total": sessionGoal(s), "mode": s.Mode, "parentId": s.ParentID, "current": current, "answers": answers, "ability": a.store.state.Adaptation.Ability, "target": target(a.store.state.Adaptation.Ability)})
 }
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8080", "listen address")

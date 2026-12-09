@@ -122,5 +122,48 @@
     footer.innerHTML = `<details><summary>Источники фотографий</summary>${data.credits.map((c) => `<p>${esc(c.title)} · ${esc(c.author)} · ${c.licenseURL ? `<a href="${esc(c.licenseURL)}" target="_blank" rel="noopener noreferrer">${esc(c.license)}</a>` : esc(c.license)} · <a href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">Оригинал</a></p>`).join("")}</details>`;
     document.body.append(footer);
   }
-  next();
+  function portableDuel() {
+    const c = data.duel,
+      total = bank.length;
+    function intro() {
+      root.innerHTML = `<div class="intro"><span>Тебе бросили вызов · ${esc(data.topic)}</span><h1>${c.score === total ? "Сможешь повторить?" : "Сможешь лучше?"}</h1><div class="duel-benchmark"><span>Результат автора</span><strong>${c.score}<small> / ${total}</small></strong></div><p>Те же вопросы, в том же порядке. Один балл за верный ответ. После игры — сравнение ответов.</p><button id="duel-start" class="primary">Принять вызов →</button><p class="note">Файл работает без сервера. Результат никуда не отправляется.</p></div>`;
+      document.getElementById("duel-start").onclick = round;
+    }
+    function round() {
+      if (answers.length === total) {
+        finish();
+        return;
+      }
+      const q = bank[answers.length];
+      root.innerHTML = `<div class="intro"><span>Дуэль · твой счёт ${answers.filter((a) => a.correct).length} · автор ${c.score}</span><p class="progress">Вопрос ${answers.length + 1} / ${total}</p><progress max="${total}" value="${answers.length}"></progress><h1>${esc(q.prompt)}</h1></div>${q.image ? `<div class="media"><img id="duel-picture" src="${esc(q.image)}" alt="Изображение к вопросу"><p id="duel-image-error" hidden>Изображение не загрузилось. Проверьте подключение и откройте файл заново.</p></div>` : ""}<div class="options">${q.options.map((o, i) => `<button data-duel-answer="${i}" ${q.image ? "disabled" : ""}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`).join("")}</div>`;
+      const buttons = root.querySelectorAll("[data-duel-answer]");
+      buttons.forEach(
+        (b) =>
+          (b.onclick = () => {
+            const choice = Number(b.dataset.duelAnswer),
+              correct = choice === q.correct;
+            answers.push({ q, choice, correct });
+            root.innerHTML = `<div class="feedback"><span class="feedback-icon">${correct ? "✓" : "×"}</span><h1>${correct ? "Есть балл." : "Теперь знаешь."}</h1><p>Верный ответ: <strong>${esc(q.options[q.correct])}</strong></p><div class="evidence"><p>${esc(q.evidence.property)}: ${esc(q.evidence.value)}</p>${source(q)}</div><button id="duel-next" class="primary">${answers.length === total ? "Сравнить результаты" : "Продолжить"} →</button></div>`;
+            document.getElementById("duel-next").onclick = round;
+          }),
+      );
+      const image = document.getElementById("duel-picture");
+      if (image) {
+        const enable = () => buttons.forEach((b) => (b.disabled = false));
+        image.onload = enable;
+        image.onerror = () => {
+          image.hidden = true;
+          document.getElementById("duel-image-error").hidden = false;
+        };
+        if (image.complete && image.naturalWidth > 0) enable();
+      }
+    }
+    function finish() {
+      const score = answers.filter((a) => a.correct).length;
+      root.innerHTML = `<div class="intro"><span>Дуэль завершена</span><h1>${score > c.score ? "Этот раунд за тобой." : score === c.score ? "Ничья. Достойно." : "В этот раз — за другом."}</h1><div class="duel-benchmark duel-final"><div><span>ТЫ</span><strong>${score}</strong></div><span>:</span><div><span>АВТОР</span><strong>${c.score}</strong></div></div><h2>Где решился раунд</h2></div><section>${answers.map((a, i) => `<details><summary>${esc(a.q.prompt)}<span class="duel-compare">Ты ${a.correct ? "✓" : "×"} · Автор ${c.rounds[i] ? "✓" : "×"}</span></summary><p>Твой ответ: ${esc(a.q.options[a.choice])}</p><p>Верный: <b>${esc(a.q.options[a.q.correct])}</b></p>${source(a.q)}</details>`).join("")}</section><p class="note">Сравнение с сохранённым раундом автора. Общего рейтинга нет.</p>`;
+    }
+    intro();
+  }
+  if (data.duel) portableDuel();
+  else next();
 })();

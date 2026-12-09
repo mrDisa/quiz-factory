@@ -583,3 +583,44 @@ header > span {
 ::view-transition {
   pointer-events: none;
 }
+
+.duel-benchmark {
+  background: var(--yellow);
+  color: #192a40;
+  padding: 24px;
+  border-radius: 18px;
+  margin: 24px 0;
+}
+.duel-benchmark > span,
+.duel-benchmark div > span {
+  display: block;
+  font-size: 12px;
+}
+.duel-benchmark strong {
+  display: block;
+  font-size: 82px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.duel-benchmark small {
+  font-size: 30px;
+  font-weight: 500;
+  opacity: 0.65;
+}
+.duel-final {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  text-align: center;
+}
+.duel-final > span {
+  font-size: 32px;
+}
+.duel-compare {
+  display: block;
+  font-size: 11px;
+  margin-top: 8px;
+  color: var(--muted);
+}

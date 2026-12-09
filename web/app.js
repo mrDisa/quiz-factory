@@ -66,7 +66,7 @@ async function api(path, method = "GET", data) {
     );
   if (!r.ok)
     throw new Error(
-      `${x.stage ? ({ sources: "Источники", generation: "Генерация", editing: "Редактирование", save: "Сохранение", answer: "Ответ" }[x.stage] || x.stage) + ": " : ""}${x.error || "Ошибка запроса"}`,
+      `${x.stage ? ({ sources: "Источники", generation: "Генерация", editing: "Редактирование", save: "Сохранение", answer: "Ответ", duel: "Дуэль" }[x.stage] || x.stage) + ": " : ""}${x.error || "Ошибка запроса"}`,
     );
   return x;
 }
@@ -176,7 +176,7 @@ function shell(content) {
     )
     .join(
       "",
-    )}</nav><div class="header-actions">${window.quizliTheme.button()}<a class="header-about" href="https://github.com/mrDisa/quiz-factory" target="_blank" rel="noopener noreferrer">О проекте ↗</a></div></header><main id="main-content" class="app-main" tabindex="-1"><div class="context-bar ${["catalog", "topics"].includes(view) ? "home-context" : ""}"><span>${esc({ catalog: "Готовые викторины", topics: "Темы для новой игры", library: "Ваша коллекция", games: "Викторины набора", studio: "Редактор викторины", adaptation: "Результаты игр" }[view] || "Темы")}</span>${view === "studio" ? saveIndicator() : '<span class="context-note">Викторины на интересные темы</span>'}</div>${content}<footer class="app-footer"><a class="brand" href="#catalog">${brand()}</a><span>От интересной темы — к готовой игре.</span><a href="https://github.com/mrDisa/quiz-factory#readme" target="_blank" rel="noopener noreferrer">Как это работает ↗</a></footer></main>`;
+    )}</nav><div class="header-actions">${window.quizliTheme.button()}<a class="header-about" href="https://github.com/mrDisa/quiz-factory" target="_blank" rel="noopener noreferrer">О проекте ↗</a></div></header><main id="main-content" class="app-main" tabindex="-1"><div class="context-bar ${["catalog", "topics"].includes(view) ? "home-context" : ""}"><span>${esc({ catalog: "Готовые викторины", topics: "Темы для новой игры", library: "Ваша коллекция", games: "Викторины набора", studio: "Редактор викторины", adaptation: "Результаты игр" }[view] || "Темы")}</span>${view === "studio" ? saveIndicator() : '<span class="context-note">Викторины на интересные темы</span>'}</div>${content}<footer class="app-footer"><a class="brand" href="#catalog">${brand()}</a><span>Соло или один на один.</span><a href="https://github.com/mrDisa/quiz-factory#readme" target="_blank" rel="noopener noreferrer">Как это работает ↗</a></footer></main>`;
 }
 function topicSource(t) {
   if (!t)
@@ -232,7 +232,9 @@ function quickGame() {
       )
         candidates.push({ p, q });
     }
-  const results = (state.results || []).filter((r) => r.mode !== "review"),
+  const results = (state.results || []).filter(
+      (r) => r.mode !== "review" && r.mode !== "duel",
+    ),
     played = new Set(results.map((r) => quizSignature(r.quizId))),
     last = results[0] ? quizSignature(results[0].quizId) : "";
   const fresh = candidates.filter((x) => !played.has(quizSignature(x.q.id)));
@@ -250,9 +252,7 @@ function quickGame() {
   return other[0] || candidates[0] || null;
 }
 function quickHero() {
-  const game = quickGame(),
-    featured = game?.p.topic || state.topics[0];
-  return `<section class="topic-hero"><div class="hero-copy"><span class="hero-kicker">Квизли · играть из любопытства</span><h1>Ещё один<br><span>интересный раунд.</span></h1><p>Четыре вопроса, новые факты.<br>Выберите готовую игру — создавать свою необязательно.</p><a class="hero-browse" href="#ready-games">Выбрать игру <span aria-hidden="true">↓</span></a></div>${featured ? `<button class="hero-featured" ${game ? `data-play-quiz="${esc(game.q.id)}"` : `data-topic="${esc(featured.id)}"`}><div class="featured-photo"><img src="${esc(featured.image)}" alt=""><span class="featured-format">4 вопроса</span></div><div class="featured-copy"><span class="featured-label">${game && !(state.results || []).some((r) => quizSignature(r.quizId) === quizSignature(game.q.id)) ? "Ещё не играли" : "Следующий раунд"}</span><h2>${esc(featured.title)}</h2><p class="featured-variant">${esc(game?.q.title || "Новая тема")}</p><span class="featured-action">Сыграть сейчас <span aria-hidden="true">↗</span></span></div></button>` : ""}</section>`;
+  return arenaHero();
 }
 function catalogTopics() {
   const topics = new Map(
@@ -275,7 +275,7 @@ function catalogQuizCard(q, played) {
 function catalogView() {
   const played = new Set(
     (state.results || [])
-      .filter((r) => r.mode !== "review")
+      .filter((r) => r.mode !== "review" && r.mode !== "duel")
       .map((r) => quizSignature(r.quizId)),
   );
   const done = (p) =>
@@ -295,7 +295,7 @@ function catalogView() {
           .toLocaleLowerCase("ru")
           .includes(query),
     );
-  return `${quickHero()}<section id="ready-games" class="ready-games"><div class="browse-heading"><div><h2>Выберите тему</h2><p class="browse-explainer">Сначала тема, затем — квиз по ней. Здесь собраны готовая подборка и темы из вашей мастерской.</p></div><div class="search-wrap"><label class="sr-only" for="catalog-search">Найти тему для игры</label><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="catalog-search" type="search" placeholder="Имя, фильм или событие" value="${esc(catalogQuery)}" autocomplete="off"></div></div><div class="topic-filter-row"><div class="topic-filters" role="group" aria-label="Категории игр">${Object.entries(
+  return `${quickHero()}<section id="ready-games" class="ready-games"><div class="browse-heading"><div><h2>Выберите тему</h2><p class="browse-explainer">Готовые игры и ваши подборки. Выберите тему, затем формат.</p></div><div class="search-wrap"><label class="sr-only" for="catalog-search">Найти тему для игры</label><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="catalog-search" type="search" placeholder="Имя, фильм или событие" value="${esc(catalogQuery)}" autocomplete="off"></div></div><div class="topic-filter-row"><div class="topic-filters" role="group" aria-label="Категории игр">${Object.entries(
     categoryNames,
   )
     .filter(([k]) => k === "all" || all.some((p) => topicGroup(p.topic) === k))
@@ -421,7 +421,9 @@ function questionLabel(event) {
 }
 function adaptationView() {
   const a = state.adaptation,
-    results = (state.results || []).filter((r) => r.mode !== "review"),
+    results = (state.results || []).filter(
+      (r) => r.mode !== "review" && r.mode !== "duel",
+    ),
     correct = results.reduce((n, r) => n + r.score, 0),
     total = results.reduce((n, r) => n + r.total, 0),
     difficulty = levels[a.ability < 0.45 ? 1 : a.ability >= 0.75 ? 3 : 2];
@@ -451,6 +453,7 @@ function adaptationView() {
   }<button class="button secondary" data-act="reset">Начать подбор заново</button><p class="fine-print">Результаты и ваши викторины сохранятся.</p></div></details>`;
 }
 function player() {
+  if (session.mode === "duel") return duelPlayer();
   const s = session,
     q = s.current,
     last = s.answers.at(-1),
@@ -475,7 +478,7 @@ function player() {
         : s.score >= s.total / 2
           ? "Неплохой раунд!"
           : "Есть что узнать";
-    body = `<section class="result-screen"><div class="result-complete" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none"><path d="m12 24 8 8 16-17" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>${headline}</h1><p class="score">${s.score}<span> / ${s.total}</span></p><p>${review ? "Правильных ответов при повторении · основная сложность не менялась" : "Верных ответов · один балл за правильный ответ"}</p><div class="result-actions">${errors ? `<button class="button primary" data-act="review">Разобрать ${errors} ${plural(errors, "ошибку", "ошибки", "ошибок")} ↺</button>` : !guestQuiz ? '<button class="button primary" data-view="catalog">Следующий квиз →</button>' : ""}${!review ? '<button class="button secondary" data-act="play">Сыграть ещё раз</button>' : ""}${guestQuiz && review ? '<button class="button secondary" data-act="play">К исходной викторине</button>' : ""}${!guestQuiz ? '<button class="text-button" data-view="adaptation">Мои результаты</button>' : ""}</div><div class="result-breakdown">${s.answers.map((x, i) => `<details><summary><span>${x.answer.correct ? "✓" : "×"}</span> ${i + 1}. ${esc(x.question.subject ? x.question.subject + " · " : "")}${esc(x.question.prompt)}</summary><p>Ваш ответ: ${esc(x.question.options[x.answer.choice])}</p><p>Верный ответ: <b>${esc(x.question.options[x.question.correct])}</b></p><p>${esc(x.question.evidence.property)}: ${esc(x.question.evidence.value)}</p>${link(x.question.evidence.url, "Проверить по источнику")}</details>`).join("")}</div></section>`;
+    body = `<section class="result-screen"><div class="result-complete" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none"><path d="m12 24 8 8 16-17" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>${headline}</h1><p class="score">${s.score}<span> / ${s.total}</span></p><p>${review ? "Правильных ответов при повторении · основная сложность не менялась" : "Верных ответов · один балл за правильный ответ"}</p>${!review ? challengeComposer(s) : ""}<div class="result-actions">${errors ? `<button class="button primary" data-act="review">Разобрать ${errors} ${plural(errors, "ошибку", "ошибки", "ошибок")} ↺</button>` : !guestQuiz ? '<button class="button primary" data-view="catalog">Следующий квиз →</button>' : ""}${!review ? '<button class="button secondary" data-act="play">Сыграть ещё раз</button>' : ""}${guestQuiz && review ? '<button class="button secondary" data-act="play">К исходной викторине</button>' : ""}${!guestQuiz ? '<button class="text-button" data-view="adaptation">Мои результаты</button>' : ""}</div><div class="result-breakdown">${s.answers.map((x, i) => `<details><summary><span>${x.answer.correct ? "✓" : "×"}</span> ${i + 1}. ${esc(x.question.subject ? x.question.subject + " · " : "")}${esc(x.question.prompt)}</summary><p>Ваш ответ: ${esc(x.question.options[x.answer.choice])}</p><p>Верный ответ: <b>${esc(x.question.options[x.question.correct])}</b></p><p>${esc(x.question.evidence.property)}: ${esc(x.question.evidence.value)}</p>${link(x.question.evidence.url, "Проверить по источнику")}</details>`).join("")}</div></section>`;
   } else if (feedback && last) {
     body = `<section class="feedback-card"><div class="feedback-icon ${last.answer.correct ? "good" : "bad"}">${last.answer.correct ? "✓" : "×"}</div><h1>${last.answer.correct ? "Именно так!" : "Теперь знаете"}</h1><p>Верный ответ: <strong>${esc(last.question.options[last.question.correct])}</strong></p><div class="evidence"><span class="mini-label">Почему это верный ответ</span><p>${esc(last.question.evidence.property)}: ${esc(last.question.evidence.value)}</p>${link(last.question.evidence.url, "Проверить источник")}</div><p class="adapt-hint">${review ? "Закрепляем факты из предыдущих ошибок." : "Дальше — " + levels[q.difficulty].toLowerCase() + " вопрос."}</p><button class="button primary wide" data-act="next">Следующий вопрос →</button></section>`;
   } else {
@@ -486,20 +489,23 @@ function player() {
 let previousFrame = null;
 function render() {
   const playing = session && view === "play";
-  const content = playing
-    ? player()
-    : shell(
-        (
-          {
-            catalog: catalogView,
-            topics: topicsView,
-            library: libraryView,
-            games: gamesView,
-            studio: studioView,
-            adaptation: adaptationView,
-          }[view] || topicsView
-        )(),
-      );
+  const content =
+    view === "duel"
+      ? duelLanding()
+      : playing
+        ? player()
+        : shell(
+            (
+              {
+                catalog: catalogView,
+                topics: topicsView,
+                library: libraryView,
+                games: gamesView,
+                studio: studioView,
+                adaptation: adaptationView,
+              }[view] || topicsView
+            )(),
+          );
   const frame = {
     view,
     pack: selectedPack,
@@ -655,6 +661,7 @@ $("#app").addEventListener("click", async (e) => {
     }
     return;
   }
+  if (await handleDuelAction(el)) return;
   if (el.dataset.openQuiz || el.dataset.shareQuiz) {
     showQuizDialog(el.dataset.openQuiz || el.dataset.shareQuiz);
     return;
@@ -819,7 +826,7 @@ $("#app").addEventListener("click", async (e) => {
         choice: Number(el.dataset.answer),
       });
       feedback = !session.finished;
-      if (!guestQuiz) await sync();
+      if (!guestQuiz && session.mode !== "duel") await sync();
       render();
       window.scrollTo(0, 0);
     });
@@ -1058,6 +1065,10 @@ window.addEventListener("beforeunload", (e) => {
   }
 });
 window.addEventListener("hashchange", async () => {
+  if (location.hash.startsWith("#duel/")) {
+    await loadDuel(location.hash.slice(6));
+    return;
+  }
   const raw = location.hash.slice(1) || "catalog",
     v = raw.startsWith("catalog/") ? "catalog" : raw;
   const nextTopic =
@@ -1096,6 +1107,7 @@ window.addEventListener("hashchange", async () => {
         return;
       }
     }
+    if (!state) await sync();
     if (v === "catalog") catalogTopic = nextTopic;
     view = v;
     render();
@@ -1104,6 +1116,10 @@ window.addEventListener("hashchange", async () => {
 });
 (async () => {
   try {
+    if (view.startsWith("duel/")) {
+      await loadDuel(view.slice(5));
+      return;
+    }
     if (view.startsWith("quiz/")) {
       guestQuiz = view.slice(5);
       await api("quizzes/" + encodeURIComponent(guestQuiz) + "/preview");

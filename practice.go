@@ -48,6 +48,9 @@ func migratePractice(st *State) {
 	sort.Strings(ids)
 	for _, id := range ids {
 		s := st.Sessions[id]
+		if s.Mode == "duel" {
+			continue
+		}
 		for _, ans := range s.Answers {
 			for _, q := range s.Bank {
 				if q.ID == ans.QuestionID {

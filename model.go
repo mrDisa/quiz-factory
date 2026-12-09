@@ -80,24 +80,26 @@ type Answer struct {
 	Correct    bool   `json:"correct"`
 }
 type Session struct {
-	Mode     string     `json:"mode,omitempty"`
-	ParentID string     `json:"parentId,omitempty"`
-	Goal     int        `json:"goal,omitempty"`
-	ID       string     `json:"id"`
-	QuizID   string     `json:"quizId"`
-	Title    string     `json:"title"`
-	Version  int        `json:"version"`
-	Bank     []Question `json:"bank"`
-	Order    []string   `json:"order"`
-	Answers  []Answer   `json:"answers"`
-	Finished bool       `json:"finished"`
+	ChallengeID string     `json:"challengeId,omitempty"`
+	Mode        string     `json:"mode,omitempty"`
+	ParentID    string     `json:"parentId,omitempty"`
+	Goal        int        `json:"goal,omitempty"`
+	ID          string     `json:"id"`
+	QuizID      string     `json:"quizId"`
+	Title       string     `json:"title"`
+	Version     int        `json:"version"`
+	Bank        []Question `json:"bank"`
+	Order       []string   `json:"order"`
+	Answers     []Answer   `json:"answers"`
+	Finished    bool       `json:"finished"`
 }
 type State struct {
-	Mistakes   map[string]Question `json:"mistakes"`
-	Topics     []Topic             `json:"topics"`
-	Packs      []Pack              `json:"packs"`
-	Sessions   map[string]*Session `json:"sessions"`
-	Adaptation Adaptation          `json:"adaptation"`
+	Challenges map[string]*Challenge `json:"challenges,omitempty"`
+	Mistakes   map[string]Question   `json:"mistakes"`
+	Topics     []Topic               `json:"topics"`
+	Packs      []Pack                `json:"packs"`
+	Sessions   map[string]*Session   `json:"sessions"`
+	Adaptation Adaptation            `json:"adaptation"`
 }
 type Store struct {
 	mu    sync.Mutex

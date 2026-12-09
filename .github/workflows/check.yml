@@ -13,5 +13,6 @@ jobs:
       - run: go test -race ./...
       - run: go vet ./...
       - run: node --check web/app.js
+      - run: node --check web/duel.js
       - run: node --check web/theme.js
       - run: node --check web/standalone.js

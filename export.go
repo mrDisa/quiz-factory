@@ -50,6 +50,10 @@ func (a *App) exportQuiz(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	a.writeExport(w, copyQuiz, topic.Title, nil)
+}
+
+func (a *App) writeExport(w http.ResponseWriter, copyQuiz Quiz, topicTitle string, challenge map[string]any) {
 	var allCredits []map[string]string
 	_ = readFixture("media-credits.json", &allCredits)
 	credits := []map[string]string{}
@@ -69,7 +73,7 @@ func (a *App) exportQuiz(w http.ResponseWriter, r *http.Request) {
 			copyQuiz.Questions[i].Image = "data:" + http.DetectContentType(raw) + ";base64," + base64.StdEncoding.EncodeToString(raw)
 		}
 	}
-	payload, _ := json.Marshal(map[string]any{"quiz": copyQuiz, "topic": topic.Title, "credits": credits})
+	payload, _ := json.Marshal(map[string]any{"quiz": copyQuiz, "topic": topicTitle, "credits": credits, "duel": challenge})
 	js, _ := web.ReadFile("web/standalone.js")
 	css, _ := web.ReadFile("web/standalone.css")
 	font, _ := web.ReadFile("web/manrope.ttf")
