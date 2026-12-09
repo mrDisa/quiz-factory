@@ -624,3 +624,75 @@ header > span {
   margin-top: 8px;
   color: var(--muted);
 }
+/* Portable games keep the same tactile answer controls as the workshop. */
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+button.primary {
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--line);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--line);
+}
+button.primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.options button {
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--line);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.options button > span {
+  border-radius: 9px;
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.options button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--muted);
+  box-shadow: 0 6px 0 var(--line);
+}
+.options button:hover:not(:disabled) > span {
+  background: var(--yellow);
+  color: #172a43;
+  transform: rotate(-7deg);
+}
+.options button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.theme-toggle {
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--line);
+}
+@media (hover: none) {
+  .options button:hover:not(:disabled) {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.primary,
+  .options button,
+  .options button > span {
+    transition: none !important;
+  }
+  button.primary:hover,
+  .options button:hover:not(:disabled) {
+    transform: none;
+  }
+}

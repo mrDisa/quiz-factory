@@ -125,17 +125,18 @@ function badge(q) {
 function icon(name) {
   const paths = {
     catalog:
-      '<path d="m9 6 9 6-9 6Z"/><rect x="3" y="3" width="18" height="18" rx="5"/>',
+      '<rect x="3" y="3" width="18" height="18" rx="8"/><path class="glyph-play" d="m10 8 6 4-6 4Z"/>',
     topics:
-      '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+      '<rect x="4" y="4" width="16" height="16" rx="5"/><path class="glyph-plus" d="M8 12h8m-4-4v8"/>',
     library:
-      '<rect x="5" y="4" width="15" height="17" rx="2"/><path d="M9 9h7M9 13h7M9 17h4M2 8v12"/>',
-    adaptation: '<path d="M4 20V10M12 20V4M20 20v-7"/>',
+      '<path class="glyph-back" d="m7 4 12 2 1 14"/><rect x="3" y="7" width="14" height="14" rx="4"/><path d="M7 12h6m-6 4h4"/>',
+    adaptation:
+      '<path d="M4 19h16"/><path class="glyph-chart" d="m5 14 4-5 5 3 5-7"/><circle cx="19" cy="5" r="1"/>',
   };
   return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${paths[name]}</svg>`;
 }
 function brand() {
-  return "квизли";
+  return `<span class="wordmark" aria-hidden="true">${[..."квизли"].map((c) => `<span>${c}</span>`).join("")}</span><span class="sr-only">квизли</span>`;
 }
 function saveIndicator() {
   return `<span class="save-indicator ${dirty ? "unsaved" : ""}" role="status">${dirty ? "Есть несохранённые правки" : "Все изменения сохранены"}</span>`;
@@ -170,7 +171,7 @@ function shell(content) {
   const current = ["library", "games", "studio"].includes(view)
     ? "library"
     : view;
-  return `<a class="skip-link" href="#main-content">К содержимому</a><header class="app-header"><a class="brand" href="#catalog" aria-label="Квизли, на главную">${brand()}</a><nav aria-label="Основная навигация">${[
+  return `<a class="skip-link" href="#main-content">К содержимому</a><header class="app-header"><a class="brand" href="#catalog" aria-label="Квизли, на главную">${brand()}</a><nav aria-label="Основная навигация"><span class="nav-cursor" aria-hidden="true"></span>${[
     ["catalog", "Играть"],
     ["topics", "Создать"],
     ["library", "Мои викторины"],
@@ -417,7 +418,7 @@ function studioView() {
   selectedQuestion = question.id;
   localStorage.setItem("quiz", q.id);
   localStorage.setItem("question", question.id);
-  return `<section class="studio-head"><button class="text-button" data-view="games">← К играм набора</button><div class="page-head compact"><div><h1>${esc(p.topic.title)}</h1><p>${link(p.topic.url, "Исходная статья")} · ${num(p.topic.views)} просмотров за ${esc(p.topic.date)}</p></div><button class="button primary" data-act="play">${q.status === "ready" ? "Играть" : "Попробовать игру"}</button></div></section><div class="quiz-tabs" role="tablist" aria-label="Викторины набора">${p.quizzes.map((x, i) => `<button role="tab" aria-selected="${x.id === q.id}" data-quiz="${esc(x.id)}" class="${x.id === q.id ? "selected" : ""}">${esc(x.title)}<span class="status-dot ${x.status === "ready" ? "green" : ""}"></span></button>`).join("")}</div><div class="editor-toolbar"><div><h2>${esc(q.title)}</h2><p>${esc(q.subtitle)} · 4 вопроса за игру</p></div><div class="toolbar-actions">${badge(q)}<button class="button ${q.status === "ready" ? "secondary" : "primary"}" data-act="ready" ${q.status === "ready" ? "disabled" : ""}>${q.status === "ready" ? "Проверено" : "Завершить проверку"}</button></div></div><section class="share-strip"><div><strong>${q.status === "ready" ? "Викториной можно поделиться" : "Проверьте вопросы перед отправкой"}</strong><p>${q.status === "ready" ? "Откройте игру по ссылке или скачайте её одним файлом." : "Проверьте ответы и нажмите «Завершить проверку»."}</p></div><div class="toolbar-actions"><button class="button secondary" data-act="share" ${q.status === "ready" ? "" : "disabled"}>Скопировать ссылку</button><button class="button primary" data-act="export" ${q.status === "ready" ? "" : "disabled"}>Скачать игру</button></div></section><div class="editor-mobile-switch" role="group" aria-label="Режим редактора"><button data-act="show-questions" class="${mobileQuestionOpen ? "" : "active"}">Вопросы <span>${q.questions.length}</span></button><button data-act="show-question" class="${mobileQuestionOpen ? "active" : ""}">Редактирование</button></div><div class="editor-layout ${mobileQuestionOpen ? "question-open" : "list-open"}"><section class="question-list" aria-label="Банк вопросов">${q.questions.map((x, i) => `<button data-question="${esc(x.id)}" class="question-card ${x.id === question.id ? "selected" : ""}"><span class="mini-label">${x.kind === "image" ? "По изображению" : x.kind === "boolean" ? "Верно или нет" : "Выбор ответа"}</span><h3>${esc(x.prompt)}</h3><div class="question-meta"><span>${levels[x.difficulty]}</span>${x.edited ? "<span>Правка редактора</span>" : "<span>Из источника</span>"}</div></button>`).join("")}</section><section class="edit-panel"><div class="panel-heading"><span class="eyebrow">Вопрос ${q.questions.findIndex((x) => x.id === question.id) + 1} из ${q.questions.length}</span><span class="badge source">${levels[question.difficulty]}</span></div>${question.image ? media(question.image, question.imageSource) : ""}<form id="edit-form"><label for="prompt">Текст вопроса</label><textarea id="prompt" name="prompt" required maxlength="600">${esc(question.prompt)}</textarea><div class="answers-heading"><label>Варианты ответа</label><span>Отметьте правильный</span></div>${question.options.map((o, i) => `<div class="edit-answer"><input type="radio" name="correct" value="${i}" aria-label="Верный вариант ${i + 1}" ${i === question.correct ? "checked" : ""}><input aria-label="Вариант ответа ${i + 1}" name="option" value="${esc(o)}" required maxlength="250"></div>`).join("")}<div class="evidence"><span class="mini-label">Источник ответа</span><p>${esc(p.topic.title)} → ${esc(question.evidence.property)} → <strong>${esc(question.evidence.value)}</strong></p>${link(question.evidence.url, "Открыть конкретный факт")}<details><summary>Происхождение и правки</summary><p>Получено: ${esc(question.evidence.retrieved)}</p><p class="break">Запись источника: ${esc(question.evidence.claim || "изображение статьи")}</p><p>${question.edited ? "Вопрос изменён. Сверьте ответ с материалом перед отправкой игры." : "Вопрос составлен по этому материалу."}</p></details></div><div class="form-bottom"><span>После правки потребуется повторная проверка</span><button class="button primary" type="submit">Сохранить правки</button></div></form></section></div>`;
+  return `<section class="studio-head"><button class="text-button" data-view="games">← К играм набора</button><div class="page-head compact"><div><h1>${esc(p.topic.title)}</h1><p>${link(p.topic.url, "Исходная статья")} · ${num(p.topic.views)} просмотров за ${esc(p.topic.date)}</p></div><button class="button primary" data-act="play">${q.status === "ready" ? "Играть" : "Попробовать игру"}</button></div></section><div class="quiz-tabs" role="tablist" aria-label="Викторины набора">${p.quizzes.map((x, i) => `<button role="tab" aria-selected="${x.id === q.id}" data-quiz="${esc(x.id)}" class="${x.id === q.id ? "selected" : ""}">${esc(x.title)}<span class="status-dot ${x.status === "ready" ? "green" : ""}"></span></button>`).join("")}</div><div class="editor-toolbar"><div><h2>${esc(q.title)}</h2><p>${esc(q.subtitle)} · 4 вопроса за игру</p></div><div class="toolbar-actions">${badge(q)}<button class="button ${q.status === "ready" ? "secondary" : "primary"}" data-act="ready" ${q.status === "ready" ? "disabled" : ""}>${q.status === "ready" ? "Проверено" : "Завершить проверку"}</button></div></div><section class="share-strip"><div><strong>${q.status === "ready" ? "Викториной можно поделиться" : "Проверьте вопросы перед отправкой"}</strong><p>${q.status === "ready" ? "Откройте игру по ссылке или скачайте её одним файлом." : "Проверьте ответы и нажмите «Завершить проверку»."}</p></div><div class="toolbar-actions"><button class="button secondary" data-act="share" ${q.status === "ready" ? "" : "disabled"}>Скопировать ссылку</button><button class="button primary" data-act="export" ${q.status === "ready" ? "" : "disabled"}>Скачать игру</button></div></section><div class="editor-mobile-switch" role="group" aria-label="Режим редактора"><button data-act="show-questions" class="${mobileQuestionOpen ? "" : "active"}">Вопросы <span>${q.questions.length}</span></button><button data-act="show-question" class="${mobileQuestionOpen ? "active" : ""}">Редактирование</button></div><div class="editor-layout ${mobileQuestionOpen ? "question-open" : "list-open"}"><section class="question-list" aria-label="Банк вопросов">${q.questions.map((x, i) => `<button data-question="${esc(x.id)}" class="question-card ${x.id === question.id ? "selected" : ""}"><span class="mini-label">${x.kind === "image" ? "По изображению" : x.kind === "boolean" ? "Верно или нет" : "Выбор ответа"}</span><h3>${esc(x.prompt)}</h3><div class="question-meta"><span>${levels[x.difficulty]}</span>${x.edited ? "<span>Правка редактора</span>" : "<span>Из источника</span>"}</div></button>`).join("")}</section><section class="edit-panel"><div class="panel-heading"><span class="eyebrow">Вопрос ${q.questions.findIndex((x) => x.id === question.id) + 1} из ${q.questions.length}</span><span class="badge source">${levels[question.difficulty]}</span></div>${question.image ? media(question.image, question.imageSource) : ""}<form id="edit-form"><div class="field-caption"><label for="prompt">Текст вопроса</label><output id="prompt-count" for="prompt" aria-label="Число символов">${question.prompt.length} / 600</output></div><textarea id="prompt" name="prompt" required maxlength="600">${esc(question.prompt)}</textarea><div class="answers-heading"><label>Варианты ответа</label><span>Отметьте правильный</span></div>${question.options.map((o, i) => `<div class="edit-answer"><label class="correct-toggle"><input type="radio" name="correct" value="${i}" aria-label="Верный вариант ${i + 1}" ${i === question.correct ? "checked" : ""}></label><input aria-label="Вариант ответа ${i + 1}" name="option" value="${esc(o)}" required maxlength="250"></div>`).join("")}<div class="evidence"><span class="mini-label">Источник ответа</span><p>${esc(p.topic.title)} → ${esc(question.evidence.property)} → <strong>${esc(question.evidence.value)}</strong></p>${link(question.evidence.url, "Открыть конкретный факт")}<details><summary>Происхождение и правки</summary><p>Получено: ${esc(question.evidence.retrieved)}</p><p class="break">Запись источника: ${esc(question.evidence.claim || "изображение статьи")}</p><p>${question.edited ? "Вопрос изменён. Сверьте ответ с материалом перед отправкой игры." : "Вопрос составлен по этому материалу."}</p></details></div><div class="form-bottom"><span>После правки потребуется повторная проверка</span><button class="button primary" type="submit">Сохранить правки</button></div></form></section></div>`;
 }
 function questionLabel(event) {
   for (const p of state.packs) {
@@ -490,12 +491,13 @@ function player() {
   } else if (feedback && last) {
     body = `<section class="feedback-card"><div class="feedback-icon ${last.answer.correct ? "good" : "bad"}">${last.answer.correct ? "✓" : "×"}</div><h1>${last.answer.correct ? "Именно так!" : "Теперь знаете"}</h1><p>Верный ответ: <strong>${esc(last.question.options[last.question.correct])}</strong></p><div class="evidence"><span class="mini-label">Почему это верный ответ</span><p>${esc(last.question.evidence.property)}: ${esc(last.question.evidence.value)}</p>${link(last.question.evidence.url, "Проверить источник")}</div><p class="adapt-hint">${review ? "Закрепляем факты из предыдущих ошибок." : "Дальше — " + levels[q.difficulty].toLowerCase() + " вопрос."}</p><button class="button primary wide" data-act="next">Следующий вопрос →</button></section>`;
   } else {
-    body = `<div class="play-progress"><span>${review ? "ПОВТОРЕНИЕ" : "ВОПРОС"} ${s.answers.length + 1} / ${s.total}</span><span>${review ? "Без влияния на сложность" : levels[q.difficulty] + " · " + (q.kind === "image" ? "узнать по фото" : q.kind === "boolean" ? "верно или нет" : "один верный ответ")}</span></div><progress max="${s.total}" value="${s.answers.length}" aria-label="Прогресс прохождения"></progress><section class="play-question">${q.subject && q.kind !== "image" ? `<span class="question-subject">${esc(q.subject)}</span>` : ""}<h1>${esc(q.prompt)}</h1>${q.image ? media(q.image, q.imageSource, true) : ""}<div class="play-options">${q.options.map((o, i) => `<button data-answer="${i}" ${q.image ? "disabled" : ""}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}<b>↗</b></button>`).join("")}</div><p class="fine-print">${review ? "Вспомните факт. После выбора можно ещё раз проверить источник." : "Выберите один ответ. Объяснение появится после выбора."}</p></section>`;
+    body = `<div class="play-progress"><span>${review ? "ПОВТОРЕНИЕ" : "ВОПРОС"} ${s.answers.length + 1} / ${s.total}</span><span>${review ? "Без влияния на сложность" : levels[q.difficulty] + " · " + (q.kind === "image" ? "узнать по фото" : q.kind === "boolean" ? "верно или нет" : "один верный ответ")}</span></div><div class="round-track" aria-hidden="true">${Array.from({ length: s.total }, (_, i) => `<span class="${i < s.answers.length ? (s.answers[i].answer.correct ? "done" : "missed") : i === s.answers.length ? "current" : ""}"></span>`).join("")}</div><progress class="sr-only" max="${s.total}" value="${s.answers.length}" aria-label="Прогресс прохождения"></progress><section class="play-question">${q.subject && q.kind !== "image" ? `<span class="question-subject">${esc(q.subject)}</span>` : ""}<h1>${esc(q.prompt)}</h1>${q.image ? media(q.image, q.imageSource, true) : ""}<div class="play-options">${q.options.map((o, i) => `<button data-answer="${i}" ${q.image ? "disabled" : ""}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}<b>↗</b></button>`).join("")}</div><p class="fine-print">${review ? "Вспомните факт. После выбора можно ещё раз проверить источник." : "Выберите один ответ. Объяснение появится после выбора."}</p></section>`;
   }
   return `<div class="player-shell"><header class="player-header">${guestQuiz ? `<span class="brand">${brand()}</span>` : `<a class="brand dark" href="#catalog">${brand()}</a>`}<div class="player-header-actions">${window.quizliTheme.button()}${guestQuiz ? '<span class="guest-label">Игра по приглашению</span>' : `<button class="text-button" data-act="exit-play">${back}</button>`}</div></header><main class="player-main ${review ? "practice-player" : ""}"><div class="eyebrow">${esc(review ? "Работа над ошибками" : q?.kind === "image" && !feedback ? "По фотографии" : s.title)}</div>${body}</main><footer>Квизли · из любопытства</footer></div>`;
 }
 let previousFrame = null;
 function render() {
+  const navigationFrame = window.quizliUI.capture();
   const playing = session && view === "play";
   const content =
     view === "duel"
@@ -563,6 +565,7 @@ function render() {
   const app = $("#app");
   app.dataset.motion = motion;
   app.innerHTML = content;
+  window.quizliUI.refresh(navigationFrame);
   if (
     motionOrigin &&
     playing &&
@@ -627,17 +630,20 @@ async function run(label, fn) {
   if (busy) return;
   clearOperationError();
   busy = true;
+  $("#app").setAttribute("aria-busy", "true");
   const layer = document.createElement("div");
   layer.className = "loading-overlay";
   layer.setAttribute("role", "status");
   layer.innerHTML = `<div><span class="spinner"></span><h2>${esc(label)}</h2><p>Это может занять немного времени. Можно дождаться результата или повторить при ошибке.</p></div>`;
-  document.body.append(layer);
+  const showLoading = setTimeout(() => document.body.append(layer), 400);
   try {
     await fn();
   } catch (e) {
     operationError(label, fn, e.message);
   } finally {
+    clearTimeout(showLoading);
     busy = false;
+    $("#app").removeAttribute("aria-busy");
     layer.remove();
   }
 }
@@ -828,6 +834,8 @@ $("#app").addEventListener("click", async (e) => {
     return;
   }
   if (el.dataset.answer !== undefined) {
+    el.classList.add("answer-pending");
+    el.setAttribute("aria-busy", "true");
     await run("Проверяем и сохраняем ответ", async () => {
       session = await api(`sessions/${session.id}/answer`, "POST", {
         questionId: session.current.id,
@@ -838,6 +846,8 @@ $("#app").addEventListener("click", async (e) => {
       render();
       window.scrollTo(0, 0);
     });
+    el.classList.remove("answer-pending");
+    el.removeAttribute("aria-busy");
     return;
   }
   const act = el.dataset.act;
