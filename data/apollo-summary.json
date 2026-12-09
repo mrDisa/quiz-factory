@@ -1,0 +1,49 @@
+{
+  "type": "standard",
+  "title": "Apollo 11",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Apollo 11</span></span>",
+  "namespace": {
+    "id": 0,
+    "text": ""
+  },
+  "wikibase_item": "Q43653",
+  "titles": {
+    "canonical": "Apollo_11",
+    "normalized": "Apollo 11",
+    "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Apollo 11</span></span>"
+  },
+  "pageid": 662,
+  "thumbnail": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/330px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 334
+  },
+  "originalimage": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/3840px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 10553,
+    "height": 10677
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390437791",
+  "tid": "c29e1bab-f3b4-11f1-b214-2d8cbdc18f3c",
+  "timestamp": "2026-12-09T09:41:51Z",
+  "description": "First crewed Moon landing (1969)",
+  "description_source": "local",
+  "content_urls": {
+    "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Apollo_11",
+      "revisions": "https://en.wikipedia.org/wiki/Apollo_11?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Apollo_11?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Apollo_11"
+    },
+    "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Apollo_11",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Apollo_11",
+      "edit": "https://en.wikipedia.org/wiki/Apollo_11?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Apollo_11"
+    }
+  },
+  "extract": "Apollo 11 was the American spaceflight that first landed humans on the Moon, and the fifth crewed mission of NASA's Apollo program. The mission was crewed by Commander Neil Armstrong, Command Module Pilot Michael Collins, and Lunar Module Pilot Edwin \"Buzz\" Aldrin, all of whom were on their second and final spaceflight.",
+  "extract_html": "<p><b>Apollo 11</b> was the American spaceflight that first landed humans on the Moon, and the fifth crewed mission of NASA's Apollo program. The mission was crewed by Commander Neil Armstrong, Command Module Pilot Michael Collins, and Lunar Module Pilot Edwin \"Buzz\" Aldrin, all of whom were on their second and final spaceflight.</p>"
+}

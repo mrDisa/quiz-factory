@@ -1,0 +1,5828 @@
+{
+  "entities": {
+    "Q43653": {
+      "pageid": 45841,
+      "ns": 0,
+      "title": "Q43653",
+      "lastrevid": 2570300573,
+      "modified": "2026-11-16T10:52:46Z",
+      "type": "item",
+      "id": "Q43653",
+      "labels": {
+        "zh": {
+          "language": "zh",
+          "value": "阿波罗11号"
+        },
+        "jv": {
+          "language": "jv",
+          "value": "Apollo 11"
+        },
+        "eu": {
+          "language": "eu",
+          "value": "Apollo 11"
+        },
+        "pl": {
+          "language": "pl",
+          "value": "Apollo 11"
+        },
+        "bs": {
+          "language": "bs",
+          "value": "Apollo 11"
+        },
+        "ta": {
+          "language": "ta",
+          "value": "அப்பல்லோ 11"
+        },
+        "oc": {
+          "language": "oc",
+          "value": "Apollo 11"
+        },
+        "ms": {
+          "language": "ms",
+          "value": "Apollo 11"
+        },
+        "hu": {
+          "language": "hu",
+          "value": "Apollo–11"
+        },
+        "et": {
+          "language": "et",
+          "value": "Apollo 11"
+        },
+        "bn": {
+          "language": "bn",
+          "value": "অ্যাপোলো ১১"
+        },
+        "br": {
+          "language": "br",
+          "value": "Apollo 11"
+        },
+        "el": {
+          "language": "el",
+          "value": "Απόλλων 11"
+        },
+        "am": {
+          "language": "am",
+          "value": "አፖሎ ፲፩"
+        },
+        "my": {
+          "language": "my",
+          "value": "အပိုလို ၁၁"
+        },
+        "nl": {
+          "language": "nl",
+          "value": "Apollo 11"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "Apollo 11"
+        },
+        "ar": {
+          "language": "ar",
+          "value": "أبولو 11"
+        },
+        "pt": {
+          "language": "pt",
+          "value": "Apollo 11"
+        },
+        "eo": {
+          "language": "eo",
+          "value": "Apollo 11"
+        },
+        "yi": {
+          "language": "yi",
+          "value": "אפאלא 11"
+        },
+        "ru": {
+          "language": "ru",
+          "value": "Аполлон-11"
+        },
+        "sr": {
+          "language": "sr",
+          "value": "Apolo 11"
+        },
+        "ast": {
+          "language": "ast",
+          "value": "Apollo 11"
+        },
+        "tr": {
+          "language": "tr",
+          "value": "Apollo 11"
+        },
+        "mk": {
+          "language": "mk",
+          "value": "Аполо 11"
+        },
+        "fi": {
+          "language": "fi",
+          "value": "Apollo 11"
+        },
+        "stq": {
+          "language": "stq",
+          "value": "Apollo 11"
+        },
+        "uk": {
+          "language": "uk",
+          "value": "Аполлон-11"
+        },
+        "si": {
+          "language": "si",
+          "value": "ඇපලෝ 11"
+        },
+        "nn": {
+          "language": "nn",
+          "value": "Apollo 11"
+        },
+        "gu": {
+          "language": "gu",
+          "value": "એપોલો ૧૧"
+        },
+        "hr": {
+          "language": "hr",
+          "value": "Apollo 11"
+        },
+        "az": {
+          "language": "az",
+          "value": "Apollon 11"
+        },
+        "da": {
+          "language": "da",
+          "value": "Apollo 11"
+        },
+        "be": {
+          "language": "be",
+          "value": "Апалон-11"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Apollo 11"
+        },
+        "ko": {
+          "language": "ko",
+          "value": "아폴로 11호"
+        },
+        "he": {
+          "language": "he",
+          "value": "אפולו 11"
+        },
+        "lv": {
+          "language": "lv",
+          "value": "Apollo 11"
+        },
+        "it": {
+          "language": "it",
+          "value": "Apollo 11"
+        },
+        "gl": {
+          "language": "gl",
+          "value": "Apollo 11"
+        },
+        "id": {
+          "language": "id",
+          "value": "Apollo 11"
+        },
+        "de": {
+          "language": "de",
+          "value": "Apollo 11"
+        },
+        "ml": {
+          "language": "ml",
+          "value": "അപ്പോളോ 11"
+        },
+        "ja": {
+          "language": "ja",
+          "value": "アポロ11号"
+        },
+        "vi": {
+          "language": "vi",
+          "value": "Apollo 11"
+        },
+        "en": {
+          "language": "en",
+          "value": "Apollo 11"
+        },
+        "hi": {
+          "language": "hi",
+          "value": "अपोलो ११"
+        },
+        "sk": {
+          "language": "sk",
+          "value": "Apollo 11"
+        },
+        "kn": {
+          "language": "kn",
+          "value": "ಅಪೋಲೊ ೧೧"
+        },
+        "fy": {
+          "language": "fy",
+          "value": "Apollo 11"
+        },
+        "cv": {
+          "language": "cv",
+          "value": "Аполлон-11"
+        },
+        "th": {
+          "language": "th",
+          "value": "อะพอลโล 11"
+        },
+        "ro": {
+          "language": "ro",
+          "value": "Apollo 11"
+        },
+        "ca": {
+          "language": "ca",
+          "value": "Apollo 11"
+        },
+        "cy": {
+          "language": "cy",
+          "value": "Apollo 11"
+        },
+        "sl": {
+          "language": "sl",
+          "value": "Apollo 11"
+        },
+        "war": {
+          "language": "war",
+          "value": "Apollo 11"
+        },
+        "cs": {
+          "language": "cs",
+          "value": "Apollo 11"
+        },
+        "fa": {
+          "language": "fa",
+          "value": "آپولو ۱۱"
+        },
+        "mr": {
+          "language": "mr",
+          "value": "अपोलो ११"
+        },
+        "bg": {
+          "language": "bg",
+          "value": "Аполо 11"
+        },
+        "ka": {
+          "language": "ka",
+          "value": "აპოლო 11"
+        },
+        "lt": {
+          "language": "lt",
+          "value": "Apollo 11"
+        },
+        "hy": {
+          "language": "hy",
+          "value": "Ապոլո 11"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "Apollo 11"
+        },
+        "ur": {
+          "language": "ur",
+          "value": "اپالو 11"
+        },
+        "zh-cn": {
+          "language": "zh-cn",
+          "value": "阿波罗11号"
+        },
+        "zh-hk": {
+          "language": "zh-hk",
+          "value": "阿波羅11號"
+        },
+        "yue": {
+          "language": "yue",
+          "value": "阿波羅11號"
+        },
+        "af": {
+          "language": "af",
+          "value": "Apollo 11"
+        },
+        "lmo": {
+          "language": "lmo",
+          "value": "Apollo XI"
+        },
+        "sh": {
+          "language": "sh",
+          "value": "Apollo 11"
+        },
+        "be-tarask": {
+          "language": "be-tarask",
+          "value": "Апалён-11"
+        },
+        "sco": {
+          "language": "sco",
+          "value": "Apollo 11"
+        },
+        "de-ch": {
+          "language": "de-ch",
+          "value": "Apollo 11"
+        },
+        "en-ca": {
+          "language": "en-ca",
+          "value": "Apollo 11"
+        },
+        "en-gb": {
+          "language": "en-gb",
+          "value": "Apollo 11"
+        },
+        "pt-br": {
+          "language": "pt-br",
+          "value": "Apollo 11"
+        },
+        "azb": {
+          "language": "azb",
+          "value": "آپولو 11"
+        },
+        "io": {
+          "language": "io",
+          "value": "Apollo 11"
+        },
+        "ku": {
+          "language": "ku",
+          "value": "Apollo 11"
+        },
+        "zh-mo": {
+          "language": "zh-mo",
+          "value": "阿波羅11號"
+        },
+        "zh-hans": {
+          "language": "zh-hans",
+          "value": "阿波罗11号"
+        },
+        "zh-hant": {
+          "language": "zh-hant",
+          "value": "阿波羅11號"
+        },
+        "zh-my": {
+          "language": "zh-my",
+          "value": "阿波罗11号"
+        },
+        "zh-sg": {
+          "language": "zh-sg",
+          "value": "阿波罗11号"
+        },
+        "zh-tw": {
+          "language": "zh-tw",
+          "value": "阿波羅11號"
+        },
+        "ckb": {
+          "language": "ckb",
+          "value": "ئەپۆلۆ ١١"
+        },
+        "sw": {
+          "language": "sw",
+          "value": "Apollo 11"
+        },
+        "wuu": {
+          "language": "wuu",
+          "value": "阿波罗11号"
+        },
+        "ga": {
+          "language": "ga",
+          "value": "Apollo 11"
+        },
+        "kk-cyrl": {
+          "language": "kk-cyrl",
+          "value": "Аполлон 11"
+        },
+        "as": {
+          "language": "as",
+          "value": "এপ'ল' ১১"
+        },
+        "tl": {
+          "language": "tl",
+          "value": "Apollo 11"
+        },
+        "la": {
+          "language": "la",
+          "value": "Apollo 11"
+        },
+        "es": {
+          "language": "es",
+          "value": "Apolo 11"
+        },
+        "pnb": {
+          "language": "pnb",
+          "value": "اپولو 11"
+        },
+        "or": {
+          "language": "or",
+          "value": "ଆପୋଲୋ ୧୧"
+        },
+        "te": {
+          "language": "te",
+          "value": "అపోలో 11"
+        },
+        "sq": {
+          "language": "sq",
+          "value": "Apollo 11"
+        },
+        "ceb": {
+          "language": "ceb",
+          "value": "Apollo XI"
+        },
+        "kk": {
+          "language": "kk",
+          "value": "Аполлон 11"
+        },
+        "smn": {
+          "language": "smn",
+          "value": "Apollo 11"
+        },
+        "vec": {
+          "language": "vec",
+          "value": "Apollo 11"
+        },
+        "min": {
+          "language": "min",
+          "value": "Apollo 11"
+        },
+        "uz": {
+          "language": "uz",
+          "value": "Apollo 11"
+        },
+        "sah": {
+          "language": "sah",
+          "value": "Аполлон 11"
+        },
+        "mg": {
+          "language": "mg",
+          "value": "Apollo 11"
+        },
+        "an": {
+          "language": "an",
+          "value": "Apollo 11"
+        },
+        "gv": {
+          "language": "gv",
+          "value": "Apollo 11"
+        },
+        "ban": {
+          "language": "ban",
+          "value": "Apollo 11"
+        },
+        "ks": {
+          "language": "ks",
+          "value": "اپولو ۱۱"
+        },
+        "ps": {
+          "language": "ps",
+          "value": "اپولو ۱۱"
+        },
+        "ts": {
+          "language": "ts",
+          "value": "Apollo 11"
+        },
+        "is": {
+          "language": "is",
+          "value": "Tungllendingin (1969)"
+        },
+        "ha": {
+          "language": "ha",
+          "value": "Apollo 11"
+        },
+        "pms": {
+          "language": "pms",
+          "value": "Apollo 11"
+        },
+        "co": {
+          "language": "co",
+          "value": "Apollo 11"
+        }
+      },
+      "descriptions": {
+        "en": {
+          "language": "en",
+          "value": "first Moon landing and fifth crewed flight of the United States Apollo program"
+        },
+        "hu": {
+          "language": "hu",
+          "value": "az amerikai Apollo-program első holdra szállása"
+        },
+        "it": {
+          "language": "it",
+          "value": "missione del programma spaziale statunitense Apollo"
+        },
+        "de": {
+          "language": "de",
+          "value": "Raumfahrtmission der NASA (1969)"
+        },
+        "es": {
+          "language": "es",
+          "value": "Apolo 11 fue la primera misión espacial tripulada de la NASA en lograr que un ser humano aterrizara en la Luna y regresara a salvo a la Tierra."
+        },
+        "fr": {
+          "language": "fr",
+          "value": "11e mission du programme spatial américain Apollo (premiers pas de l'homme sur la Lune)"
+        },
+        "nl": {
+          "language": "nl",
+          "value": "ruimtevaartmissie"
+        },
+        "si": {
+          "language": "si",
+          "value": "එක්සත් ජනපද ඇපලෝ වැඩසටහනේ පළමු සඳ ගොඩබෑම සහ පස්වන මිනිසුන් සහිත ගමන"
+        },
+        "pl": {
+          "language": "pl",
+          "value": "załogowa misja kosmiczna zwieńczona lądowaniem na Księżycu"
+        },
+        "sr": {
+          "language": "sr",
+          "value": "прва свемирска мисија која је одвела људе на Месец"
+        },
+        "sv": {
+          "language": "sv",
+          "value": "första bemannade rymdfärden som landade på månen"
+        },
+        "he": {
+          "language": "he",
+          "value": "המשימה המאוישת השישית בתוכנית אפולו והראשונה שהנחיתה אדם על הירח"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "første romferd som landet mennesker på månen"
+        },
+        "ar": {
+          "language": "ar",
+          "value": "أول رحلة مأهولة إلى سطح القمر"
+        },
+        "ml": {
+          "language": "ml",
+          "value": "മനുഷ്യനെ ആദ്യമായി ചന്ദ്രനിൽ ഇറക്കിയ ബഹിരാകാശ ദൗത്യം"
+        },
+        "eo": {
+          "language": "eo",
+          "value": "Usona kosmoveturilo, per kiu homoj unufoje surluniĝis"
+        },
+        "sk": {
+          "language": "sk",
+          "value": "misia v rámci amerického vesmírneho programu Apollo"
+        },
+        "gl": {
+          "language": "gl",
+          "value": "misión espacial tripulada de Estados Unidos, a primeira en levar persoas á Lúa"
+        },
+        "kk-cyrl": {
+          "language": "kk-cyrl",
+          "value": "Әлемдегі ең бірінші айға қону миссиясы"
+        },
+        "fi": {
+          "language": "fi",
+          "value": "ensimmäinen Kuuhun laskeutunut miehitetty avaruuslento"
+        },
+        "bn": {
+          "language": "bn",
+          "value": "প্রথম মনুষ্যবাহী মহাকাশ অভিযান"
+        },
+        "ro": {
+          "language": "ro",
+          "value": "prima misiune în care omul a pășit pe Lună, parte a programului spațial american Apollo"
+        },
+        "af": {
+          "language": "af",
+          "value": "Amerikaanse ruimtesending waarmee die eerste mense op die maan geland het"
+        },
+        "el": {
+          "language": "el",
+          "value": "Διαστημική πτήση που προσεδάφισε τους πρώτους δύο ανθρώπους στη Σελήνη."
+        },
+        "uk": {
+          "language": "uk",
+          "value": "Космічний корабель"
+        },
+        "et": {
+          "language": "et",
+          "value": "missioon, mis sooritas esimese mehitatud maandumise Kuu pinnale"
+        },
+        "pt": {
+          "language": "pt",
+          "value": "primeira alunissagem tripulada do Programa Apollo e primeira alunissagem tripulada da história"
+        },
+        "vi": {
+          "language": "vi",
+          "value": "chuyến bay đầu tiên đưa con người đặt chân lên bề mặt Mặt Trăng"
+        },
+        "or": {
+          "language": "or",
+          "value": "ପ୍ରଥମ ମାନବଧାରୀ ଯାନ ଯାହା ଚନ୍ଦ୍ର ପୃଷ୍ଠରେ ଅବତରଣ କରିଥିଲା ।"
+        },
+        "kn": {
+          "language": "kn",
+          "value": "ಚಂದ್ರನಲ್ಲಿಗೆ ಮಾನವನನ್ನು ಕೊಂಡೊಯ್ದ ಮೊದಲ ಚಾಂದ್ರನೌಕೆ"
+        },
+        "tr": {
+          "language": "tr",
+          "value": "Ay'a ilk insanlı iniş (1969)"
+        },
+        "hi": {
+          "language": "hi",
+          "value": "प्रथम सफल चंद्रमा मिशन"
+        },
+        "mk": {
+          "language": "mk",
+          "value": "првиот екипажен вселенски лет што слетал на Месечината"
+        },
+        "zh": {
+          "language": "zh",
+          "value": "人類首次登陸月球的載人太空飛行任務"
+        },
+        "cs": {
+          "language": "cs",
+          "value": "mise programu Apollo, která jako první dostala člověka na povrch Měsíce"
+        },
+        "ast": {
+          "language": "ast",
+          "value": "primer vuelu espacial que llevó humanos a la Lluna"
+        },
+        "fa": {
+          "language": "fa",
+          "value": "نخستین فرود بر ماه و پنجمین پرواز سرنشین‌دار برنامه آپولو ایالات متحده آمریکا"
+        },
+        "id": {
+          "language": "id",
+          "value": "misi pendaratan manusia pertama di Bulan"
+        },
+        "min": {
+          "language": "min",
+          "value": "misi pandaratan manusia partamo di Bulan"
+        },
+        "ja": {
+          "language": "ja",
+          "value": "史上初めて人類を月に着陸させることに成功したアポロ宇宙船"
+        },
+        "ru": {
+          "language": "ru",
+          "value": "американский пилотируемый космический корабль серии «Аполлон»"
+        },
+        "ko": {
+          "language": "ko",
+          "value": "1969년 발사된 유인 우주선"
+        },
+        "th": {
+          "language": "th",
+          "value": "โครงการการบินอวกาศขององค์การนาซา"
+        },
+        "be-tarask": {
+          "language": "be-tarask",
+          "value": "місія касьмічнай праграмы „Апалён“"
+        },
+        "gu": {
+          "language": "gu",
+          "value": "સૌપ્રથમ ચંદ્ર પર સમાનવ ઉતરાણ કરતું અભિયાન હતું"
+        },
+        "gv": {
+          "language": "gv",
+          "value": "y chied tarlheim er yn Eayst as y queiggoo mishoon lesh skimmee 'sy chlaare Americaanagh Apollo"
+        },
+        "sq": {
+          "language": "sq",
+          "value": "ulja e parë në Hënë me ekuipazh (1969)"
+        },
+        "zh-tw": {
+          "language": "zh-tw",
+          "value": "人類首次登陸月球的太空任務"
+        },
+        "zh-hant": {
+          "language": "zh-hant",
+          "value": "人類首次登陸月球的太空任務"
+        },
+        "ca": {
+          "language": "ca",
+          "value": "primer allunatge tripulat (1969)"
+        },
+        "da": {
+          "language": "da",
+          "value": "første bemandede månelanding"
+        },
+        "ary": {
+          "language": "ary",
+          "value": "أول رحلة مأهولة إلى سطح القمر"
+        },
+        "lv": {
+          "language": "lv",
+          "value": "ASV kosmiskās programmas “Apollo” pilotējamā misija, kurā 1969. gadā pirmoreiz cilvēki nolaidās uz Mēness"
+        },
+        "co": {
+          "language": "co",
+          "value": "missione spaziale"
+        }
+      },
+      "aliases": {
+        "zh": [
+          {
+            "language": "zh",
+            "value": "太陽神11"
+          },
+          {
+            "language": "zh",
+            "value": "Apollo 11"
+          },
+          {
+            "language": "zh",
+            "value": "太阳神11号"
+          },
+          {
+            "language": "zh",
+            "value": "太陽神11號"
+          },
+          {
+            "language": "zh",
+            "value": "阿波羅11號任務"
+          }
+        ],
+        "eu": [
+          {
+            "language": "eu",
+            "value": "Apolo 11"
+          }
+        ],
+        "es": [
+          {
+            "language": "es",
+            "value": "Apollo XI"
+          },
+          {
+            "language": "es",
+            "value": "Alunizaje del Apollo XI"
+          },
+          {
+            "language": "es",
+            "value": "Apolo XI"
+          },
+          {
+            "language": "es",
+            "value": "Llegada del hombre a la Luna"
+          },
+          {
+            "language": "es",
+            "value": "Primer viaje a la luna"
+          },
+          {
+            "language": "es",
+            "value": "Eagle"
+          }
+        ],
+        "ta": [
+          {
+            "language": "ta",
+            "value": "அப்போலோ 11"
+          },
+          {
+            "language": "ta",
+            "value": "அப்போலோ - 11"
+          }
+        ],
+        "hu": [
+          {
+            "language": "hu",
+            "value": "Apollo 11"
+          },
+          {
+            "language": "hu",
+            "value": "Apollo-11"
+          },
+          {
+            "language": "hu",
+            "value": "Apolló 11"
+          }
+        ],
+        "bn": [
+          {
+            "language": "bn",
+            "value": "এপোলো ১১"
+          }
+        ],
+        "el": [
+          {
+            "language": "el",
+            "value": "Apollo 11"
+          },
+          {
+            "language": "el",
+            "value": "Απόλλο 11"
+          }
+        ],
+        "am": [
+          {
+            "language": "am",
+            "value": "አፖሎ 11"
+          }
+        ],
+        "nl": [
+          {
+            "language": "nl",
+            "value": "Eerste maanlanding"
+          }
+        ],
+        "sv": [
+          {
+            "language": "sv",
+            "value": "Apollo XI"
+          },
+          {
+            "language": "sv",
+            "value": "Månlandningen"
+          }
+        ],
+        "ar": [
+          {
+            "language": "ar",
+            "value": "Apollo ١١"
+          },
+          {
+            "language": "ar",
+            "value": "أبولو ١١"
+          },
+          {
+            "language": "ar",
+            "value": "ابولو ١١"
+          },
+          {
+            "language": "ar",
+            "value": "Apollo 11"
+          },
+          {
+            "language": "ar",
+            "value": "ابولو 11"
+          }
+        ],
+        "pt": [
+          {
+            "language": "pt",
+            "value": "Apollo XI"
+          }
+        ],
+        "yi": [
+          {
+            "language": "yi",
+            "value": "אַפאָלאָ 11"
+          }
+        ],
+        "ru": [
+          {
+            "language": "ru",
+            "value": "Высадка американцев на Луну"
+          },
+          {
+            "language": "ru",
+            "value": "Высадка на луну"
+          },
+          {
+            "language": "ru",
+            "value": "Аполлон 11"
+          },
+          {
+            "language": "ru",
+            "value": "Первая высадка человека на Луну"
+          }
+        ],
+        "ast": [
+          {
+            "language": "ast",
+            "value": "Apollo XI"
+          }
+        ],
+        "tr": [
+          {
+            "language": "tr",
+            "value": "Apollo 11 kontrol odası"
+          }
+        ],
+        "fi": [
+          {
+            "language": "fi",
+            "value": "Apollo11"
+          }
+        ],
+        "uk": [
+          {
+            "language": "uk",
+            "value": "Аполон 11"
+          },
+          {
+            "language": "uk",
+            "value": "Apollo 11"
+          },
+          {
+            "language": "uk",
+            "value": "Аполон-11"
+          },
+          {
+            "language": "uk",
+            "value": "Аполлон 11"
+          }
+        ],
+        "az": [
+          {
+            "language": "az",
+            "value": "Apollo 11"
+          },
+          {
+            "language": "az",
+            "value": "Apollon-11"
+          }
+        ],
+        "fr": [
+          {
+            "language": "fr",
+            "value": "Appolo 11"
+          },
+          {
+            "language": "fr",
+            "value": "Apollo XI"
+          }
+        ],
+        "ko": [
+          {
+            "language": "ko",
+            "value": "아폴로11호"
+          }
+        ],
+        "gl": [
+          {
+            "language": "gl",
+            "value": "Apolo XI"
+          },
+          {
+            "language": "gl",
+            "value": "Apolo 11"
+          }
+        ],
+        "de": [
+          {
+            "language": "de",
+            "value": "Erste Mondlandung"
+          },
+          {
+            "language": "de",
+            "value": "Apollo-11"
+          }
+        ],
+        "ml": [
+          {
+            "language": "ml",
+            "value": "Appolo 11"
+          }
+        ],
+        "th": [
+          {
+            "language": "th",
+            "value": "ยานอะพอลโล 11"
+          }
+        ],
+        "ca": [
+          {
+            "language": "ca",
+            "value": "Apollo XI"
+          },
+          {
+            "language": "ca",
+            "value": "Apol·lo 11"
+          }
+        ],
+        "fa": [
+          {
+            "language": "fa",
+            "value": "اپولو 11"
+          },
+          {
+            "language": "fa",
+            "value": "آپولو 11"
+          },
+          {
+            "language": "fa",
+            "value": "اپولو ۱۱"
+          }
+        ],
+        "bg": [
+          {
+            "language": "bg",
+            "value": "Аполо-11"
+          }
+        ],
+        "ka": [
+          {
+            "language": "ka",
+            "value": "აპოლონ 11"
+          }
+        ],
+        "it": [
+          {
+            "language": "it",
+            "value": "primo sbarco umano sulla luna"
+          },
+          {
+            "language": "it",
+            "value": "Apollo XI"
+          }
+        ],
+        "en": [
+          {
+            "language": "en",
+            "value": "Apollo XI"
+          },
+          {
+            "language": "en",
+            "value": "The Moon Landing"
+          },
+          {
+            "language": "en",
+            "value": "The 1st Moon Landing"
+          }
+        ],
+        "nb": [
+          {
+            "language": "nb",
+            "value": "Apollo XI"
+          }
+        ],
+        "kk-cyrl": [
+          {
+            "language": "kk-cyrl",
+            "value": "Адамның біріншірет айға қонуы"
+          }
+        ],
+        "gv": [
+          {
+            "language": "gv",
+            "value": "Apollo XI"
+          }
+        ]
+      },
+      "claims": {
+        "P619": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P619",
+              "hash": "b501c97816018884102aeabdbabba1488825a577",
+              "datavalue": {
+                "value": {
+                  "time": "+1969-07-16T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 11,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P4241": [
+                {
+                  "snaktype": "value",
+                  "property": "P4241",
+                  "hash": "f7859e9e03ce392f98af613f5de19d25c648d43d",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 95067042,
+                      "id": "Q95067042"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P4241"
+            ],
+            "id": "Q43653$70d638f9-4969-75f2-8391-e525ba470bdb",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "5ba6cdcbe4fe3321cb0b2a4b7792abd6f60c8817",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "bcb6341b0e75f7d01c920138ffab519c55ddf940",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 6272367,
+                          "id": "Q6272367"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              },
+              {
+                "hash": "57777dd3d02a0d3f185d817dc9b1a5932d711299",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "81c00948baf5b4dcb9da7d6490856a0e416019c8",
+                      "datavalue": {
+                        "value": "https://www.nasa.gov/mission_pages/apollo/missions/apollo11.html",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "P17": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P17",
+              "hash": "be4c6eafa2984964f04be85667263f5642ba1a72",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 30,
+                  "id": "Q30"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$c5fc9e9b-4bf9-1c4d-4fec-71f19af24aa3",
+            "rank": "normal"
+          }
+        ],
+        "P373": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P373",
+              "hash": "20d856c1b7095b10c659362f31581902e661d19a",
+              "datavalue": {
+                "value": "Apollo 11",
+                "type": "string"
+              },
+              "datatype": "string"
+            },
+            "type": "statement",
+            "id": "q43653$5D38596E-CB78-47C7-B2EF-95E5C7A411D9",
+            "rank": "normal"
+          }
+        ],
+        "P227": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P227",
+              "hash": "41a20aa753c45fab0baa22483f568937539ed0d9",
+              "datavalue": {
+                "value": "4356607-8",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "q43653$95A7408E-8D0B-4602-97E9-FC0D8A4F6539",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 48183,
+                          "id": "Q48183"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "P375": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P375",
+              "hash": "186863ece6d8130011676972f077c265c51f6111",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 54363,
+                  "id": "Q54363"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2598": [
+                {
+                  "snaktype": "value",
+                  "property": "P2598",
+                  "hash": "5acebc86b3ce37244981920b5d59f4d10b84be32",
+                  "datavalue": {
+                    "value": "SA-506",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2598"
+            ],
+            "id": "q43653$1F7737AB-F3A7-45D6-8984-9B8A3C641627",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "5ba6cdcbe4fe3321cb0b2a4b7792abd6f60c8817",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "bcb6341b0e75f7d01c920138ffab519c55ddf940",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 6272367,
+                          "id": "Q6272367"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P137": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P137",
+              "hash": "8b2ab6e2110ad80767ac1ce9a57451ddf9e5ef02",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 23548,
+                  "id": "Q23548"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$8646808A-D663-449A-A719-720160938C07",
+            "rank": "normal"
+          }
+        ],
+        "P1029": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1029",
+              "hash": "536646f3050df74ece40fbeb4cdb0a3047efa42d",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 1615,
+                  "id": "Q1615"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P39": [
+                {
+                  "snaktype": "value",
+                  "property": "P39",
+                  "hash": "a2c664da108aff254ddba0e234d3bc23c5cec3f5",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 11077692,
+                      "id": "Q11077692"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P39"
+            ],
+            "id": "Q43653$992f9a31-4daf-d1f4-0ef2-5db6d683acce",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1029",
+              "hash": "4d2570cd543541656ea8225262e3bed03b2a4605",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 104859,
+                  "id": "Q104859"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P39": [
+                {
+                  "snaktype": "value",
+                  "property": "P39",
+                  "hash": "49e2af4246bf03f6fc0173ac523586d58f2dd96b",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 20114066,
+                      "id": "Q20114066"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P39"
+            ],
+            "id": "Q43653$d3e90629-49ee-78a5-6484-496944a82f12",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1029",
+              "hash": "feadf61ef038a27a37cc6a76359c0978de5454fd",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 2252,
+                  "id": "Q2252"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P39": [
+                {
+                  "snaktype": "value",
+                  "property": "P39",
+                  "hash": "ca3e60e6183e84e7705089240d769a07c04f140a",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 20114009,
+                      "id": "Q20114009"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P39"
+            ],
+            "id": "Q43653$f8873331-4e28-726b-dc61-941f7263b6ad",
+            "rank": "normal"
+          }
+        ],
+        "P646": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P646",
+              "hash": "e90c5a9360d57276909a7ba04416a7a46273973e",
+              "datavalue": {
+                "value": "/m/0hsp",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$A4DE045E-47B0-462D-A35A-31D171E46C97",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 15241312,
+                          "id": "Q15241312"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P577": [
+                    {
+                      "snaktype": "value",
+                      "property": "P577",
+                      "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2013-10-28T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P577"
+                ]
+              }
+            ]
+          }
+        ],
+        "P620": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P620",
+              "hash": "5a71db8e8bea3c58de7b646b7071d848fc2accdb",
+              "datavalue": {
+                "value": {
+                  "time": "+1969-07-24T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 11,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P4241": [
+                {
+                  "snaktype": "value",
+                  "property": "P4241",
+                  "hash": "189b0f80623c6f78c825fbc914dd4935e6840856",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 95089376,
+                      "id": "Q95089376"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P4241"
+            ],
+            "id": "Q43653$c08288eb-4115-fd87-2dca-8a82afc230a2",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "56c052437373d6d73e227867eb3b34bcfcd190b3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9ed550378b1193440a31117886f6c8ff4b17dfb7",
+                      "datavalue": {
+                        "value": "https://airandspace.si.edu/explore-and-learn/topics/apollo/apollo-program/landing-missions/apollo11-facts.cfm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              },
+              {
+                "hash": "108bed41b63d86adbbe02f5333fcde0d3c812498",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "cbe509042618c6ce8b458d3579bb13d8691d3563",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113568286,
+                          "id": "Q113568286"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P304": [
+                    {
+                      "snaktype": "value",
+                      "property": "P304",
+                      "hash": "23b053420390e461343ca1794d2d66cc1fd5ed19",
+                      "datavalue": {
+                        "value": "581",
+                        "type": "string"
+                      },
+                      "datatype": "string"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P304"
+                ]
+              }
+            ]
+          }
+        ],
+        "P522": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P522",
+              "hash": "12352818996a790e6a018f27d6499f407dd1a7ac",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 210448,
+                  "id": "Q210448"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$9ddcc5db-4a91-a593-345d-09efe0909e4f",
+            "rank": "normal"
+          }
+        ],
+        "P155": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P155",
+              "hash": "940593557016ba622faa827baf372c233c47c22f",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 191746,
+                  "id": "Q191746"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$a325f948-44fc-a34f-cfde-308b1b8c31ce",
+            "rank": "normal"
+          }
+        ],
+        "P156": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P156",
+              "hash": "8162a0d93d618959ccd5229dce29bdf06ea25d92",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 188433,
+                  "id": "Q188433"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$178eecf2-4f28-aa0f-cd8c-cb259dcb987a",
+            "rank": "normal"
+          }
+        ],
+        "P910": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P910",
+              "hash": "242781705966649f597e792bc34ed462b2116e1a",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 20926726,
+                  "id": "Q20926726"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$CAFE4DE7-30F7-4502-9C1B-F790AF873D77",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "P935": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P935",
+              "hash": "df4007d33aa2e0e39fb683dcd6e445d1b234e7be",
+              "datavalue": {
+                "value": "Apollo 11",
+                "type": "string"
+              },
+              "datatype": "string"
+            },
+            "type": "statement",
+            "id": "Q43653$C08ADE36-94AA-4AC5-9A3F-CEA0676F55D4",
+            "rank": "normal"
+          }
+        ],
+        "P2047": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2047",
+              "hash": "02f454707617ba1e3a1373bf825b791c86c234b8",
+              "datavalue": {
+                "value": {
+                  "amount": "+703115",
+                  "unit": "http://www.wikidata.org/entity/Q11574"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "id": "Q43653$53095cd7-4c53-b476-04f6-975aa609f781",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "56c052437373d6d73e227867eb3b34bcfcd190b3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9ed550378b1193440a31117886f6c8ff4b17dfb7",
+                      "datavalue": {
+                        "value": "https://airandspace.si.edu/explore-and-learn/topics/apollo/apollo-program/landing-missions/apollo11-facts.cfm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              },
+              {
+                "hash": "608ee24ab38a2d66b3e851b468d5fe1908eb13ab",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "cbe509042618c6ce8b458d3579bb13d8691d3563",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113568286,
+                          "id": "Q113568286"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P304": [
+                    {
+                      "snaktype": "value",
+                      "property": "P304",
+                      "hash": "8e9625d0f7fe2c8d5afa479aa5eec468249bca64",
+                      "datavalue": {
+                        "value": "580",
+                        "type": "string"
+                      },
+                      "datatype": "string"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P304"
+                ]
+              }
+            ]
+          }
+        ],
+        "P2045": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2045",
+              "hash": "074917d847dc7683e8a57f2d0ca0f9b09558fc13",
+              "datavalue": {
+                "value": {
+                  "amount": "+1.25",
+                  "unit": "http://www.wikidata.org/entity/Q28390"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2210": [
+                {
+                  "snaktype": "value",
+                  "property": "P2210",
+                  "hash": "b8eb8a200812399ddefec48f772991eeb6e1d666",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 405,
+                      "id": "Q405"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2210"
+            ],
+            "id": "Q43653$d496f520-40b7-b26a-68f3-f8eb83cd39d6",
+            "rank": "normal"
+          }
+        ],
+        "P1418": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1418",
+              "hash": "00a52016d3748fb66fe4f799fbe5854245239f8c",
+              "datavalue": {
+                "value": {
+                  "amount": "+30",
+                  "unit": "1"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2210": [
+                {
+                  "snaktype": "value",
+                  "property": "P2210",
+                  "hash": "b8eb8a200812399ddefec48f772991eeb6e1d666",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 405,
+                      "id": "Q405"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2210"
+            ],
+            "id": "Q43653$ddb2ab3a-4779-637d-397e-8cf0cf8fd1f1",
+            "rank": "normal"
+          }
+        ],
+        "P2146": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2146",
+              "hash": "e1ac81f61890e6e4ec58d9e3dca38c9f3906cfe4",
+              "datavalue": {
+                "value": {
+                  "amount": "+2",
+                  "unit": "http://www.wikidata.org/entity/Q25235"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2210": [
+                {
+                  "snaktype": "value",
+                  "property": "P2210",
+                  "hash": "b8eb8a200812399ddefec48f772991eeb6e1d666",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 405,
+                      "id": "Q405"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2210"
+            ],
+            "id": "Q43653$b6d6ef87-403d-d8f3-b2f8-e821738e43ea",
+            "rank": "normal"
+          }
+        ],
+        "P2244": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2244",
+              "hash": "865fb2ff9555109b08e24ba204c249213f90ea01",
+              "datavalue": {
+                "value": {
+                  "amount": "+100.9",
+                  "unit": "http://www.wikidata.org/entity/Q828224"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2210": [
+                {
+                  "snaktype": "value",
+                  "property": "P2210",
+                  "hash": "b8eb8a200812399ddefec48f772991eeb6e1d666",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 405,
+                      "id": "Q405"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2210"
+            ],
+            "id": "Q43653$031a9d55-4d1b-4841-a540-b3fdac970221",
+            "rank": "normal"
+          }
+        ],
+        "P2243": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2243",
+              "hash": "1da54430e5d3690fb882954e202f9fb1395cac2d",
+              "datavalue": {
+                "value": {
+                  "amount": "+122.4",
+                  "unit": "http://www.wikidata.org/entity/Q828224"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2210": [
+                {
+                  "snaktype": "value",
+                  "property": "P2210",
+                  "hash": "b8eb8a200812399ddefec48f772991eeb6e1d666",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 405,
+                      "id": "Q405"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2210"
+            ],
+            "id": "Q43653$f72b86b4-47f8-02cc-ecd0-ea4f63be5a10",
+            "rank": "normal"
+          }
+        ],
+        "P2067": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2067",
+              "hash": "898a5f527e0ef9a24619f91df752b60c97ad591e",
+              "datavalue": {
+                "value": {
+                  "amount": "+49734.6",
+                  "unit": "http://www.wikidata.org/entity/Q11570"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P1013": [
+                {
+                  "snaktype": "value",
+                  "property": "P1013",
+                  "hash": "b9ab67d1f3361a469cf4cab5cd593cc383674795",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 2333272,
+                      "id": "Q2333272"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P1013"
+            ],
+            "id": "Q43653$66b4ed1a-420d-d3bf-6be6-d3366f07f5a3",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "ef7ead321ca39dc450d29b42e5a9db262be787a4",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "cbe509042618c6ce8b458d3579bb13d8691d3563",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113568286,
+                          "id": "Q113568286"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P304": [
+                    {
+                      "snaktype": "value",
+                      "property": "P304",
+                      "hash": "dc2bb5fed8c9f1d32184d3e08150a785eff76d41",
+                      "datavalue": {
+                        "value": "585",
+                        "type": "string"
+                      },
+                      "datatype": "string"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P304"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2067",
+              "hash": "b4efa6fe4846d85053777fa6cfa6d44e4fc75806",
+              "datavalue": {
+                "value": {
+                  "amount": "+4931.9",
+                  "unit": "http://www.wikidata.org/entity/Q11570"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P1013": [
+                {
+                  "snaktype": "value",
+                  "property": "P1013",
+                  "hash": "e8e0b40bd8fbf4a7c43b8f7498ec942633477bf4",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 844947,
+                      "id": "Q844947"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P1013"
+            ],
+            "id": "Q43653$627c751a-457d-d95c-a27a-8e204aab1218",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "108bed41b63d86adbbe02f5333fcde0d3c812498",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "cbe509042618c6ce8b458d3579bb13d8691d3563",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113568286,
+                          "id": "Q113568286"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P304": [
+                    {
+                      "snaktype": "value",
+                      "property": "P304",
+                      "hash": "23b053420390e461343ca1794d2d66cc1fd5ed19",
+                      "datavalue": {
+                        "value": "581",
+                        "type": "string"
+                      },
+                      "datatype": "string"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P304"
+                ]
+              }
+            ]
+          }
+        ],
+        "P1158": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1158",
+              "hash": "d5d5027072d17d747c40e245c3c3e2c2aea9c7fb",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 98,
+                  "id": "Q98"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P625": [
+                {
+                  "snaktype": "value",
+                  "property": "P625",
+                  "hash": "60a357465b5ffb0f8030423b66cfd147485def5f",
+                  "datavalue": {
+                    "value": {
+                      "latitude": 13.316666666667,
+                      "longitude": -169.15,
+                      "altitude": null,
+                      "precision": 0.016666666666667,
+                      "globe": "http://www.wikidata.org/entity/Q2"
+                    },
+                    "type": "globecoordinate"
+                  },
+                  "datatype": "globe-coordinate"
+                }
+              ],
+              "P518": [
+                {
+                  "snaktype": "value",
+                  "property": "P518",
+                  "hash": "59c0968d131d27e23ecc87819b39d88e92fbcf33",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 1642255,
+                      "id": "Q1642255"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P625",
+              "P518"
+            ],
+            "id": "Q43653$ef367a06-402f-19b2-e47b-1849d6bda3cb",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "56c052437373d6d73e227867eb3b34bcfcd190b3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9ed550378b1193440a31117886f6c8ff4b17dfb7",
+                      "datavalue": {
+                        "value": "https://airandspace.si.edu/explore-and-learn/topics/apollo/apollo-program/landing-missions/apollo11-facts.cfm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              },
+              {
+                "hash": "196ae832a95969a1d2d8b370177ea647bc14f92d",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "bfc53f7c47f49f52b5cfc19f04e720f8d35ced07",
+                      "datavalue": {
+                        "value": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059A",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "P3015": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P3015",
+              "hash": "d3d7e767ae40fe1e1383da589db73bba4adb2108",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 111240,
+                  "id": "Q111240"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2868": [
+                {
+                  "snaktype": "value",
+                  "property": "P2868",
+                  "hash": "a5e4f5198fee0df05f1878822423736b429e2ac7",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 11077692,
+                      "id": "Q11077692"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2868"
+            ],
+            "id": "Q43653$b3210e80-46fa-a6bc-b94c-5b84dd2515e5",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P3015",
+              "hash": "8b64c0e8439f3b643a48d34bb0117e66143eb80c",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 19242,
+                  "id": "Q19242"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2868": [
+                {
+                  "snaktype": "value",
+                  "property": "P2868",
+                  "hash": "9e4001bb1554650efbd5da66ae3c0b0670a345ac",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 20114066,
+                      "id": "Q20114066"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2868"
+            ],
+            "id": "Q43653$c29de30c-484e-0741-6f61-555651fb93c3",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P3015",
+              "hash": "89b29873ea5fff4286c8942835780724ffab7ee5",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 318965,
+                  "id": "Q318965"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2868": [
+                {
+                  "snaktype": "value",
+                  "property": "P2868",
+                  "hash": "709ae814e8fb3861daa1de76221e993d10a961d5",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 20114009,
+                      "id": "Q20114009"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2868"
+            ],
+            "id": "Q43653$d44c561e-4f78-2588-9de7-32f45178a668",
+            "rank": "normal"
+          }
+        ],
+        "P1417": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1417",
+              "hash": "7755e7157e4e3470cb5bf9caa6ed2f52aec8090b",
+              "datavalue": {
+                "value": "topic/Apollo-11",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P1810": [
+                {
+                  "snaktype": "value",
+                  "property": "P1810",
+                  "hash": "3e8ddbad1972ad9d7116b8db4ada9a6e217a60b4",
+                  "datavalue": {
+                    "value": "Apollo 11",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P1810"
+            ],
+            "id": "Q43653$6c64ef04-47e2-5bd1-afa6-d3740fbe25b7",
+            "rank": "normal"
+          }
+        ],
+        "P3093": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P3093",
+              "hash": "746783122311425e3c60f27de0fa3926c988aeab",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 1141355,
+                  "id": "Q1141355"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$dcd92e0e-4d06-5b6b-e535-a8b8c450b603",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "56c052437373d6d73e227867eb3b34bcfcd190b3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9ed550378b1193440a31117886f6c8ff4b17dfb7",
+                      "datavalue": {
+                        "value": "https://airandspace.si.edu/explore-and-learn/topics/apollo/apollo-program/landing-missions/apollo11-facts.cfm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              },
+              {
+                "hash": "ad6a34772a2cd0d672a82d0f8cf3085631c296f9",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "cbe509042618c6ce8b458d3579bb13d8691d3563",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113568286,
+                          "id": "Q113568286"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P304": [
+                    {
+                      "snaktype": "value",
+                      "property": "P304",
+                      "hash": "26398c4bbe7dba1324b5f84a75fe2c69ccbc4f60",
+                      "datavalue": {
+                        "value": "583",
+                        "type": "string"
+                      },
+                      "datatype": "string"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P304"
+                ]
+              }
+            ]
+          }
+        ],
+        "P1876": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1876",
+              "hash": "216e85a320c647bba406311334227bf0138457a4",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 28101301,
+                  "id": "Q28101301"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$0052d3d4-413c-cc97-b7b9-032982397747",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1876",
+              "hash": "f1e51b459443af47066c43bd0d812522a9f8ae3e",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 28101302,
+                  "id": "Q28101302"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$30281689-4f01-16eb-b00e-b70f384daf1a",
+            "rank": "normal"
+          }
+        ],
+        "P1427": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1427",
+              "hash": "359d1671a294aae3d35bddfb2ba2b988342f6771",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 24256513,
+                  "id": "Q24256513"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$0D09E822-5689-4D9F-8B4F-ED34545523C4",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "5ba6cdcbe4fe3321cb0b2a4b7792abd6f60c8817",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "bcb6341b0e75f7d01c920138ffab519c55ddf940",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 6272367,
+                          "id": "Q6272367"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P3417": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P3417",
+              "hash": "7ea875336deeb8ec51f5f2ac95fe9ad3f60913f5",
+              "datavalue": {
+                "value": "Apollo-11-July-1969",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$28C0C74C-CCED-4309-9573-78D513617BAE",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "3b0a5bb3c1f955edce73740124f7d935698092ad",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "3ac9682e789a3a3791d4fd088b265ea03abef101",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 51711,
+                          "id": "Q51711"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P3417",
+              "hash": "8133c9894b05a6748423b0a3ae6989834e33cd10",
+              "datavalue": {
+                "value": "Apollo-11-1",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$B68680AC-32B6-4C02-9317-7AC8A2863297",
+            "rank": "normal"
+          }
+        ],
+        "P3430": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P3430",
+              "hash": "6eaae5a6333771944a5ad792ff17144ef2ce9730",
+              "datavalue": {
+                "value": "w69p85sx",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$ffcba9f1-4dbb-0822-458e-0ca924fa01c3",
+            "rank": "normal"
+          }
+        ],
+        "P244": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P244",
+              "hash": "483246327fe108671c1e173ece7400f3b1b22867",
+              "datavalue": {
+                "value": "n79129542",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P1810": [
+                {
+                  "snaktype": "value",
+                  "property": "P1810",
+                  "hash": "4206a8c2cc14f1d2e278fcdbf00cad642477ffff",
+                  "datavalue": {
+                    "value": "Apollo 11 (Spacecraft)",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P1810"
+            ],
+            "id": "Q43653$FF95F4E2-71D4-48BB-913C-D16C29357C60",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "ac5d47e9fbcc281bc0d27a205ae02e22ad24ce31",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "b560dc6b281a39d061e189d2eb299a426a06f1a2",
+                      "datavalue": {
+                        "value": "https://github.com/JohnMarkOckerbloom/ftl/blob/master/data/wikimap",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "0dcf4f64e93fdcc654e2c7534285881fe48b9f3d",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2019-04-03T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P813"
+                ]
+              }
+            ]
+          }
+        ],
+        "P361": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P361",
+              "hash": "7bf8300cce31644d1fb7e168b04f6f1c68920867",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 46611,
+                  "id": "Q46611"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "q43653$d1e0e61a-41f0-6e00-af57-014c7b020f38",
+            "rank": "normal"
+          }
+        ],
+        "P5905": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P5905",
+              "hash": "ffd6b63594c02040f386aebc6824f2985c64d982",
+              "datavalue": {
+                "value": "4055-58451",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$7602ADC5-AC54-4B38-85B4-64FDC363ED03",
+            "rank": "normal"
+          }
+        ],
+        "P949": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P949",
+              "hash": "c9b0640e6a8a166129853fa7980fc8535545dfde",
+              "datavalue": {
+                "value": "002083590",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$5c5d4ffa-467f-16f0-875e-13097d8fd3d2",
+            "rank": "normal"
+          }
+        ],
+        "P8408": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P8408",
+              "hash": "594b79988e32b89c8a03e89d3b4a78963dd3bd4a",
+              "datavalue": {
+                "value": "Apollo11",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$5FA968D6-A19A-414F-AFA3-5D43DAFF188B",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "9a681f9dd95c90224547c404e11295f4f7dcf54e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "9d5780dddffa8746637a9929a936ab6b0f601e24",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 64139102,
+                          "id": "Q64139102"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "622a5a27fa5b25e7e7984974e9db494cf8460990",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2020-07-09T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P813"
+                ]
+              }
+            ]
+          }
+        ],
+        "P268": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P268",
+              "hash": "5c095f9ebddac16765ba60cb829a3d117408e0ce",
+              "datavalue": {
+                "value": "12510596r",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$d037bef5-49ac-5516-e3ac-0871045ba26f",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "231e9b2e1c0bd488217bd79b9cea4a78134c4fc8",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "ff83fef26747ccafd09bfb1d90cb6c5a98d01318",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 13421502,
+                          "id": "Q13421502"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "0842ca5ccdf542bba35bd7d3a56ef37b3e1b0ab7",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2020-07-20T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P813"
+                ]
+              }
+            ]
+          }
+        ],
+        "P6262": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6262",
+              "hash": "ee4e3b0bba56f4730e9515bbeafb78f0ec13f180",
+              "datavalue": {
+                "value": "for-all-mankind:Apollo_11",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P1810": [
+                {
+                  "snaktype": "value",
+                  "property": "P1810",
+                  "hash": "3e8ddbad1972ad9d7116b8db4ada9a6e217a60b4",
+                  "datavalue": {
+                    "value": "Apollo 11",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ],
+              "P407": [
+                {
+                  "snaktype": "value",
+                  "property": "P407",
+                  "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 1860,
+                      "id": "Q1860"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P9675": [
+                {
+                  "snaktype": "value",
+                  "property": "P9675",
+                  "hash": "4ddd3118583c9f471d8f1b3f41135a038eaa16d7",
+                  "datavalue": {
+                    "value": "246",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P1810",
+              "P407",
+              "P9675"
+            ],
+            "id": "Q43653$EC9757F1-C88D-4168-9E8D-EE90553D8D1C",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "64548f1f88fad53be99d372623401d5f8e3f827e",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "bd42706b7f55509ba9fdbf4acbb8401bbba1568f",
+                      "datavalue": {
+                        "value": "https://for-all-mankind.fandom.com/wiki/Apollo_11",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "497ccbb0276dc3c7c746d1d49103a3d880091e6a",
+                      "datavalue": {
+                        "value": {
+                          "text": "Apollo 11 | For All Mankind Wiki | Fandom",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "c1642bb3c3eaf724236f56d38b6961c49132abd9",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2020-08-19T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476",
+                  "P813"
+                ]
+              }
+            ]
+          }
+        ],
+        "P1343": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1343",
+              "hash": "8c6c95b404edacb030f528f3eee5906c05bd8deb",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 63217791,
+                  "id": "Q63217791"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P304": [
+                {
+                  "snaktype": "value",
+                  "property": "P304",
+                  "hash": "587564898ba1c818316ca0a7af2bb0867f80d4bb",
+                  "datavalue": {
+                    "value": "18",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ],
+              "P3903": [
+                {
+                  "snaktype": "value",
+                  "property": "P3903",
+                  "hash": "7c905953a458b3d9f59948c324aad131bd6d2c92",
+                  "datavalue": {
+                    "value": "1",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ],
+              "P1810": [
+                {
+                  "snaktype": "value",
+                  "property": "P1810",
+                  "hash": "3e8ddbad1972ad9d7116b8db4ada9a6e217a60b4",
+                  "datavalue": {
+                    "value": "Apollo 11",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P304",
+              "P3903",
+              "P1810"
+            ],
+            "id": "Q43653$E9A12A03-D8AB-415E-A46E-5C1D0B4C9FC4",
+            "rank": "normal"
+          }
+        ],
+        "P31": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P31",
+              "hash": "03438673f5016ebbd87eb27f821af01abcd72137",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 752783,
+                  "id": "Q752783"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$a3bf7abc-449d-aae9-45f8-afd020a78a34",
+            "rank": "normal"
+          }
+        ],
+        "P154": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P154",
+              "hash": "be8029de1b11ca4c165417b1910bb1a3b532e1a3",
+              "datavalue": {
+                "value": "Apollo 11 insignia.png",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "id": "Q43653$35dc6ad6-4311-c4fd-07e6-324eb380745d",
+            "rank": "normal"
+          }
+        ],
+        "P793": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P793",
+              "hash": "7a0013c5e5c8b0d4263448ba1c10c1b90c7e9d87",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 797476,
+                  "id": "Q797476"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P276": [
+                {
+                  "snaktype": "value",
+                  "property": "P276",
+                  "hash": "b118f4b16c2790622a6ec6c6b2448a7e2d70787a",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 24256513,
+                      "id": "Q24256513"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P585": [
+                {
+                  "snaktype": "value",
+                  "property": "P585",
+                  "hash": "20a1563fc131f6758611ba7158cf53a0a2e72aba",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-16T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P276",
+              "P585"
+            ],
+            "id": "Q43653$6BACDAEF-0162-4539-BEBC-E55B55D25401",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "5ba6cdcbe4fe3321cb0b2a4b7792abd6f60c8817",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "bcb6341b0e75f7d01c920138ffab519c55ddf940",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 6272367,
+                          "id": "Q6272367"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              },
+              {
+                "hash": "1e475d477495df459cabe4b30cabb43c0bcdcc92",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "81c00948baf5b4dcb9da7d6490856a0e416019c8",
+                      "datavalue": {
+                        "value": "https://www.nasa.gov/mission_pages/apollo/missions/apollo11.html",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "03db0128ac4fdfd7fbcb4516d3e00344e3d3cc41",
+                      "datavalue": {
+                        "value": {
+                          "text": "Apollo 11 Mission Overview",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P793",
+              "hash": "8a1645fefaa49ee7a6bf35b8340dc3151fd61c31",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 557450,
+                  "id": "Q557450"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "0503359a519733f2f74ea9b4c849ccfd8b74f3ac",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-16T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "80b5e47cf5dfcfc4b521701886a311338e5e436a",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-20T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P121": [
+                {
+                  "snaktype": "value",
+                  "property": "P121",
+                  "hash": "2f39040b240a260b4c668adcd37a90e08ad03c23",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 28101301,
+                      "id": "Q28101301"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                },
+                {
+                  "snaktype": "value",
+                  "property": "P121",
+                  "hash": "50d070dd37fdb82bdc836fcbedddf76e5d92c387",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 28101302,
+                      "id": "Q28101302"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P580",
+              "P582",
+              "P121"
+            ],
+            "id": "Q43653$fd714822-4491-3999-d9f2-6ee6aeaf154c",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P793",
+              "hash": "f0e22748316b476c84c81d14fe20faea2ef231df",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 65945161,
+                  "id": "Q65945161"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "e523bc397d530898bde6a611d023ac320e6b98f2",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-19T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "70be448bcaa86163f1e948dc9509128a06ca7cd8",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-22T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P121": [
+                {
+                  "snaktype": "value",
+                  "property": "P121",
+                  "hash": "2f39040b240a260b4c668adcd37a90e08ad03c23",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 28101301,
+                      "id": "Q28101301"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P522": [
+                {
+                  "snaktype": "value",
+                  "property": "P522",
+                  "hash": "12352818996a790e6a018f27d6499f407dd1a7ac",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 210448,
+                      "id": "Q210448"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P580",
+              "P582",
+              "P121",
+              "P522"
+            ],
+            "id": "Q43653$d1889f33-4db2-26d6-e638-d26a4752c05a",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P793",
+              "hash": "b08ad784442ab13e57248f67a59231c44e4b79ad",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 495307,
+                  "id": "Q495307"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "e4c2f3aadd864b455f70173be513e8232a3aec1a",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-20T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "3a6d2416143c9a4e661a17f4434c3b7637134f8c",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-21T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P276": [
+                {
+                  "snaktype": "value",
+                  "property": "P276",
+                  "hash": "a1535db6438614a03ba2a22c280a9ea31d477dd9",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 320936,
+                      "id": "Q320936"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P121": [
+                {
+                  "snaktype": "value",
+                  "property": "P121",
+                  "hash": "50d070dd37fdb82bdc836fcbedddf76e5d92c387",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 28101302,
+                      "id": "Q28101302"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P2047": [
+                {
+                  "snaktype": "value",
+                  "property": "P2047",
+                  "hash": "c7209bee21cdd26f5ea3f076af0cad380bd58469",
+                  "datavalue": {
+                    "value": {
+                      "amount": "+77901",
+                      "unit": "http://www.wikidata.org/entity/Q11574"
+                    },
+                    "type": "quantity"
+                  },
+                  "datatype": "quantity"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P580",
+              "P582",
+              "P276",
+              "P121",
+              "P2047"
+            ],
+            "id": "Q43653$51a27aa3-45da-8c8a-d9c8-1ca95359e60a",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "b380de5af00312658271aec503de4248b816bd7c",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "4b8a1b0a79433253336719c458bc7504c464d6b9",
+                      "datavalue": {
+                        "value": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              },
+              {
+                "hash": "56c052437373d6d73e227867eb3b34bcfcd190b3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9ed550378b1193440a31117886f6c8ff4b17dfb7",
+                      "datavalue": {
+                        "value": "https://airandspace.si.edu/explore-and-learn/topics/apollo/apollo-program/landing-missions/apollo11-facts.cfm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P793",
+              "hash": "48139d2f8bf239426dd561ad9448f51cd28029df",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 182020,
+                  "id": "Q182020"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P1114": [
+                {
+                  "snaktype": "value",
+                  "property": "P1114",
+                  "hash": "9d780ee198074963faf438f66fe68ee4315db6dd",
+                  "datavalue": {
+                    "value": {
+                      "amount": "+1",
+                      "unit": "1"
+                    },
+                    "type": "quantity"
+                  },
+                  "datatype": "quantity"
+                }
+              ],
+              "P2047": [
+                {
+                  "snaktype": "value",
+                  "property": "P2047",
+                  "hash": "4e3952f3f50a938bbb13a4aeed1836ed3e06d3ca",
+                  "datavalue": {
+                    "value": {
+                      "amount": "+9060",
+                      "unit": "http://www.wikidata.org/entity/Q11574"
+                    },
+                    "type": "quantity"
+                  },
+                  "datatype": "quantity"
+                }
+              ],
+              "P276": [
+                {
+                  "snaktype": "value",
+                  "property": "P276",
+                  "hash": "a1535db6438614a03ba2a22c280a9ea31d477dd9",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 320936,
+                      "id": "Q320936"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P1114",
+              "P2047",
+              "P276"
+            ],
+            "id": "Q43653$10f42b0c-4d58-36f7-f1ec-2a0b8ff0201c",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "56c052437373d6d73e227867eb3b34bcfcd190b3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9ed550378b1193440a31117886f6c8ff4b17dfb7",
+                      "datavalue": {
+                        "value": "https://airandspace.si.edu/explore-and-learn/topics/apollo/apollo-program/landing-missions/apollo11-facts.cfm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P793",
+              "hash": "8a1645fefaa49ee7a6bf35b8340dc3151fd61c31",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 557450,
+                  "id": "Q557450"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P580": [
+                {
+                  "snaktype": "value",
+                  "property": "P580",
+                  "hash": "e8e845c168e563a342d582a3ca42313a44f9c5f9",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-21T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P582": [
+                {
+                  "snaktype": "value",
+                  "property": "P582",
+                  "hash": "3a6d2416143c9a4e661a17f4434c3b7637134f8c",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-21T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P121": [
+                {
+                  "snaktype": "value",
+                  "property": "P121",
+                  "hash": "2f39040b240a260b4c668adcd37a90e08ad03c23",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 28101301,
+                      "id": "Q28101301"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                },
+                {
+                  "snaktype": "value",
+                  "property": "P121",
+                  "hash": "50d070dd37fdb82bdc836fcbedddf76e5d92c387",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 28101302,
+                      "id": "Q28101302"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P580",
+              "P582",
+              "P121"
+            ],
+            "id": "Q43653$bb19c668-4be4-3bc3-68f9-1c9a3a014f47",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P793",
+              "hash": "454440afc1cb0789bb4f463c13a01dccef2ca99a",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 1642255,
+                  "id": "Q1642255"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P585": [
+                {
+                  "snaktype": "value",
+                  "property": "P585",
+                  "hash": "dbc3f7a2d392b8bd7577630a71b59b2f8463a928",
+                  "datavalue": {
+                    "value": {
+                      "time": "+1969-07-24T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P625": [
+                {
+                  "snaktype": "value",
+                  "property": "P625",
+                  "hash": "60a357465b5ffb0f8030423b66cfd147485def5f",
+                  "datavalue": {
+                    "value": {
+                      "latitude": 13.316666666667,
+                      "longitude": -169.15,
+                      "altitude": null,
+                      "precision": 0.016666666666667,
+                      "globe": "http://www.wikidata.org/entity/Q2"
+                    },
+                    "type": "globecoordinate"
+                  },
+                  "datatype": "globe-coordinate"
+                }
+              ],
+              "P276": [
+                {
+                  "snaktype": "value",
+                  "property": "P276",
+                  "hash": "5dec8a0661b2a63ca76dc5548217e8a5089a3451",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 98,
+                      "id": "Q98"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P121": [
+                {
+                  "snaktype": "value",
+                  "property": "P121",
+                  "hash": "6504eba1b66cc328e9404cc16edd9b7785aef532",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 85753536,
+                      "id": "Q85753536"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P585",
+              "P625",
+              "P276",
+              "P121"
+            ],
+            "id": "Q43653$5F64D67E-803C-4A79-99D0-AF5126463E06",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "56c052437373d6d73e227867eb3b34bcfcd190b3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9ed550378b1193440a31117886f6c8ff4b17dfb7",
+                      "datavalue": {
+                        "value": "https://airandspace.si.edu/explore-and-learn/topics/apollo/apollo-program/landing-missions/apollo11-facts.cfm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "P8189": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P8189",
+              "hash": "4f1dde9ed8bce9f903adb6305ad565262530ae79",
+              "datavalue": {
+                "value": "987007594503605171",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$046AA7ED-DADF-4665-8C6C-E4AD2772269D",
+            "rank": "normal"
+          }
+        ],
+        "P1889": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1889",
+              "hash": "bed20eaae496229fde1be90a420ee5a8c49b1752",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 14755864,
+                  "id": "Q14755864"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$2E31F6BB-3396-4FA1-8EA8-8048C57F6828",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "766f3f8cc639d724d77d85952e09b1699f020b2e",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "39224a9c2e8ce5424defbd16603d25771956c7fc",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 1551807,
+                          "id": "Q1551807"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P4656": [
+                    {
+                      "snaktype": "value",
+                      "property": "P4656",
+                      "hash": "e39b79590ae64e248133a5e87c2b6420fe5e8376",
+                      "datavalue": {
+                        "value": "https://pl.wikipedia.org/w/index.php?title=Apollo_11&oldid=65936071",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143",
+                  "P4656"
+                ]
+              }
+            ]
+          }
+        ],
+        "P8313": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P8313",
+              "hash": "e6e65de8ca62398174e1e23d615a2f83991e5fe8",
+              "datavalue": {
+                "value": "Apollo_11",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$F8DC6927-838C-47E9-AA69-EEFCF0B6BBFD",
+            "rank": "normal"
+          }
+        ],
+        "P10": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P10",
+              "hash": "237c9f395f6bc9c99f5f29bc14a9578cd7a47b9f",
+              "datavalue": {
+                "value": "AP11 FINAL APPROACH.ogv",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "id": "Q43653$C53B2ACE-AE97-45AF-8E3E-AA8126E16D52",
+            "rank": "normal"
+          }
+        ],
+        "P5008": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P5008",
+              "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 6173448,
+                  "id": "Q6173448"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P585": [
+                {
+                  "snaktype": "value",
+                  "property": "P585",
+                  "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2022-10-31T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P585"
+            ],
+            "id": "Q43653$7C111ABC-CFF9-4DF9-BCAB-E0C702B17830",
+            "rank": "normal"
+          }
+        ],
+        "P18": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P18",
+              "hash": "4c12f8d14e92b25751836b7bce9a9c2edc47d8ad",
+              "datavalue": {
+                "value": "Apollo 11 Crew.jpg",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P180": [
+                {
+                  "snaktype": "value",
+                  "property": "P180",
+                  "hash": "0ac8cbe9440734da890e747d81a3f611dd782f93",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 345844,
+                      "id": "Q345844"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P2096": [
+                {
+                  "snaktype": "value",
+                  "property": "P2096",
+                  "hash": "05b213afdbfeb2aaee97461fdc50759228e24048",
+                  "datavalue": {
+                    "value": {
+                      "text": "D'esquerra a dreta: Neil Armstrong,  Michael Collins, Buzz Aldrin,",
+                      "language": "ca"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                },
+                {
+                  "snaktype": "value",
+                  "property": "P2096",
+                  "hash": "2b60f88b4d7c4de74722b760686986a93807cd4b",
+                  "datavalue": {
+                    "value": {
+                      "text": "Crew of Apollo 11. From left: Neil Armstrong, Michael Collins, and Buzz Aldrin.",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P180",
+              "P2096"
+            ],
+            "id": "Q43653$e85a6034-494b-5cb2-304b-df6627b10ac3",
+            "rank": "preferred"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P18",
+              "hash": "cc9c391fc2bb43511073af1d45c629e7c321d575",
+              "datavalue": {
+                "value": "Apollo 11 Launch - GPN-2000-000630.jpg",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P180": [
+                {
+                  "snaktype": "value",
+                  "property": "P180",
+                  "hash": "1da63154075b6468f90bcfe8e83e186494aefed3",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 797476,
+                      "id": "Q797476"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P2096": [
+                {
+                  "snaktype": "value",
+                  "property": "P2096",
+                  "hash": "81ae12d26fe57b45f31260ec29146531e4938b1c",
+                  "datavalue": {
+                    "value": {
+                      "text": "Lanzamiento del Saturno V durante la misión Apolo 11",
+                      "language": "es"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                },
+                {
+                  "snaktype": "value",
+                  "property": "P2096",
+                  "hash": "b25ae1878441d802ffc2cbcc957c5d2b46a56f98",
+                  "datavalue": {
+                    "value": {
+                      "text": "Launch of a Saturn V rocket during Apollo 11",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                },
+                {
+                  "snaktype": "value",
+                  "property": "P2096",
+                  "hash": "b67b3a48286716423f108dd113129a79cc2102fd",
+                  "datavalue": {
+                    "value": {
+                      "text": "Llançament del Saturn V portant la nau Apollo 11",
+                      "language": "ca"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P180",
+              "P2096"
+            ],
+            "id": "Q43653$80979547-42d5-3be2-f627-985e1eaf4847",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P18",
+              "hash": "c203a8486fff504ae9244d9adf687bd8a7ed9bd9",
+              "datavalue": {
+                "value": "Buzz Aldrin's bootprint on the Moon, AS11-40-5877 (21472308758).jpg",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "id": "Q43653$DF891323-C041-404E-A824-2C88E7F31904",
+            "rank": "normal"
+          }
+        ],
+        "P1448": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1448",
+              "hash": "1749cfffea6e1aab5e95855aa0933e27642c7051",
+              "datavalue": {
+                "value": {
+                  "text": "Apollo 11",
+                  "language": "en"
+                },
+                "type": "monolingualtext"
+              },
+              "datatype": "monolingualtext"
+            },
+            "type": "statement",
+            "id": "Q43653$c047fc84-46a5-ff95-1ec8-5669ad24fe27",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "33c9c4ce2aa56492166b9c57f487250ba1459cb9",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "35d9742e8dffa4666659b6c618c9270119449692",
+                      "datavalue": {
+                        "value": "https://history.nasa.gov/SP-4029/Apollo_18-10_Designations.htm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "P1617": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1617",
+              "hash": "bd0874c5607a3f9ed257e850892982be06bb27f7",
+              "datavalue": {
+                "value": "28dcad35-3ff5-4e0e-8c37-6a3dcf3208a6",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$C6C172C4-E7A6-442D-97C8-A07A2F2FFF71",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "8582d8416671f1f2567247201bac753552435ca5",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "ea55dc6ac5c3ab77c77d4ae7979e3276d0d4cd20",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 18336371,
+                          "id": "Q18336371"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P6200": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6200",
+              "hash": "5df3f1f07bedb3279f309b8f5a94a6fc3752b147",
+              "datavalue": {
+                "value": "cdx524q7474t",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$35f46587-083a-470d-8eac-3174cd8d007e",
+            "rank": "normal"
+          }
+        ],
+        "P4896": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P4896",
+              "hash": "6178b3fa71802e4d1a7d4e922904e276654c8449",
+              "datavalue": {
+                "value": "Cm exterior-render ready.stl",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2096": [
+                {
+                  "snaktype": "value",
+                  "property": "P2096",
+                  "hash": "5bda78f8c4394b18fbfb4da080db04f6db7c23af",
+                  "datavalue": {
+                    "value": {
+                      "text": "exterior",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2096"
+            ],
+            "id": "Q43653$1fe3bdbf-4c87-a901-a74b-0e0da8ecd047",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P4896",
+              "hash": "6137beabf36b04751df2c6ab889d8ba15a44aa9a",
+              "datavalue": {
+                "value": "Cm interior-render ready (NASA & Smithsonian Institution).stl",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2096": [
+                {
+                  "snaktype": "value",
+                  "property": "P2096",
+                  "hash": "beb7d602151b7de40be7007d447397c44a47b612",
+                  "datavalue": {
+                    "value": {
+                      "text": "interior",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2096"
+            ],
+            "id": "Q43653$16ebd1b6-4988-7156-4674-08bd03411397",
+            "rank": "normal"
+          }
+        ],
+        "P12086": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P12086",
+              "hash": "752ed704b7380b1aac3806f43521d8255c1c535a",
+              "datavalue": {
+                "value": "Apollo_11",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P9675": [
+                {
+                  "snaktype": "value",
+                  "property": "P9675",
+                  "hash": "62e9835f3d65f62c0d1aec5ce315c424fe638447",
+                  "datavalue": {
+                    "value": "91162",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P9675"
+            ],
+            "id": "Q43653$A7C6949E-6670-40DF-A482-EB3C34E0EC91",
+            "rank": "normal"
+          }
+        ],
+        "P213": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P213",
+              "hash": "434dcfbde8ad0b495f19cdeab85522ba6106a27f",
+              "datavalue": {
+                "value": "0000000123370045",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$52a0e547-4701-ba1e-8b81-6d84068967b8",
+            "rank": "normal"
+          }
+        ],
+        "P214": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P214",
+              "hash": "a6ff0f4846941a2b5d2e5a0c2399bab046d38352",
+              "datavalue": {
+                "value": "145407613",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$cf27efb4-4bcb-5892-71fe-90babd4b11e4",
+            "rank": "normal"
+          }
+        ],
+        "P12800": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P12800",
+              "hash": "caf6b33858e2045d5b34127ed0bb76dc9df3dabf",
+              "datavalue": {
+                "value": "es:Apolo_11",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$B8656191-1DB4-4A18-AE71-8D0402C1C08C",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P12800",
+              "hash": "48e6e0ae2f63dec5b4fddda679ab26efc03a24d5",
+              "datavalue": {
+                "value": "fr:Apollo_11",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$CBE9309F-95C4-46C9-BC06-3B75700BE701",
+            "rank": "normal"
+          }
+        ],
+        "P7699": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P7699",
+              "hash": "7d272932ea564524446fc41ffcd86a44a70b2b3b",
+              "datavalue": {
+                "value": "LNB:DOii;=B1",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "q43653$13a2ba2e-42aa-cda0-1dcd-ffcf8c6c3a76",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "571fbba7f9d47e06153b099de95c3f3147bde3ef",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 54919,
+                          "id": "Q54919"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P214": [
+                    {
+                      "snaktype": "value",
+                      "property": "P214",
+                      "hash": "a6ff0f4846941a2b5d2e5a0c2399bab046d38352",
+                      "datavalue": {
+                        "value": "145407613",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "8ebc6ae76ad56cfe1f31d21b977602909f8902ed",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2025-02-08T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P214",
+                  "P813"
+                ]
+              }
+            ]
+          }
+        ],
+        "P989": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P989",
+              "hash": "a25e4c202e58cb5920063f9c7bdc94d404009aa2",
+              "datavalue": {
+                "value": "En-Apollo 11-article.ogg",
+                "type": "string"
+              },
+              "datatype": "commonsMedia"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P407": [
+                {
+                  "snaktype": "value",
+                  "property": "P407",
+                  "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 1860,
+                      "id": "Q1860"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P10135": [
+                {
+                  "snaktype": "value",
+                  "property": "P10135",
+                  "hash": "80032d7110347d9bb4b833ff1dd6779d014a140a",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2020-07-13T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P407",
+              "P10135"
+            ],
+            "id": "Q43653$8D841A5E-3284-48AA-B0DA-60D8E2D4F022",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "c4c03ed9a44f5f8c9e70c63bf319ff8d1aeddae4",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P4656": [
+                    {
+                      "snaktype": "value",
+                      "property": "P4656",
+                      "hash": "9d3f2249235aa1b75612641706be88ff24402168",
+                      "datavalue": {
+                        "value": "https://en.wikipedia.org/w/index.php?title=Apollo_11&oldid=1283997361",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143",
+                  "P4656"
+                ]
+              }
+            ]
+          }
+        ],
+        "P13591": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P13591",
+              "hash": "2ae39cc1082b7108ba1b6ae362c5755430534ad8",
+              "datavalue": {
+                "value": "group/fd027bd5-4a78-4c3c-9634-8e872aa9921f",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$2D930A52-5597-4AE1-8078-586886EDFB38",
+            "rank": "normal"
+          }
+        ],
+        "P13772": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P13772",
+              "hash": "05c00b67fa1dfb8b0e21cc89fd31a9fdff123b7d",
+              "datavalue": {
+                "value": "apollo-11-spacecraft",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q43653$0D274204-4579-44F4-9CB7-F70EA126172E",
+            "rank": "normal"
+          }
+        ],
+        "P1324": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1324",
+              "hash": "19136cab9fb6c58157d8588f3bd31c259125aecb",
+              "datavalue": {
+                "value": "https://github.com/chrislgarry/Apollo-11",
+                "type": "string"
+              },
+              "datatype": "url"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P8423": [
+                {
+                  "snaktype": "value",
+                  "property": "P8423",
+                  "hash": "ce121f772d88712a3b496a80650ebcbc56afe6b9",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 186055,
+                      "id": "Q186055"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P10627": [
+                {
+                  "snaktype": "value",
+                  "property": "P10627",
+                  "hash": "5e1fad984a9cf0e6be2c68760182ee59832c285a",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 364,
+                      "id": "Q364"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P518": [
+                {
+                  "snaktype": "value",
+                  "property": "P518",
+                  "hash": "4c79264ee5082a149f56dc29676795f3122bc1c7",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 138875,
+                      "id": "Q138875"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P1810": [
+                {
+                  "snaktype": "value",
+                  "property": "P1810",
+                  "hash": "0a4833481330acecdd0c0be148ebd6f3808dbfc3",
+                  "datavalue": {
+                    "value": "Luminary 099",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                },
+                {
+                  "snaktype": "value",
+                  "property": "P1810",
+                  "hash": "72ae961b59a2891dd3b01eaf18d0d69a35a59386",
+                  "datavalue": {
+                    "value": "Comanche 055",
+                    "type": "string"
+                  },
+                  "datatype": "string"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P8423",
+              "P10627",
+              "P518",
+              "P1810"
+            ],
+            "id": "Q43653$EB74C1C0-B971-4DF2-B447-96A81FCCE65B",
+            "rank": "normal"
+          }
+        ],
+        "P1401": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P1401",
+              "hash": "a246b90eb16dadeda2514c579d883bd8838c7d87",
+              "datavalue": {
+                "value": "https://github.com/chrislgarry/Apollo-11/issues",
+                "type": "string"
+              },
+              "datatype": "url"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P10627": [
+                {
+                  "snaktype": "value",
+                  "property": "P10627",
+                  "hash": "5e1fad984a9cf0e6be2c68760182ee59832c285a",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 364,
+                      "id": "Q364"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P518": [
+                {
+                  "snaktype": "value",
+                  "property": "P518",
+                  "hash": "4c79264ee5082a149f56dc29676795f3122bc1c7",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 138875,
+                      "id": "Q138875"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P10627",
+              "P518"
+            ],
+            "id": "Q43653$AB6707D4-7131-4E41-B39A-BCE30F8A9CE4",
+            "rank": "normal"
+          }
+        ],
+        "P6104": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "83b4472b0032093f203aa5524d06db61856c49ed",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 8502972,
+                  "id": "Q8502972"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$417bda3d-4e8e-aab6-7b79-4ee51e561025",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "4bb37b7d940a3aa0afa4b3a0375db0c037136f6e",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 13476345,
+                  "id": "Q13476345"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$8a0bcd11-47e8-2085-243b-55200de0ed3d",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "581b3c1f15d115772da6c8d6de9dd1215043a797",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 11030684,
+                  "id": "Q11030684"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$e687e481-4575-9bee-782d-d1e13422424d",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "6206d767d146af9ce2b406bb16a0841052feec63",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 10816993,
+                  "id": "Q10816993"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$d66f82d3-4d8e-bce5-ceda-b54a69a21a9c",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "67bc34bd96131e9923ca3639c6ba47b3b637d6cd",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 17331366,
+                  "id": "Q17331366"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$c11ecca3-4537-5d2f-966a-6d230fa8e378",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "5de1812bc32b57f4653e4a27fcc1e1d8396a5eed",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 137589058,
+                  "id": "Q137589058"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$457fc657-4c48-76b7-e5c8-23f9e4041ed6",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "cea63be589841b0b05a581b55dd2bf594b7785e1",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 20669664,
+                  "id": "Q20669664"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$2c51429e-4886-a856-2987-15f0cd992330",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "d166e153073cfe9036f72d1541b78b1f08646538",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 15884958,
+                  "id": "Q15884958"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$d4688094-4fbc-b964-6cc7-fd973749afc8",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "733547688679f239bb3c0b9fe622837a40cf1a37",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 21830400,
+                  "id": "Q21830400"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$ee578096-48ab-fac4-3267-ffc5c650a9a1",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "57b51620d2b2c22c0104cb4402a3dbe16455e062",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 135105817,
+                  "id": "Q135105817"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$4025a565-4004-2ee3-38d9-acfd15c4bd82",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P6104",
+              "hash": "c01210aa4f013bee79b16ea77cbf0d20d58c0956",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 8486702,
+                  "id": "Q8486702"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q43653$95b5cc87-4786-ded9-b6ef-3762c018d91a",
+            "rank": "normal"
+          }
+        ]
+      },
+      "sitelinks": {
+        "itwikiquote": {
+          "site": "itwikiquote",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://it.wikiquote.org/wiki/Apollo_11"
+        },
+        "enwikiquote": {
+          "site": "enwikiquote",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://en.wikiquote.org/wiki/Apollo_11"
+        },
+        "srwikinews": {
+          "site": "srwikinews",
+          "title": "Категорија:Аполо 11.",
+          "badges": [],
+          "url": "https://sr.wikinews.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%98%D0%B0:%D0%90%D0%BF%D0%BE%D0%BB%D0%BE_11."
+        },
+        "ruwikinews": {
+          "site": "ruwikinews",
+          "title": "Категория:Аполлон-11",
+          "badges": [],
+          "url": "https://ru.wikinews.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD-11"
+        },
+        "enwiki": {
+          "site": "enwiki",
+          "title": "Apollo 11",
+          "badges": [
+            "Q17437796"
+          ],
+          "url": "https://en.wikipedia.org/wiki/Apollo_11"
+        },
+        "dewiki": {
+          "site": "dewiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://de.wikipedia.org/wiki/Apollo_11"
+        },
+        "frwiki": {
+          "site": "frwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://fr.wikipedia.org/wiki/Apollo_11"
+        },
+        "eswiki": {
+          "site": "eswiki",
+          "title": "Apolo 11",
+          "badges": [
+            "Q17437796"
+          ],
+          "url": "https://es.wikipedia.org/wiki/Apolo_11"
+        },
+        "ruwiki": {
+          "site": "ruwiki",
+          "title": "Аполлон-11",
+          "badges": [
+            "Q17437796"
+          ],
+          "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD-11"
+        },
+        "itwiki": {
+          "site": "itwiki",
+          "title": "Apollo 11",
+          "badges": [
+            "Q17437798"
+          ],
+          "url": "https://it.wikipedia.org/wiki/Apollo_11"
+        },
+        "jawiki": {
+          "site": "jawiki",
+          "title": "アポロ11号",
+          "badges": [],
+          "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%9D%E3%83%AD11%E5%8F%B7"
+        },
+        "nlwiki": {
+          "site": "nlwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://nl.wikipedia.org/wiki/Apollo_11"
+        },
+        "plwiki": {
+          "site": "plwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://pl.wikipedia.org/wiki/Apollo_11"
+        },
+        "ptwiki": {
+          "site": "ptwiki",
+          "title": "Apollo 11",
+          "badges": [
+            "Q17437796"
+          ],
+          "url": "https://pt.wikipedia.org/wiki/Apollo_11"
+        },
+        "zhwiki": {
+          "site": "zhwiki",
+          "title": "阿波罗11号",
+          "badges": [
+            "Q17437796"
+          ],
+          "url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%B3%A2%E7%BD%9711%E5%8F%B7"
+        },
+        "svwiki": {
+          "site": "svwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://sv.wikipedia.org/wiki/Apollo_11"
+        },
+        "fawiki": {
+          "site": "fawiki",
+          "title": "آپولو ۱۱",
+          "badges": [],
+          "url": "https://fa.wikipedia.org/wiki/%D8%A2%D9%BE%D9%88%D9%84%D9%88_%DB%B1%DB%B1"
+        },
+        "hewiki": {
+          "site": "hewiki",
+          "title": "אפולו 11",
+          "badges": [],
+          "url": "https://he.wikipedia.org/wiki/%D7%90%D7%A4%D7%95%D7%9C%D7%95_11"
+        },
+        "trwiki": {
+          "site": "trwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://tr.wikipedia.org/wiki/Apollo_11"
+        },
+        "huwiki": {
+          "site": "huwiki",
+          "title": "Apollo–11",
+          "badges": [
+            "Q17437796"
+          ],
+          "url": "https://hu.wikipedia.org/wiki/Apollo%E2%80%9311"
+        },
+        "fiwiki": {
+          "site": "fiwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://fi.wikipedia.org/wiki/Apollo_11"
+        },
+        "arwiki": {
+          "site": "arwiki",
+          "title": "أبولو 11",
+          "badges": [],
+          "url": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88%D9%84%D9%88_11"
+        },
+        "viwiki": {
+          "site": "viwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://vi.wikipedia.org/wiki/Apollo_11"
+        },
+        "nowiki": {
+          "site": "nowiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://no.wikipedia.org/wiki/Apollo_11"
+        },
+        "ukwiki": {
+          "site": "ukwiki",
+          "title": "Аполлон-11",
+          "badges": [],
+          "url": "https://uk.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD-11"
+        },
+        "kowiki": {
+          "site": "kowiki",
+          "title": "아폴로 11호",
+          "badges": [],
+          "url": "https://ko.wikipedia.org/wiki/%EC%95%84%ED%8F%B4%EB%A1%9C_11%ED%98%B8"
+        },
+        "cawiki": {
+          "site": "cawiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ca.wikipedia.org/wiki/Apollo_11"
+        },
+        "cswiki": {
+          "site": "cswiki",
+          "title": "Apollo 11",
+          "badges": [
+            "Q17437798"
+          ],
+          "url": "https://cs.wikipedia.org/wiki/Apollo_11"
+        },
+        "srwiki": {
+          "site": "srwiki",
+          "title": "Аполо 11",
+          "badges": [],
+          "url": "https://sr.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BE_11"
+        },
+        "rowiki": {
+          "site": "rowiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ro.wikipedia.org/wiki/Apollo_11"
+        },
+        "idwiki": {
+          "site": "idwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://id.wikipedia.org/wiki/Apollo_11"
+        },
+        "dawiki": {
+          "site": "dawiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://da.wikipedia.org/wiki/Apollo_11"
+        },
+        "simplewiki": {
+          "site": "simplewiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://simple.wikipedia.org/wiki/Apollo_11"
+        },
+        "bgwiki": {
+          "site": "bgwiki",
+          "title": "Аполо 11",
+          "badges": [],
+          "url": "https://bg.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BE_11"
+        },
+        "afwiki": {
+          "site": "afwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://af.wikipedia.org/wiki/Apollo_11"
+        },
+        "amwiki": {
+          "site": "amwiki",
+          "title": "አፖሎ ፲፩",
+          "badges": [],
+          "url": "https://am.wikipedia.org/wiki/%E1%8A%A0%E1%8D%96%E1%88%8E_%E1%8D%B2%E1%8D%A9"
+        },
+        "aswiki": {
+          "site": "aswiki",
+          "title": "এপ'ল' ১১",
+          "badges": [],
+          "url": "https://as.wikipedia.org/wiki/%E0%A6%8F%E0%A6%AA%27%E0%A6%B2%27_%E0%A7%A7%E0%A7%A7"
+        },
+        "azwiki": {
+          "site": "azwiki",
+          "title": "Apollon 11",
+          "badges": [],
+          "url": "https://az.wikipedia.org/wiki/Apollon_11"
+        },
+        "azbwiki": {
+          "site": "azbwiki",
+          "title": "آپولو 11",
+          "badges": [],
+          "url": "https://azb.wikipedia.org/wiki/%D8%A2%D9%BE%D9%88%D9%84%D9%88_11"
+        },
+        "bewiki": {
+          "site": "bewiki",
+          "title": "Апалон-11",
+          "badges": [],
+          "url": "https://be.wikipedia.org/wiki/%D0%90%D0%BF%D0%B0%D0%BB%D0%BE%D0%BD-11"
+        },
+        "be_x_oldwiki": {
+          "site": "be_x_oldwiki",
+          "title": "Апалён-11",
+          "badges": [],
+          "url": "https://be-tarask.wikipedia.org/wiki/%D0%90%D0%BF%D0%B0%D0%BB%D1%91%D0%BD-11"
+        },
+        "bnwiki": {
+          "site": "bnwiki",
+          "title": "অ্যাপোলো ১১",
+          "badges": [],
+          "url": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B2%E0%A7%8B_%E0%A7%A7%E0%A7%A7"
+        },
+        "brwiki": {
+          "site": "brwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://br.wikipedia.org/wiki/Apollo_11"
+        },
+        "bswiki": {
+          "site": "bswiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://bs.wikipedia.org/wiki/Apollo_11"
+        },
+        "cebwiki": {
+          "site": "cebwiki",
+          "title": "Apollo XI",
+          "badges": [],
+          "url": "https://ceb.wikipedia.org/wiki/Apollo_XI"
+        },
+        "ckbwiki": {
+          "site": "ckbwiki",
+          "title": "ئەپۆلۆ ١١",
+          "badges": [],
+          "url": "https://ckb.wikipedia.org/wiki/%D8%A6%DB%95%D9%BE%DB%86%D9%84%DB%86_%D9%A1%D9%A1"
+        },
+        "cvwiki": {
+          "site": "cvwiki",
+          "title": "Аполлон-11",
+          "badges": [],
+          "url": "https://cv.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD-11"
+        },
+        "cywiki": {
+          "site": "cywiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://cy.wikipedia.org/wiki/Apollo_11"
+        },
+        "elwiki": {
+          "site": "elwiki",
+          "title": "Απόλλων 11",
+          "badges": [],
+          "url": "https://el.wikipedia.org/wiki/%CE%91%CF%80%CF%8C%CE%BB%CE%BB%CF%89%CE%BD_11"
+        },
+        "eowiki": {
+          "site": "eowiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://eo.wikipedia.org/wiki/Apollo_11"
+        },
+        "etwiki": {
+          "site": "etwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://et.wikipedia.org/wiki/Apollo_11"
+        },
+        "euwiki": {
+          "site": "euwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://eu.wikipedia.org/wiki/Apollo_11"
+        },
+        "fywiki": {
+          "site": "fywiki",
+          "title": "Apollo 11",
+          "badges": [
+            "Q17437798"
+          ],
+          "url": "https://fy.wikipedia.org/wiki/Apollo_11"
+        },
+        "gawiki": {
+          "site": "gawiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ga.wikipedia.org/wiki/Apollo_11"
+        },
+        "glwiki": {
+          "site": "glwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://gl.wikipedia.org/wiki/Apollo_11"
+        },
+        "guwiki": {
+          "site": "guwiki",
+          "title": "એપોલો ૧૧",
+          "badges": [],
+          "url": "https://gu.wikipedia.org/wiki/%E0%AA%8F%E0%AA%AA%E0%AB%8B%E0%AA%B2%E0%AB%8B_%E0%AB%A7%E0%AB%A7"
+        },
+        "hiwiki": {
+          "site": "hiwiki",
+          "title": "अपोलो ११",
+          "badges": [],
+          "url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%AA%E0%A5%8B%E0%A4%B2%E0%A5%8B_%E0%A5%A7%E0%A5%A7"
+        },
+        "hrwiki": {
+          "site": "hrwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://hr.wikipedia.org/wiki/Apollo_11"
+        },
+        "hywiki": {
+          "site": "hywiki",
+          "title": "Ապոլոն 11",
+          "badges": [],
+          "url": "https://hy.wikipedia.org/wiki/%D4%B1%D5%BA%D5%B8%D5%AC%D5%B8%D5%B6_11"
+        },
+        "iowiki": {
+          "site": "iowiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://io.wikipedia.org/wiki/Apollo_11"
+        },
+        "jvwiki": {
+          "site": "jvwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://jv.wikipedia.org/wiki/Apollo_11"
+        },
+        "kawiki": {
+          "site": "kawiki",
+          "title": "აპოლო 11",
+          "badges": [],
+          "url": "https://ka.wikipedia.org/wiki/%E1%83%90%E1%83%9E%E1%83%9D%E1%83%9A%E1%83%9D_11"
+        },
+        "kkwiki": {
+          "site": "kkwiki",
+          "title": "Аполлон 11",
+          "badges": [],
+          "url": "https://kk.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD_11"
+        },
+        "knwiki": {
+          "site": "knwiki",
+          "title": "ಅಪೋಲೊ ೧೧",
+          "badges": [],
+          "url": "https://kn.wikipedia.org/wiki/%E0%B2%85%E0%B2%AA%E0%B3%8B%E0%B2%B2%E0%B3%8A_%E0%B3%A7%E0%B3%A7"
+        },
+        "kuwiki": {
+          "site": "kuwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ku.wikipedia.org/wiki/Apollo_11"
+        },
+        "lawiki": {
+          "site": "lawiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://la.wikipedia.org/wiki/Apollo_11"
+        },
+        "lmowiki": {
+          "site": "lmowiki",
+          "title": "Apollo XI",
+          "badges": [],
+          "url": "https://lmo.wikipedia.org/wiki/Apollo_XI"
+        },
+        "ltwiki": {
+          "site": "ltwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://lt.wikipedia.org/wiki/Apollo_11"
+        },
+        "lvwiki": {
+          "site": "lvwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://lv.wikipedia.org/wiki/Apollo_11"
+        },
+        "minwiki": {
+          "site": "minwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://min.wikipedia.org/wiki/Apollo_11"
+        },
+        "mkwiki": {
+          "site": "mkwiki",
+          "title": "Аполо 11",
+          "badges": [],
+          "url": "https://mk.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BE_11"
+        },
+        "mlwiki": {
+          "site": "mlwiki",
+          "title": "അപ്പോളോ 11",
+          "badges": [],
+          "url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B4%B3%E0%B5%8B_11"
+        },
+        "mrwiki": {
+          "site": "mrwiki",
+          "title": "अपोलो ११",
+          "badges": [],
+          "url": "https://mr.wikipedia.org/wiki/%E0%A4%85%E0%A4%AA%E0%A5%8B%E0%A4%B2%E0%A5%8B_%E0%A5%A7%E0%A5%A7"
+        },
+        "mswiki": {
+          "site": "mswiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ms.wikipedia.org/wiki/Apollo_11"
+        },
+        "mywiki": {
+          "site": "mywiki",
+          "title": "အပိုလို ၁၁",
+          "badges": [],
+          "url": "https://my.wikipedia.org/wiki/%E1%80%A1%E1%80%95%E1%80%AD%E1%80%AF%E1%80%9C%E1%80%AD%E1%80%AF_%E1%81%81%E1%81%81"
+        },
+        "nnwiki": {
+          "site": "nnwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://nn.wikipedia.org/wiki/Apollo_11"
+        },
+        "ocwiki": {
+          "site": "ocwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://oc.wikipedia.org/wiki/Apollo_11"
+        },
+        "orwiki": {
+          "site": "orwiki",
+          "title": "ଆପୋଲୋ ୧୧",
+          "badges": [],
+          "url": "https://or.wikipedia.org/wiki/%E0%AC%86%E0%AC%AA%E0%AD%8B%E0%AC%B2%E0%AD%8B_%E0%AD%A7%E0%AD%A7"
+        },
+        "pnbwiki": {
+          "site": "pnbwiki",
+          "title": "اپولو 11",
+          "badges": [],
+          "url": "https://pnb.wikipedia.org/wiki/%D8%A7%D9%BE%D9%88%D9%84%D9%88_11"
+        },
+        "sahwiki": {
+          "site": "sahwiki",
+          "title": "Аполлон 11",
+          "badges": [],
+          "url": "https://sah.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD_11"
+        },
+        "shwiki": {
+          "site": "shwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://sh.wikipedia.org/wiki/Apollo_11"
+        },
+        "siwiki": {
+          "site": "siwiki",
+          "title": "ඇපලෝ 11",
+          "badges": [],
+          "url": "https://si.wikipedia.org/wiki/%E0%B6%87%E0%B6%B4%E0%B6%BD%E0%B7%9D_11"
+        },
+        "skwiki": {
+          "site": "skwiki",
+          "title": "Apollo 11",
+          "badges": [
+            "Q17437796"
+          ],
+          "url": "https://sk.wikipedia.org/wiki/Apollo_11"
+        },
+        "slwiki": {
+          "site": "slwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://sl.wikipedia.org/wiki/Apollo_11"
+        },
+        "smnwiki": {
+          "site": "smnwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://smn.wikipedia.org/wiki/Apollo_11"
+        },
+        "sqwiki": {
+          "site": "sqwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://sq.wikipedia.org/wiki/Apollo_11"
+        },
+        "stqwiki": {
+          "site": "stqwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://stq.wikipedia.org/wiki/Apollo_11"
+        },
+        "swwiki": {
+          "site": "swwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://sw.wikipedia.org/wiki/Apollo_11"
+        },
+        "tawiki": {
+          "site": "tawiki",
+          "title": "அப்பல்லோ 11",
+          "badges": [],
+          "url": "https://ta.wikipedia.org/wiki/%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AF%8B_11"
+        },
+        "thwiki": {
+          "site": "thwiki",
+          "title": "อะพอลโล 11",
+          "badges": [],
+          "url": "https://th.wikipedia.org/wiki/%E0%B8%AD%E0%B8%B0%E0%B8%9E%E0%B8%AD%E0%B8%A5%E0%B9%82%E0%B8%A5_11"
+        },
+        "tlwiki": {
+          "site": "tlwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://tl.wikipedia.org/wiki/Apollo_11"
+        },
+        "urwiki": {
+          "site": "urwiki",
+          "title": "اپالو 11",
+          "badges": [],
+          "url": "https://ur.wikipedia.org/wiki/%D8%A7%D9%BE%D8%A7%D9%84%D9%88_11"
+        },
+        "uzwiki": {
+          "site": "uzwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://uz.wikipedia.org/wiki/Apollo_11"
+        },
+        "vecwiki": {
+          "site": "vecwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://vec.wikipedia.org/wiki/Apollo_11"
+        },
+        "warwiki": {
+          "site": "warwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://war.wikipedia.org/wiki/Apollo_11"
+        },
+        "wuuwiki": {
+          "site": "wuuwiki",
+          "title": "阿波罗11号",
+          "badges": [],
+          "url": "https://wuu.wikipedia.org/wiki/%E9%98%BF%E6%B3%A2%E7%BD%9711%E5%8F%B7"
+        },
+        "yiwiki": {
+          "site": "yiwiki",
+          "title": "אפאלא 11",
+          "badges": [],
+          "url": "https://yi.wikipedia.org/wiki/%D7%90%D7%A4%D7%90%D7%9C%D7%90_11"
+        },
+        "zh_yuewiki": {
+          "site": "zh_yuewiki",
+          "title": "阿波羅11號",
+          "badges": [],
+          "url": "https://zh-yue.wikipedia.org/wiki/%E9%98%BF%E6%B3%A2%E7%BE%8511%E8%99%9F"
+        },
+        "mgwiki": {
+          "site": "mgwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://mg.wikipedia.org/wiki/Apollo_11"
+        },
+        "anwiki": {
+          "site": "anwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://an.wikipedia.org/wiki/Apollo_11"
+        },
+        "commonswiki": {
+          "site": "commonswiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://commons.wikimedia.org/wiki/Apollo_11"
+        },
+        "astwiki": {
+          "site": "astwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ast.wikipedia.org/wiki/Apollo_11"
+        },
+        "gvwiki": {
+          "site": "gvwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://gv.wikipedia.org/wiki/Apollo_11"
+        },
+        "banwiki": {
+          "site": "banwiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ban.wikipedia.org/wiki/Apollo_11"
+        },
+        "kswiki": {
+          "site": "kswiki",
+          "title": "اپولو ۱۱",
+          "badges": [],
+          "url": "https://ks.wikipedia.org/wiki/%D8%A7%D9%BE%D9%88%D9%84%D9%88_%DB%B1%DB%B1"
+        },
+        "pswiki": {
+          "site": "pswiki",
+          "title": "اپولو ۱۱",
+          "badges": [],
+          "url": "https://ps.wikipedia.org/wiki/%D8%A7%D9%BE%D9%88%D9%84%D9%88_%DB%B1%DB%B1"
+        },
+        "tswiki": {
+          "site": "tswiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ts.wikipedia.org/wiki/Apollo_11"
+        },
+        "iswiki": {
+          "site": "iswiki",
+          "title": "Tungllendingin (1969)",
+          "badges": [],
+          "url": "https://is.wikipedia.org/wiki/Tungllendingin_(1969)"
+        },
+        "hawiki": {
+          "site": "hawiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://ha.wikipedia.org/wiki/Apollo_11"
+        },
+        "pmswiki": {
+          "site": "pmswiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://pms.wikipedia.org/wiki/Apollo_11"
+        },
+        "cowiki": {
+          "site": "cowiki",
+          "title": "Apollo 11",
+          "badges": [],
+          "url": "https://co.wikipedia.org/wiki/Apollo_11"
+        }
+      }
+    }
+  }
+}

@@ -40,7 +40,7 @@ func TestCatalogPlayableWithoutCreatingOrExposingAnswers(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &packs); err != nil {
 		t.Fatal(err)
 	}
-	if len(packs) != 3 || len(a.store.state.Packs) != 0 {
+	if len(packs) != 4 || len(a.store.state.Packs) != 0 {
 		t.Fatal("catalog missing or changes user collection")
 	}
 	for _, p := range packs {
@@ -63,7 +63,7 @@ func TestCatalogPlayableWithoutCreatingOrExposingAnswers(t *testing.T) {
 	}
 	state := request(t, a, "GET", "/api/state", nil)
 	rows := state["results"].([]any)
-	if len(rows) != 15 || rows[0].(map[string]any)["quizId"] == nil {
+	if len(rows) != 20 || rows[0].(map[string]any)["quizId"] == nil {
 		t.Fatal("completion cannot identify played quiz")
 	}
 	w = httptest.NewRecorder()

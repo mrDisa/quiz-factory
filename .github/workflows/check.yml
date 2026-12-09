@@ -15,5 +15,7 @@ jobs:
       - run: node --check web/app.js
       - run: node --check web/duel.js
       - run: node --check web/interactions.js
+      - run: node --check web/creation.js
+      - run: node scripts/test-creation.cjs
       - run: node --check web/theme.js
       - run: node --check web/standalone.js

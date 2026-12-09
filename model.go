@@ -14,6 +14,9 @@ import (
 )
 
 type Topic struct {
+	Category    string `json:"category,omitempty"`
+	Pinned      bool   `json:"pinned,omitempty"`
+	ViewsKnown  bool   `json:"viewsKnown,omitempty"`
 	ID          string `json:"id"`
 	Title       string `json:"title"`
 	Description string `json:"description"`
@@ -122,6 +125,7 @@ func newStore(path string) (*Store, error) {
 	if s.state.Sessions == nil {
 		s.state.Sessions = map[string]*Session{}
 	}
+	s.state.Topics = curateTopics(s.state.Topics)
 	migratePractice(&s.state)
 	return s, nil
 }

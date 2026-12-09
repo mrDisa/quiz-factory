@@ -19,6 +19,11 @@ type Property struct {
 type option struct{ ID, Label string }
 
 var properties = []Property{
+	{"P17", "Страна", "С какой страной связано событие?", 1, []option{{"Q159", "Россия"}, {"Q148", "Китай"}, {"Q142", "Франция"}, {"Q17", "Япония"}}},
+	{"P137", "Оператор", "Какая организация проводила миссию?", 2, []option{{"Q190374", "Роскосмос"}, {"Q42262", "Европейское космическое агентство"}, {"Q22989", "Индийская организация космических исследований"}, {"Q7897", "SpaceX"}}},
+	{"P375", "Ракета-носитель", "Какая ракета-носитель использовалась в миссии?", 2, []option{{"Q18825", "Союз"}, {"Q24297", "Falcon 9"}, {"Q37231", "Ариан-5"}, {"Q512531", "Протон"}}},
+	{"P1029", "Член экипажа", "Кто из этих людей входил в экипаж?", 3, []option{{"Q7327", "Юрий Гагарин"}, {"Q62290", "Валентина Терешкова"}, {"Q1616", "Алексей Леонов"}, {"Q183973", "Джон Гленн"}}},
+
 	{"P27", "Гражданство", "Какое гражданство указано в биографии?", 1, []option{{"Q142", "Франция"}, {"Q183", "Германия"}, {"Q17", "Япония"}, {"Q16", "Канада"}, {"Q38", "Италия"}}},
 	{"P19", "Место рождения", "Какое место указано как место рождения?", 2, []option{{"Q90", "Париж"}, {"Q1490", "Токио"}, {"Q64", "Берлин"}, {"Q220", "Рим"}, {"Q60", "Нью-Йорк"}}},
 	{"P106", "Род занятий", "Какой род занятий относится к этому человеку?", 2, []option{{"Q169470", "физик"}, {"Q593644", "химик"}, {"Q11631", "космонавт"}, {"Q49757", "поэт"}, {"Q2066131", "спортсмен"}}},
@@ -56,6 +61,9 @@ func (src Sources) generate(ctx context.Context, t Topic, others []Topic) (Pack,
 	retrieved := now()
 	if t.Mode == "snapshot" {
 		retrieved = "2026-12-08 (сохранённый срез)"
+		if t.ID == "Q43653" {
+			retrieved = "2026-12-09 (сохранённый срез)"
+		}
 	}
 	for _, p := range properties {
 		claims := entity.Claims[p.ID]
@@ -96,7 +104,7 @@ func (src Sources) generate(ctx context.Context, t Topic, others []Topic) (Pack,
 		q := Question{ID: p.ID, Prompt: p.Prompt, Options: opts, Correct: 0, Kind: "choice", Difficulty: p.Difficulty, Evidence: Evidence{URL: "https://www.wikidata.org/wiki/" + t.ID + "#" + p.ID, Property: p.Label, Value: label, Claim: claimID, Retrieved: retrieved}}
 		bank = append(bank, q)
 	}
-	for _, p := range []struct{ ID, Label string }{{"P569", "рождения"}, {"P571", "основания"}} {
+	for _, p := range []struct{ ID, Label string }{{"P569", "рождения"}, {"P571", "основания"}, {"P577", "выхода"}, {"P585", "события"}, {"P619", "запуска"}} {
 		for _, c := range entity.Claims[p.ID] {
 			if c.Rank == "deprecated" {
 				continue
@@ -113,7 +121,7 @@ func (src Sources) generate(ctx context.Context, t Topic, others []Topic) (Pack,
 			if err != nil {
 				continue
 			}
-			q := Question{ID: p.ID, Prompt: "Какой год " + p.Label + " указан в биографии?", Options: []string{strconv.Itoa(year), strconv.Itoa(year - 7), strconv.Itoa(year + 4), strconv.Itoa(year + 11)}, Correct: 0, Kind: "choice", Difficulty: 2, Evidence: Evidence{URL: "https://www.wikidata.org/wiki/" + t.ID + "#" + p.ID, Property: "Дата " + p.Label, Value: strconv.Itoa(year), Claim: c.ID, Retrieved: retrieved}}
+			q := Question{ID: p.ID, Prompt: "Какой год " + p.Label + " указан в источнике?", Options: []string{strconv.Itoa(year), strconv.Itoa(year - 7), strconv.Itoa(year + 4), strconv.Itoa(year + 11)}, Correct: 0, Kind: "choice", Difficulty: 2, Evidence: Evidence{URL: "https://www.wikidata.org/wiki/" + t.ID + "#" + p.ID, Property: "Дата " + p.Label, Value: strconv.Itoa(year), Claim: c.ID, Retrieved: retrieved}}
 			bank = append(bank, q)
 			break
 		}

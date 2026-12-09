@@ -177,7 +177,7 @@ func (s Sources) liveTopics(ctx context.Context, date string) ([]Topic, error) {
 	if len(out) == 0 {
 		return nil, fmt.Errorf("не удалось загрузить материалы тем; повторите обновление")
 	}
-	return out, nil
+	return curateTopics(out), nil
 }
 func (s Sources) entity(ctx context.Context, id, mode string) (Entity, error) {
 	var r EntityResponse

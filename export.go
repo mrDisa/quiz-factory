@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"html"
 	"net/http"
+	"os"
 	"strings"
 )
 
@@ -64,6 +65,19 @@ func (a *App) writeExport(w http.ResponseWriter, copyQuiz Quiz, topicTitle strin
 			if credit["file"] == "web"+image {
 				credits = append(credits, credit)
 			}
+		}
+		if strings.HasPrefix(image, "/media/") {
+			path, err := a.mediaFile(strings.TrimPrefix(image, "/media/"))
+			if err != nil {
+				fail(w, 500, "media", err)
+				return
+			}
+			raw, err := os.ReadFile(path)
+			if err != nil {
+				fail(w, 500, "media", errors.New("не найдено загруженное изображение"))
+				return
+			}
+			copyQuiz.Questions[i].Image = "data:" + http.DetectContentType(raw) + ";base64," + base64.StdEncoding.EncodeToString(raw)
 		}
 		if strings.HasPrefix(image, "/portrait-") && !strings.Contains(image, "..") {
 			raw, err := web.ReadFile("web" + image)

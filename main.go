@@ -49,6 +49,7 @@ func decode(w http.ResponseWriter, r *http.Request, v any) error {
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
 	a.challengeRoutes(mux)
+	a.customRoutes(mux)
 	mux.HandleFunc("GET /api/catalog", func(w http.ResponseWriter, r *http.Request) {
 		v, err := catalogSummary()
 		if err != nil {
@@ -132,7 +133,7 @@ func (a *App) routes() http.Handler {
 			fail(w, 502, "sources", err)
 			return
 		}
-		err = a.store.transaction(func(st *State) error { st.Topics = topics; return nil })
+		err = a.store.transaction(func(st *State) error { st.Topics = mergeTopics(st.Topics, topics); return nil })
 		if err != nil {
 			fail(w, 500, "save", err)
 			return
@@ -140,7 +141,7 @@ func (a *App) routes() http.Handler {
 		respond(w, 200, topics)
 	})
 	mux.HandleFunc("POST /api/topics/snapshot", func(w http.ResponseWriter, r *http.Request) {
-		err := a.store.transaction(func(st *State) error { st.Topics = seedTopics(); return nil })
+		err := a.store.transaction(func(st *State) error { st.Topics = mergeTopics(st.Topics, seedTopics()); return nil })
 		if err != nil {
 			fail(w, 500, "save", err)
 			return

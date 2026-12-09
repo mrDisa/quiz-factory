@@ -13,7 +13,7 @@ var catalogError error
 // Bundled fixture-backed games are immutable and never inserted into the editor's packs.
 func starterCatalog() ([]Pack, error) {
 	catalogOnce.Do(func() {
-		topics := seedTopics()
+		topics := append(seedTopics(), featuredEvent())
 		for _, t := range topics {
 			p, err := (Sources{}).generate(context.Background(), t, topics)
 			if err != nil {
