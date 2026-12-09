@@ -9,6 +9,12 @@ const esc = (s) =>
       ],
   );
 const num = (n) => new Intl.NumberFormat("ru").format(n);
+let catalogPacks = [],
+  catalogTopic = "",
+  catalogSource = "",
+  catalogQuery = "",
+  catalogCategory = "all",
+  motionOrigin = null;
 let state,
   selectedTopic = "",
   selectedPack = localStorage.getItem("pack") || "",
@@ -23,12 +29,20 @@ let state,
   topicCategory = "all",
   mobileSourceOpen = false,
   mobileQuestionOpen = false,
-  playReturnView = ["topics", "games", "studio", "adaptation"].includes(
-    sessionStorage.getItem("playReturn"),
-  )
+  playReturnView = [
+    "catalog",
+    "topics",
+    "games",
+    "studio",
+    "adaptation",
+  ].includes(sessionStorage.getItem("playReturn"))
     ? sessionStorage.getItem("playReturn")
     : "games";
-let view = location.hash.slice(1) || "topics";
+let view = location.hash.slice(1) || "catalog";
+if (view.startsWith("catalog/")) {
+  catalogTopic = view.slice(8);
+  view = "catalog";
+}
 const levels = ["", "Базовый", "Средний", "Сложный"];
 async function api(path, method = "GET", data) {
   const r = await fetch("/api/" + path, {
@@ -58,6 +72,7 @@ async function api(path, method = "GET", data) {
 }
 async function sync() {
   state = await api("state");
+  if (!catalogPacks.length) catalogPacks = await api("catalog");
   if (!state.topics.some((t) => t.id === selectedTopic))
     selectedTopic = state.topics[0]?.id || "";
 }
@@ -74,13 +89,15 @@ function link(url, label) {
 function media(url, source, play = false) {
   return `<div class="media ${play ? "play-media" : ""}"><img src="${esc(url)}" alt="${play ? "Иллюстрация к вопросу" : "Изображение из исходной статьи"}"><div class="media-error" hidden><span>Не удалось загрузить изображение</span><button data-act="retry-image">Повторить загрузку</button></div></div>${source ? `<div class="image-credit">${link(source, "Источник изображения и права")}</div>` : ""}`;
 }
-async function navigate(v) {
+async function navigate(v, options = {}) {
   if (busy || !leaveEditor()) return;
+  if (v === "catalog" && !options.keepCatalog) catalogTopic = "";
   view = v;
-  location.hash = v;
+  location.hash =
+    v === "catalog" && catalogTopic ? "catalog/" + catalogTopic : v;
   render();
   window.scrollTo(0, 0);
-  if (["library", "adaptation"].includes(v)) {
+  if (["catalog", "library", "adaptation"].includes(v)) {
     try {
       const before = JSON.stringify(state);
       await sync();
@@ -101,6 +118,8 @@ function badge(q) {
 }
 function icon(name) {
   const paths = {
+    catalog:
+      '<path d="m9 6 9 6-9 6Z"/><rect x="3" y="3" width="18" height="18" rx="5"/>',
     topics:
       '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
     library:
@@ -145,8 +164,9 @@ function shell(content) {
   const current = ["library", "games", "studio"].includes(view)
     ? "library"
     : view;
-  return `<a class="skip-link" href="#main-content">К содержимому</a><header class="app-header"><a class="brand" href="#topics" aria-label="Квизли, на главную">${brand()}</a><nav aria-label="Основная навигация">${[
-    ["topics", "Темы"],
+  return `<a class="skip-link" href="#main-content">К содержимому</a><header class="app-header"><a class="brand" href="#catalog" aria-label="Квизли, на главную">${brand()}</a><nav aria-label="Основная навигация">${[
+    ["catalog", "Играть"],
+    ["topics", "Создать"],
     ["library", "Мои викторины"],
     ["adaptation", "Результаты"],
   ]
@@ -156,7 +176,7 @@ function shell(content) {
     )
     .join(
       "",
-    )}</nav><a class="header-about" href="https://github.com/mrDisa/quiz-factory" target="_blank" rel="noopener noreferrer">О проекте ↗</a></header><main id="main-content" class="app-main" tabindex="-1"><div class="context-bar ${view === "topics" ? "home-context" : ""}"><span>${esc({ topics: "Темы для новой игры", library: "Ваша коллекция", games: "Викторины набора", studio: "Редактор викторины", adaptation: "Результаты игр" }[view] || "Темы")}</span>${view === "studio" ? saveIndicator() : '<span class="context-note">Викторины на интересные темы</span>'}</div>${content}<footer class="app-footer"><a class="brand" href="#topics">${brand()}</a><span>От интересной темы — к готовой игре.</span><a href="https://github.com/mrDisa/quiz-factory#readme" target="_blank" rel="noopener noreferrer">Как это работает ↗</a></footer></main>`;
+    )}</nav><div class="header-actions">${window.quizliTheme.button()}<a class="header-about" href="https://github.com/mrDisa/quiz-factory" target="_blank" rel="noopener noreferrer">О проекте ↗</a></div></header><main id="main-content" class="app-main" tabindex="-1"><div class="context-bar ${["catalog", "topics"].includes(view) ? "home-context" : ""}"><span>${esc({ catalog: "Готовые викторины", topics: "Темы для новой игры", library: "Ваша коллекция", games: "Викторины набора", studio: "Редактор викторины", adaptation: "Результаты игр" }[view] || "Темы")}</span>${view === "studio" ? saveIndicator() : '<span class="context-note">Викторины на интересные темы</span>'}</div>${content}<footer class="app-footer"><a class="brand" href="#catalog">${brand()}</a><span>От интересной темы — к готовой игре.</span><a href="https://github.com/mrDisa/quiz-factory#readme" target="_blank" rel="noopener noreferrer">Как это работает ↗</a></footer></main>`;
 }
 function topicSource(t) {
   if (!t)
@@ -190,15 +210,145 @@ function plural(n, one, few, many) {
         ? few
         : many;
 }
-function quickGame() {
-  for (const p of [...state.packs].reverse()) {
-    const q =
-      p.quizzes.find(
-        (q) => q.status === "ready" && q.title.includes("Визуальная"),
-      ) || p.quizzes.find((q) => q.status === "ready");
-    if (q) return { p, q };
+function allPacks() {
+  return [...catalogPacks, ...state.packs];
+}
+function quizSignature(id) {
+  for (const p of allPacks()) {
+    const q = p.quizzes.find((q) => q.id === id);
+    if (q) return p.topic.id + ":" + q.title;
   }
-  return null;
+  return id;
+}
+function quickGame() {
+  const packs = allPacks(),
+    candidates = [];
+  for (const n of [3, 0, 2, 1, 4])
+    for (const p of packs) {
+      const q = p.quizzes[n];
+      if (
+        q?.status === "ready" &&
+        !candidates.some((x) => quizSignature(x.q.id) === quizSignature(q.id))
+      )
+        candidates.push({ p, q });
+    }
+  const results = (state.results || []).filter((r) => r.mode !== "review"),
+    played = new Set(results.map((r) => quizSignature(r.quizId))),
+    last = results[0] ? quizSignature(results[0].quizId) : "";
+  const fresh = candidates.filter((x) => !played.has(quizSignature(x.q.id)));
+  if (fresh.length) return fresh[0];
+  const other = candidates.filter((x) => quizSignature(x.q.id) !== last);
+  other.sort(
+    (a, b) =>
+      results.findIndex(
+        (r) => quizSignature(r.quizId) === quizSignature(b.q.id),
+      ) -
+      results.findIndex(
+        (r) => quizSignature(r.quizId) === quizSignature(a.q.id),
+      ),
+  );
+  return other[0] || candidates[0] || null;
+}
+function quickHero() {
+  const game = quickGame(),
+    featured = game?.p.topic || state.topics[0];
+  return `<section class="topic-hero"><div class="hero-copy"><span class="hero-kicker">Квизли · играть из любопытства</span><h1>Ещё один<br><span>интересный раунд.</span></h1><p>Четыре вопроса, новые факты.<br>Выберите готовую игру — создавать свою необязательно.</p><a class="hero-browse" href="#ready-games">Выбрать игру <span aria-hidden="true">↓</span></a></div>${featured ? `<button class="hero-featured" ${game ? `data-play-quiz="${esc(game.q.id)}"` : `data-topic="${esc(featured.id)}"`}><div class="featured-photo"><img src="${esc(featured.image)}" alt=""><span class="featured-format">4 вопроса</span></div><div class="featured-copy"><span class="featured-label">${game && !(state.results || []).some((r) => quizSignature(r.quizId) === quizSignature(game.q.id)) ? "Ещё не играли" : "Следующий раунд"}</span><h2>${esc(featured.title)}</h2><p class="featured-variant">${esc(game?.q.title || "Новая тема")}</p><span class="featured-action">Сыграть сейчас <span aria-hidden="true">↗</span></span></div></button>` : ""}</section>`;
+}
+function catalogTopics() {
+  const topics = new Map(
+    catalogPacks.map((p) => [p.topic.id, { ...p, own: null }]),
+  );
+  for (const p of [...state.packs].reverse()) {
+    const existing = topics.get(p.topic.id);
+    if (!existing) topics.set(p.topic.id, { ...p, catalog: false, own: p });
+    else if (!existing.own) existing.own = p;
+  }
+  return [...topics.values()];
+}
+function quizURL(id) {
+  return location.origin + "/#quiz/" + encodeURIComponent(id);
+}
+function catalogQuizCard(q, played) {
+  const ready = q.status === "ready";
+  return `<article class="catalog-card catalog-round" data-open-quiz="${esc(q.id)}"><div class="catalog-card-top"><span class="catalog-round-format">${q.title.includes("Визуальная") ? "Узнать по фотографии" : q.title.includes("Верю") ? "Верно или нет" : q.title.includes("микс") ? "Смешанный раунд" : "Выбор ответа"}</span><span class="catalog-completion">${played.has(quizSignature(q.id)) ? "✓ Пройдено" : ready ? "4 вопроса" : "Черновик"}</span></div><h3><button class="quiz-title-button" data-open-quiz="${esc(q.id)}" aria-haspopup="dialog">${esc(q.title)}</button></h3><p>${esc(q.subtitle)}</p><div class="quiz-card-actions"><button class="button primary" data-play-quiz="${esc(q.id)}">${ready ? (played.has(quizSignature(q.id)) ? "Сыграть ещё" : "Играть") : "Попробовать"} <span aria-hidden="true">↗</span></button><button class="button secondary" data-share-quiz="${esc(q.id)}">Поделиться</button></div>${ready ? `<a class="quiz-permalink" href="${esc(quizURL(q.id))}" target="_blank" rel="noopener noreferrer">Открыть ссылку ↗</a>` : '<span class="quiz-permalink">Отправка — после проверки вопросов</span>'}</article>`;
+}
+function catalogView() {
+  const played = new Set(
+    (state.results || [])
+      .filter((r) => r.mode !== "review")
+      .map((r) => quizSignature(r.quizId)),
+  );
+  const done = (p) =>
+    p.quizzes.filter((q) => played.has(quizSignature(q.id))).length;
+  const all = catalogTopics(),
+    group = all.find((p) => p.topic.id === catalogTopic);
+  if (group) {
+    const person = catalogSource === "mine" && group.own ? group.own : group;
+    return `<section class="person-detail"><button class="text-button" data-catalog-topic="all">← Все темы</button><div class="person-heading"><div class="person-heading-photo"><img src="${esc(person.topic.image)}" alt="${esc(person.topic.title)}"></div><div><span class="eyebrow">Выберите викторину по теме</span><h1>${esc(person.topic.title)}</h1><p>${esc(person.topic.description)}</p><div class="person-progress"><span>${done(person)} из ${person.quizzes.length} пройдено</span><progress max="${person.quizzes.length}" value="${done(person)}" aria-label="Пройдено викторин"></progress></div></div></div></section>${group.catalog && group.own ? `<div class="topic-filters catalog-source-tabs" role="group" aria-label="Набор викторин"><button data-catalog-source="ready" aria-pressed="${catalogSource !== "mine"}" class="${catalogSource !== "mine" ? "active" : ""}">Подборка Квизли</button><button data-catalog-source="mine" aria-pressed="${catalogSource === "mine"}" class="${catalogSource === "mine" ? "active" : ""}">Мой последний набор</button></div>` : ""}<section class="person-games"><div class="collection-heading"><h2>Викторины по теме</h2><span>${group.catalog && catalogSource !== "mine" ? "Готовая подборка · " : ""}4 вопроса в каждом квизе</span></div><div class="catalog-grid">${person.quizzes.map((q) => catalogQuizCard(q, played)).join("")}</div></section>`;
+  }
+  const query = catalogQuery.trim().toLocaleLowerCase("ru"),
+    topics = all.filter(
+      (p) =>
+        (catalogCategory === "all" ||
+          topicGroup(p.topic) === catalogCategory) &&
+        (p.topic.title + " " + p.topic.description)
+          .toLocaleLowerCase("ru")
+          .includes(query),
+    );
+  return `${quickHero()}<section id="ready-games" class="ready-games"><div class="browse-heading"><div><h2>Выберите тему</h2><p class="browse-explainer">Сначала тема, затем — квиз по ней. Здесь собраны готовая подборка и темы из вашей мастерской.</p></div><div class="search-wrap"><label class="sr-only" for="catalog-search">Найти тему для игры</label><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="catalog-search" type="search" placeholder="Имя, фильм или событие" value="${esc(catalogQuery)}" autocomplete="off"></div></div><div class="topic-filter-row"><div class="topic-filters" role="group" aria-label="Категории игр">${Object.entries(
+    categoryNames,
+  )
+    .filter(([k]) => k === "all" || all.some((p) => topicGroup(p.topic) === k))
+    .map(
+      ([k, label]) =>
+        `<button data-catalog-category="${k}" aria-pressed="${catalogCategory === k}" class="${catalogCategory === k ? "active" : ""}">${label}</button>`,
+    )
+    .join(
+      "",
+    )}</div><span class="topic-count" role="status">${topics.length} ${plural(topics.length, "тема", "темы", "тем")}</span></div><div class="people-grid">${topics.map((p) => `<button class="person-card" data-catalog-topic="${esc(p.topic.id)}"><div class="person-card-photo"><img src="${esc(p.topic.image)}" alt="" loading="lazy"><span class="person-game-count">${p.quizzes.length} квизов</span></div><div class="person-card-copy"><div class="person-card-status"><span>${categoryNames[topicGroup(p.topic)]} · ${p.catalog ? "Подборка Квизли" : "Мой набор"}</span><span>${done(p)} / ${p.quizzes.length}</span></div><h3>${esc(p.topic.title)}</h3><div class="person-card-track" aria-hidden="true"><span data-completed="${done(p)}"></span></div><span class="person-card-open">Выбрать квиз <span aria-hidden="true">↗</span></span></div></button>`).join("") || '<div class="empty topic-empty"><h3>Темы не нашлись</h3><p>Попробуйте другое имя или сбросьте фильтры.</p><button class="button secondary" data-act="clear-catalog">Сбросить поиск</button></div>'}</div><p class="catalog-source-note">Готовые игры — по материалам Wikimedia. Черновики из мастерской можно пробовать; перед отправкой их нужно проверить.</p></section><section class="practice-banner"><div class="practice-symbol" aria-hidden="true">↺</div><div><span class="eyebrow">Работа над ошибками</span><h2>${state.mistakes ? `${state.mistakes} ${plural(state.mistakes, "вопрос", "вопроса", "вопросов")} ${plural(state.mistakes, "ждёт", "ждут", "ждут")} реванша` : "Ошибиться — тоже способ узнать"}</h2><p>${state.mistakes ? "Повторите неверные ответы в отдельном раунде. Сложность обычных игр не изменится." : "Здесь появятся вопросы, в которых вы ошиблись. Можно вернуться к ним и закрепить ответ."}</p></div><button class="button ${state.mistakes ? "primary" : "secondary"}" data-act="practice" ${state.mistakes ? "" : "disabled"}>${state.mistakes ? "Разобрать ошибки" : "Пока без ошибок"}</button></section>`;
+}
+function showQuizDialog(id) {
+  if (!leaveEditor()) return;
+  document.getElementById("quiz-dialog")?.close();
+  const pack = allPacks().find((p) => p.quizzes.some((q) => q.id === id)),
+    q = pack?.quizzes.find((q) => q.id === id);
+  if (!q) {
+    toast("Викторина не найдена", true);
+    return;
+  }
+  const ready = q.status === "ready",
+    local = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(
+      location.hostname,
+    ),
+    opener = document.activeElement;
+  const dialog = document.createElement("dialog");
+  dialog.id = "quiz-dialog";
+  dialog.className = "quiz-dialog";
+  dialog.setAttribute("aria-labelledby", "quiz-dialog-title");
+  dialog.innerHTML = `<div class="dialog-heading"><span>${esc(pack.topic.title)}</span><button class="icon-button" data-act="close-quiz" aria-label="Закрыть викторину">×</button></div><div class="quiz-dialog-body"><span class="eyebrow">4 вопроса · ${ready ? "Готова к игре" : "Пробная игра"}</span><h2 id="quiz-dialog-title">${esc(q.title)}</h2><p>${esc(q.subtitle)}</p><button class="button primary wide" data-play-quiz="${esc(q.id)}">${ready ? "Играть" : "Попробовать игру"} →</button><section class="share-link-section"><label for="share-quiz-url">Ссылка на эту викторину</label><div class="share-url-row"><input id="share-quiz-url" readonly value="${esc(quizURL(q.id))}" aria-describedby="share-quiz-note"><button class="button secondary" data-copy-quiz="${esc(q.id)}" ${ready ? "" : "disabled"}>Копировать</button></div><p id="share-quiz-note" class="share-note">${!ready ? "Перед отправкой проверьте вопросы и нажмите «Завершить проверку» в редакторе." : local ? "Сервер запущен локально. Для друзей можно скачать HTML-игру; ссылка заработает на других устройствах после размещения сервера онлайн." : "По ссылке открывается только игра. Редактор и правильные ответы до выбора скрыты."}</p><p id="quiz-copy-status" role="status" aria-live="polite"></p><div class="share-dialog-actions">${ready ? `<a class="button secondary" href="${esc(quizURL(q.id))}" target="_blank" rel="noopener noreferrer">Открыть ссылку ↗</a><button class="button secondary" data-download-quiz="${esc(q.id)}">Скачать HTML</button>` : `<button class="button secondary" data-edit-quiz="${esc(q.id)}">Перейти к проверке</button>`}</div></section></div>`;
+  $("#app").append(dialog);
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+  dialog.showModal();
+}
+async function downloadQuiz(id) {
+  const r = await fetch(`/api/quizzes/${encodeURIComponent(id)}/export`);
+  if (!r.ok) {
+    const x = await r.json();
+    throw new Error(x.error);
+  }
+  const blob = await r.blob(),
+    url = URL.createObjectURL(blob),
+    a = document.createElement("a");
+  a.href = url;
+  a.download = "quizli-game.html";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Игра скачана. Её можно открыть без сервера или отправить файлом.");
 }
 function topicsView() {
   const query = topicQuery.trim().toLocaleLowerCase("ru");
@@ -213,7 +363,7 @@ function topicsView() {
   const game = quickGame(),
     featured =
       game?.p.topic || state.topics.find((t) => t.id === "Q189226") || t;
-  return `<section class="topic-hero"><div class="hero-copy"><h1>Во что<br><span>сыграем?</span></h1><p>Выберите тему, соберите свою викторину <br>и отправьте друзьям.</p><a class="hero-browse" href="#topic-gallery">Найти свою тему <span aria-hidden="true">↓</span></a></div>${featured ? `<button class="hero-featured" ${game ? `data-play-quiz="${esc(game.q.id)}"` : `data-topic="${esc(featured.id)}"`}><div class="featured-photo"><img src="${esc(featured.image)}" alt=""><span class="featured-format">${game ? "4 вопроса" : "5 викторин"}</span></div><div class="featured-copy"><span class="featured-label">${game ? "Быстрая игра" : "Попробуйте эту тему"}</span><h2>${esc(featured.title)}</h2><span class="featured-action">${game ? "Сыграть сейчас" : "Посмотреть тему"} <span aria-hidden="true">↗</span></span></div></button>` : ""}</section><section class="browse-section" id="topic-gallery"><div class="browse-heading"><div><h2>${query ? "Вот что нашлось" : "Темы для новых викторин"}</h2><p class="browse-explainer">Выберите материал — из него можно собрать пять игр.</p></div><div class="search-wrap"><label class="sr-only" for="topic-search">Найти тему</label><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="topic-search" type="search" placeholder="Имя, фильм или событие" value="${esc(topicQuery)}" autocomplete="off"></div></div><div class="topic-filter-row"><div class="topic-filters" role="group" aria-label="Категории тем">${Object.entries(
+  return `<section class="page-head creator-head"><div><span class="eyebrow">Мастерская викторин</span><h1>Своя тема.<br><span>Своя игра.</span></h1><p>Выберите исходный материал, проверьте вопросы и отправьте готовую викторину друзьям.</p></div><button class="button secondary" data-view="catalog">Хочу просто играть ↗</button></section><section class="browse-section" id="topic-gallery"><div class="browse-heading"><div><h2>${query ? "Вот что нашлось" : "Темы для новых викторин"}</h2><p class="browse-explainer">Выберите материал — из него можно собрать пять игр.</p></div><div class="search-wrap"><label class="sr-only" for="topic-search">Найти тему</label><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="topic-search" type="search" placeholder="Имя, фильм или событие" value="${esc(topicQuery)}" autocomplete="off"></div></div><div class="topic-filter-row"><div class="topic-filters" role="group" aria-label="Категории тем">${Object.entries(
     categoryNames,
   )
     .filter(
@@ -246,7 +396,7 @@ function gamesView() {
   const p = activePack();
   if (!p) return libraryView();
   selectedPack = p.id;
-  return `<section class="games-head"><button class="text-button" data-view="library">← Все наборы</button><div class="page-head"><div><span class="eyebrow">Викторины по теме</span><h1>${esc(p.topic.title)}</h1><p>Нажмите «Играть» или «Попробовать», чтобы пройти квиз. «Редактировать» открывает вопросы и ответы.</p></div></div></section><div class="games-grid">${p.quizzes.map((q, i) => `<article class="game-card palette-${i % 4}"><div class="game-card-heading"><span class="game-format">${q.questions.some((x) => x.kind === "image") ? "Узнать по фото" : q.questions.every((x) => x.kind === "boolean") ? "Верно или нет" : "Выбор ответа"}</span>${badge(q)}</div><h2>${esc(q.title)}</h2><p>${esc(q.subtitle)}</p><span class="game-length">4 вопроса за игру</span><div class="game-card-actions"><button class="button primary" data-play-quiz="${esc(q.id)}">${q.status === "ready" ? "Играть" : "Попробовать"} <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg></button><button class="button secondary" data-edit-quiz="${esc(q.id)}">Редактировать</button></div>${q.status === "ready" ? '<span class="game-note">Проверена · можно отправлять друзьям</span>' : '<span class="game-note">Пробная игра. Перед отправкой проверьте вопросы.</span>'}</article>`).join("")}</div>`;
+  return `<section class="games-head"><button class="text-button" data-view="library">← Все наборы</button><div class="page-head"><div><span class="eyebrow">Викторины по теме</span><h1>${esc(p.topic.title)}</h1><p>Нажмите «Играть» или «Попробовать», чтобы пройти квиз. «Редактировать» открывает вопросы и ответы.</p></div></div></section><div class="games-grid">${p.quizzes.map((q, i) => `<article class="game-card palette-${i % 4}" data-open-quiz="${esc(q.id)}"><div class="game-card-heading"><span class="game-format">${q.questions.some((x) => x.kind === "image") ? "Узнать по фото" : q.questions.every((x) => x.kind === "boolean") ? "Верно или нет" : "Выбор ответа"}</span>${badge(q)}</div><h2><button class="quiz-title-button" data-open-quiz="${esc(q.id)}" aria-haspopup="dialog">${esc(q.title)}</button></h2><p>${esc(q.subtitle)}</p><span class="game-length">4 вопроса за игру</span><div class="game-card-actions"><button class="button primary" data-play-quiz="${esc(q.id)}">${q.status === "ready" ? "Играть" : "Попробовать"} <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg></button><button class="button secondary" data-edit-quiz="${esc(q.id)}">Редактировать</button><button class="button secondary" data-share-quiz="${esc(q.id)}">Поделиться</button></div>${q.status === "ready" ? '<span class="game-note">Проверена · можно отправлять друзьям</span>' : '<span class="game-note">Пробная игра. Перед отправкой проверьте вопросы.</span>'}</article>`).join("")}</div>`;
 }
 function studioView() {
   const p = activePack(),
@@ -271,7 +421,7 @@ function questionLabel(event) {
 }
 function adaptationView() {
   const a = state.adaptation,
-    results = state.results || [],
+    results = (state.results || []).filter((r) => r.mode !== "review"),
     correct = results.reduce((n, r) => n + r.score, 0),
     total = results.reduce((n, r) => n + r.total, 0),
     difficulty = levels[a.ability < 0.45 ? 1 : a.ability >= 0.75 ? 3 : 2];
@@ -302,9 +452,36 @@ function adaptationView() {
 }
 function player() {
   const s = session,
-    q = s.current;
-  const last = s.answers.at(-1);
-  return `<div class="player-shell"><header class="player-header">${guestQuiz ? `<span class="brand">${brand()}</span>` : `<a class="brand dark" href="#topics">${brand()}</a>`}${guestQuiz ? '<span class="guest-label">Игра по приглашению</span>' : `<button class="text-button" data-act="exit-play">${{ topics: "← На главную", games: "← К играм", studio: "← В редактор", adaptation: "← К результатам" }[playReturnView]}</button>`}</header><main class="player-main"><div class="eyebrow">${esc(q?.kind === "image" && !feedback ? s.title.split(" · ")[0] : s.title)}</div>${s.finished ? `<section class="result-screen"><div class="result-complete" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none"><path d="m12 24 8 8 16-17" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>${s.score === s.total ? "Все ответы верные!" : s.score >= s.total / 2 ? "Хороший результат!" : "Попробуем ещё раз?"}</h1><p class="score">${s.score}<span> / ${s.total}</span></p><p>Верных ответов · один балл за каждый правильный</p><div class="result-actions"><button class="button primary" data-act="play">Сыграть ещё раз</button>${guestQuiz ? "" : '<button class="button secondary" data-view="adaptation">Посмотреть результаты</button>'}</div><div class="result-breakdown">${s.answers.map((x, i) => `<details><summary><span>${x.answer.correct ? "✓" : "×"}</span> ${i + 1}. ${esc(x.question.prompt)}</summary><p>Ваш ответ: ${esc(x.question.options[x.answer.choice])}</p><p>Верный ответ: <b>${esc(x.question.options[x.question.correct])}</b></p>${link(x.question.evidence.url, "Проверить по источнику")}</details>`).join("")}</div></section>` : feedback && last ? `<section class="feedback-card"><div class="feedback-icon ${last.answer.correct ? "good" : "bad"}">${last.answer.correct ? "✓" : "×"}</div><h1>${last.answer.correct ? "Верно!" : "Не совсем"}</h1><p>Верный ответ: <strong>${esc(last.question.options[last.question.correct])}</strong></p><div class="evidence"><p>${esc(last.question.evidence.property)}: ${esc(last.question.evidence.value)}</p>${link(last.question.evidence.url, "Проверить источник")}</div><p class="adapt-hint">Дальше — ${levels[q.difficulty].toLowerCase()} вопрос.</p><button class="button primary wide" data-act="next">Следующий вопрос →</button></section>` : `<div class="play-progress"><span>ВОПРОС ${s.answers.length + 1} / ${s.total}</span><span>${levels[q.difficulty]} · ${q.kind === "image" ? "визуальный раунд" : q.kind === "boolean" ? "верю / не верю" : "один верный ответ"}</span></div><progress max="4" value="${s.answers.length}" aria-label="Прогресс прохождения"></progress><section class="play-question"><h1>${esc(q.prompt)}</h1>${q.image ? media(q.image, q.imageSource, true) : ""}<div class="play-options">${q.options.map((o, i) => `<button data-answer="${i}" ${q.image ? "disabled" : ""}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}<b>↗</b></button>`).join("")}</div><p class="fine-print">Выберите один ответ. После выбора покажем объяснение.</p></section>`}</main><footer>Квизли<span></span></footer></div>`;
+    q = s.current,
+    last = s.answers.at(-1),
+    review = s.mode === "review",
+    errors = s.answers.filter((x) => !x.answer.correct).length;
+  const back =
+    {
+      catalog: "← В каталог",
+      topics: "← К темам",
+      games: "← К играм",
+      studio: "← В редактор",
+      adaptation: "← К результатам",
+    }[playReturnView] || "← Назад";
+  let body = "";
+  if (s.finished) {
+    const headline = review
+      ? s.score === s.total
+        ? "С ошибками разобрались"
+        : "Попробуем закрепить?"
+      : s.score === s.total
+        ? "Чистая победа!"
+        : s.score >= s.total / 2
+          ? "Неплохой раунд!"
+          : "Есть что узнать";
+    body = `<section class="result-screen"><div class="result-complete" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none"><path d="m12 24 8 8 16-17" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>${headline}</h1><p class="score">${s.score}<span> / ${s.total}</span></p><p>${review ? "Правильных ответов при повторении · основная сложность не менялась" : "Верных ответов · один балл за правильный ответ"}</p><div class="result-actions">${errors ? `<button class="button primary" data-act="review">Разобрать ${errors} ${plural(errors, "ошибку", "ошибки", "ошибок")} ↺</button>` : !guestQuiz ? '<button class="button primary" data-view="catalog">Следующий квиз →</button>' : ""}${!review ? '<button class="button secondary" data-act="play">Сыграть ещё раз</button>' : ""}${guestQuiz && review ? '<button class="button secondary" data-act="play">К исходной викторине</button>' : ""}${!guestQuiz ? '<button class="text-button" data-view="adaptation">Мои результаты</button>' : ""}</div><div class="result-breakdown">${s.answers.map((x, i) => `<details><summary><span>${x.answer.correct ? "✓" : "×"}</span> ${i + 1}. ${esc(x.question.subject ? x.question.subject + " · " : "")}${esc(x.question.prompt)}</summary><p>Ваш ответ: ${esc(x.question.options[x.answer.choice])}</p><p>Верный ответ: <b>${esc(x.question.options[x.question.correct])}</b></p><p>${esc(x.question.evidence.property)}: ${esc(x.question.evidence.value)}</p>${link(x.question.evidence.url, "Проверить по источнику")}</details>`).join("")}</div></section>`;
+  } else if (feedback && last) {
+    body = `<section class="feedback-card"><div class="feedback-icon ${last.answer.correct ? "good" : "bad"}">${last.answer.correct ? "✓" : "×"}</div><h1>${last.answer.correct ? "Именно так!" : "Теперь знаете"}</h1><p>Верный ответ: <strong>${esc(last.question.options[last.question.correct])}</strong></p><div class="evidence"><span class="mini-label">Почему это верный ответ</span><p>${esc(last.question.evidence.property)}: ${esc(last.question.evidence.value)}</p>${link(last.question.evidence.url, "Проверить источник")}</div><p class="adapt-hint">${review ? "Закрепляем факты из предыдущих ошибок." : "Дальше — " + levels[q.difficulty].toLowerCase() + " вопрос."}</p><button class="button primary wide" data-act="next">Следующий вопрос →</button></section>`;
+  } else {
+    body = `<div class="play-progress"><span>${review ? "ПОВТОРЕНИЕ" : "ВОПРОС"} ${s.answers.length + 1} / ${s.total}</span><span>${review ? "Без влияния на сложность" : levels[q.difficulty] + " · " + (q.kind === "image" ? "узнать по фото" : q.kind === "boolean" ? "верно или нет" : "один верный ответ")}</span></div><progress max="${s.total}" value="${s.answers.length}" aria-label="Прогресс прохождения"></progress><section class="play-question">${q.subject && q.kind !== "image" ? `<span class="question-subject">${esc(q.subject)}</span>` : ""}<h1>${esc(q.prompt)}</h1>${q.image ? media(q.image, q.imageSource, true) : ""}<div class="play-options">${q.options.map((o, i) => `<button data-answer="${i}" ${q.image ? "disabled" : ""}><span>${String.fromCharCode(65 + i)}</span>${esc(o)}<b>↗</b></button>`).join("")}</div><p class="fine-print">${review ? "Вспомните факт. После выбора можно ещё раз проверить источник." : "Выберите один ответ. Объяснение появится после выбора."}</p></section>`;
+  }
+  return `<div class="player-shell"><header class="player-header">${guestQuiz ? `<span class="brand">${brand()}</span>` : `<a class="brand dark" href="#catalog">${brand()}</a>`}<div class="player-header-actions">${window.quizliTheme.button()}${guestQuiz ? '<span class="guest-label">Игра по приглашению</span>' : `<button class="text-button" data-act="exit-play">${back}</button>`}</div></header><main class="player-main ${review ? "practice-player" : ""}"><div class="eyebrow">${esc(review ? "Работа над ошибками" : q?.kind === "image" && !feedback ? s.title.split(" · ")[0] : s.title)}</div>${body}</main><footer>Квизли · из любопытства</footer></div>`;
 }
 let previousFrame = null;
 function render() {
@@ -314,6 +491,7 @@ function render() {
     : shell(
         (
           {
+            catalog: catalogView,
             topics: topicsView,
             library: libraryView,
             games: gamesView,
@@ -329,6 +507,9 @@ function render() {
     question: selectedQuestion,
     category: topicCategory,
     query: topicQuery,
+    catalogTopic,
+    catalogCategory,
+    catalogSource,
     topic: selectedTopic,
     step: session
       ? session.id + ":" + session.answers.length + ":" + feedback
@@ -339,6 +520,14 @@ function render() {
   let motion = "";
   if (!prev || prev.view !== frame.view || prev.pack !== frame.pack)
     motion = "page";
+  else if (view === "catalog" && prev.catalogTopic !== frame.catalogTopic)
+    motion = "page";
+  else if (
+    view === "catalog" &&
+    (prev.catalogCategory !== frame.catalogCategory ||
+      prev.catalogSource !== frame.catalogSource)
+  )
+    motion = "filter";
   else if (playing && prev.step !== frame.step) motion = "play";
   else if (view === "studio" && prev.quiz !== frame.quiz) motion = "quiz";
   else if (
@@ -346,7 +535,10 @@ function render() {
     (prev.question !== frame.question || prev.mobile !== frame.mobile)
   )
     motion = "question";
-  else if (view === "topics" && prev.category !== frame.category)
+  else if (
+    (view === "topics" && prev.category !== frame.category) ||
+    (view === "catalog" && prev.catalogTopic !== frame.catalogTopic)
+  )
     motion = "filter";
   else if (
     view === "topics" &&
@@ -357,6 +549,35 @@ function render() {
   const app = $("#app");
   app.dataset.motion = motion;
   app.innerHTML = content;
+  if (
+    motionOrigin &&
+    playing &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    app.dataset.motion = "launch";
+    const target = app.querySelector(".player-main"),
+      from = motionOrigin;
+    const to = target.getBoundingClientRect();
+    const dx = Math.max(
+      -180,
+      Math.min(180, from.x + from.width / 2 - to.x - to.width / 2),
+    );
+    target.animate(
+      [
+        {
+          transform: `perspective(1000px) translate(${dx}px,45px) rotateY(-9deg) rotateZ(-2deg) scale(.86)`,
+          opacity: 0.15,
+        },
+        {
+          transform:
+            "perspective(1000px) translate(0,0) rotateY(0) rotateZ(0) scale(1)",
+          opacity: 1,
+        },
+      ],
+      { duration: 470, easing: "cubic-bezier(.16,.8,.22,1)" },
+    );
+  }
+  motionOrigin = null;
   previousFrame = frame;
   const sourceDialog = document.getElementById("topic-dialog");
   if (sourceDialog) {
@@ -408,7 +629,7 @@ async function run(label, fn) {
 }
 $("#app").addEventListener("click", async (e) => {
   const sectionLink = e.target.closest(
-    'a[href="#topic-gallery"],a[href="#main-content"]',
+    'a[href="#topic-gallery"],a[href="#ready-games"],a[href="#main-content"]',
   );
   if (sectionLink) {
     e.preventDefault();
@@ -419,14 +640,60 @@ $("#app").addEventListener("click", async (e) => {
     if (target?.id === "main-content") target.focus({ preventScroll: true });
     return;
   }
-  const home = e.target.closest('a[href="#topics"]');
+  const home = e.target.closest('a[href="#catalog"]');
   if (home) {
     e.preventDefault();
-    navigate("topics");
+    navigate("catalog");
     return;
   }
   const el = e.target.closest("button");
-  if (!el || busy) return;
+  if (busy) return;
+  if (!el) {
+    if (!e.target.closest("a,input,textarea,summary,details")) {
+      const card = e.target.closest("article[data-open-quiz]");
+      if (card) showQuizDialog(card.dataset.openQuiz);
+    }
+    return;
+  }
+  if (el.dataset.openQuiz || el.dataset.shareQuiz) {
+    showQuizDialog(el.dataset.openQuiz || el.dataset.shareQuiz);
+    return;
+  }
+  if (el.dataset.copyQuiz) {
+    const status = document.getElementById("quiz-copy-status");
+    try {
+      await navigator.clipboard.writeText(quizURL(el.dataset.copyQuiz));
+      el.textContent = "Скопировано";
+      if (status) status.textContent = "Ссылка скопирована.";
+    } catch {
+      const input = document.getElementById("share-quiz-url");
+      input?.focus();
+      input?.select();
+      if (status)
+        status.textContent =
+          "Не удалось скопировать автоматически. Скопируйте выделенную ссылку.";
+    }
+    return;
+  }
+  if (el.dataset.downloadQuiz) {
+    const id = el.dataset.downloadQuiz;
+    document.getElementById("quiz-dialog")?.close();
+    await run("Готовим файл игры", () => downloadQuiz(id));
+    return;
+  }
+  if (el.dataset.catalogCategory) {
+    catalogCategory = el.dataset.catalogCategory;
+    render();
+    document
+      .querySelector(`[data-catalog-category="${catalogCategory}"]`)
+      ?.focus({ preventScroll: true });
+    return;
+  }
+  if (el.dataset.catalogSource) {
+    catalogSource = el.dataset.catalogSource;
+    render();
+    return;
+  }
   if (el.dataset.view) {
     navigate(el.dataset.view);
     return;
@@ -458,20 +725,41 @@ $("#app").addEventListener("click", async (e) => {
   }
   if (el.dataset.editQuiz) {
     if (!leaveEditor()) return;
+    document.getElementById("quiz-dialog")?.close();
     selectedQuiz = el.dataset.editQuiz;
+    const owner = state.packs.find((p) =>
+      p.quizzes.some((q) => q.id === selectedQuiz),
+    );
+    if (owner) {
+      selectedPack = owner.id;
+      localStorage.setItem("pack", selectedPack);
+    }
     selectedQuestion = "";
     mobileQuestionOpen = false;
     localStorage.setItem("quiz", selectedQuiz);
     navigate("studio");
     return;
   }
+  if (el.dataset.catalogTopic) {
+    catalogTopic =
+      el.dataset.catalogTopic === "all" ? "" : el.dataset.catalogTopic;
+    catalogSource = "";
+    location.hash = catalogTopic ? "catalog/" + catalogTopic : "catalog";
+    render();
+    window.scrollTo(0, 0);
+    return;
+  }
   if (el.dataset.playQuiz) {
     if (!leaveEditor()) return;
-    playReturnView = view === "games" ? "games" : "topics";
+    playReturnView = view === "games" ? "games" : "catalog";
+    motionOrigin = (el.closest("article") || el)
+      .getBoundingClientRect()
+      .toJSON();
     sessionStorage.setItem("playReturn", playReturnView);
+    document.getElementById("quiz-dialog")?.close();
     await run("Открываем быструю игру", async () => {
       selectedQuiz = el.dataset.playQuiz;
-      const pack = state.packs.find((p) =>
+      const pack = allPacks().find((p) =>
         p.quizzes.some((q) => q.id === selectedQuiz),
       );
       if (!pack) throw new Error("Не удалось найти викторину");
@@ -538,6 +826,37 @@ $("#app").addEventListener("click", async (e) => {
     return;
   }
   const act = el.dataset.act;
+  if (act === "close-quiz") {
+    document.getElementById("quiz-dialog")?.close();
+    return;
+  }
+  if (act === "clear-catalog") {
+    catalogQuery = "";
+    catalogCategory = "all";
+    render();
+    document.getElementById("catalog-search")?.focus();
+    return;
+  }
+  if (act === "practice" || act === "review") {
+    if (!leaveEditor()) return;
+    const path =
+      act === "review" ? `sessions/${session.id}/review` : "practice/start";
+    playReturnView = guestQuiz ? "studio" : "catalog";
+    sessionStorage.setItem("playReturn", playReturnView);
+    motionOrigin = (el.closest("section") || el)
+      .getBoundingClientRect()
+      .toJSON();
+    await run("Собираем вопросы для повторения", async () => {
+      session = await api(path, "POST", {});
+      sessionStorage.setItem("session", session.id);
+      feedback = false;
+      view = "play";
+      if (!guestQuiz) location.hash = view;
+      render();
+      window.scrollTo(0, 0);
+    });
+    return;
+  }
   if (act === "close-source") {
     closeTopicSource();
     return;
@@ -565,34 +884,11 @@ $("#app").addEventListener("click", async (e) => {
   if (["play", "ready", "share", "export"].includes(act) && !leaveEditor())
     return;
   if (act === "share") {
-    try {
-      await navigator.clipboard.writeText(
-        location.origin + "/#quiz/" + selectedQuiz,
-      );
-      toast("Ссылка скопирована. По ней открывается только игра.");
-    } catch {
-      toast("Не удалось скопировать ссылку. Попробуйте скачать игру.", true);
-    }
+    showQuizDialog(selectedQuiz);
     return;
   }
   if (act === "export") {
-    await run("Готовим файл игры", async () => {
-      const r = await fetch(`/api/quizzes/${selectedQuiz}/export`);
-      if (!r.ok) {
-        const x = await r.json();
-        throw new Error(x.error);
-      }
-      const blob = await r.blob(),
-        url = URL.createObjectURL(blob),
-        a = document.createElement("a");
-      a.href = url;
-      a.download = "quizli-game.html";
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast("Игра скачана. Откройте HTML-файл в браузере.");
-    });
+    await run("Готовим файл игры", () => downloadQuiz(selectedQuiz));
     return;
   }
 
@@ -614,8 +910,7 @@ $("#app").addEventListener("click", async (e) => {
   }
   if (act === "exit-play") {
     session = null;
-    sessionStorage.removeItem("session");
-    navigate(playReturnView);
+    navigate(playReturnView, { keepCatalog: true });
     return;
   }
   if (act === "refresh") {
@@ -665,7 +960,11 @@ $("#app").addEventListener("click", async (e) => {
         playReturnView = "studio";
         sessionStorage.setItem("playReturn", playReturnView);
       }
-      const q = guestQuiz ? { id: guestQuiz } : activeQuiz(activePack());
+      const q = guestQuiz
+        ? { id: guestQuiz }
+        : view === "play" && session?.mode !== "review"
+          ? { id: session.quizId }
+          : activeQuiz(activePack());
       if (!q) throw new Error("Сначала создайте викторины");
       session = await api(`quizzes/${q.id}/start`, "POST", {});
       sessionStorage.setItem("session", session.id);
@@ -725,6 +1024,15 @@ $("#app").addEventListener(
   true,
 );
 $("#app").addEventListener("input", (e) => {
+  if (e.target.id === "catalog-search") {
+    const pos = e.target.selectionStart;
+    catalogQuery = e.target.value;
+    render();
+    const input = document.getElementById("catalog-search");
+    input?.focus();
+    if (input && pos !== null) input.setSelectionRange(pos, pos);
+    return;
+  }
   if (e.target.id === "topic-search") {
     const pos = e.target.selectionStart;
     topicQuery = e.target.value;
@@ -749,16 +1057,49 @@ window.addEventListener("beforeunload", (e) => {
     e.returnValue = "";
   }
 });
-window.addEventListener("hashchange", () => {
-  const v = location.hash.slice(1) || "topics";
-  if (v !== view) {
+window.addEventListener("hashchange", async () => {
+  const raw = location.hash.slice(1) || "catalog",
+    v = raw.startsWith("catalog/") ? "catalog" : raw;
+  const nextTopic =
+    v === "catalog"
+      ? raw.startsWith("catalog/")
+        ? raw.slice(8)
+        : ""
+      : catalogTopic;
+  if (v !== view || nextTopic !== catalogTopic) {
     if (dirty) {
       history.replaceState(null, "", "#" + view);
       showLeaveDialog();
       return;
     }
+    if (v === "play" && !session) {
+      const id = sessionStorage.getItem("session"),
+        targetHash = location.hash;
+      if (id) {
+        try {
+          const restored = await api("sessions/" + id);
+          if (location.hash !== targetHash) return;
+          session = restored;
+          feedback = false;
+        } catch {
+          view = "catalog";
+          catalogTopic = "";
+          history.replaceState(null, "", "#catalog");
+          render();
+          return;
+        }
+      } else {
+        view = "catalog";
+        catalogTopic = "";
+        history.replaceState(null, "", "#catalog");
+        render();
+        return;
+      }
+    }
+    if (v === "catalog") catalogTopic = nextTopic;
     view = v;
     render();
+    window.scrollTo(0, 0);
   }
 });
 (async () => {

@@ -48,6 +48,44 @@ func decode(w http.ResponseWriter, r *http.Request, v any) error {
 }
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/catalog", func(w http.ResponseWriter, r *http.Request) {
+		v, err := catalogSummary()
+		if err != nil {
+			fail(w, 500, "catalog", err)
+			return
+		}
+		respond(w, 200, v)
+	})
+	mux.HandleFunc("POST /api/practice/start", func(w http.ResponseWriter, r *http.Request) {
+		var id string
+		err := a.store.transaction(func(st *State) error {
+			var err error
+			id, err = startPractice(st, practiceQuestions(st), "")
+			return err
+		})
+		if err != nil {
+			fail(w, 400, "practice", err)
+			return
+		}
+		a.sessionView(w, id)
+	})
+	mux.HandleFunc("POST /api/sessions/{id}/review", func(w http.ResponseWriter, r *http.Request) {
+		var id string
+		err := a.store.transaction(func(st *State) error {
+			s := st.Sessions[r.PathValue("id")]
+			if s == nil || !s.Finished {
+				return errors.New("сначала завершите игру")
+			}
+			var err error
+			id, err = startPractice(st, sessionMistakes(s), s.ID)
+			return err
+		})
+		if err != nil {
+			fail(w, 400, "practice", err)
+			return
+		}
+		a.sessionView(w, id)
+	})
 	mux.HandleFunc("GET /api/quizzes/{id}/export", a.exportQuiz)
 	mux.HandleFunc("GET /api/quizzes/{id}/preview", a.previewQuiz)
 	mux.HandleFunc("GET /api/state", func(w http.ResponseWriter, r *http.Request) {
@@ -64,7 +102,7 @@ func (a *App) routes() http.Handler {
 					score++
 				}
 			}
-			results = append(results, map[string]any{"id": session.ID, "title": session.Title, "score": score, "total": len(session.Answers)})
+			results = append(results, map[string]any{"id": session.ID, "title": session.Title, "score": score, "total": len(session.Answers), "quizId": session.QuizID, "mode": session.Mode, "parentId": session.ParentID})
 		}
 		sort.Slice(results, func(i, j int) bool { return results[i]["id"].(string) > results[j]["id"].(string) })
 		respond(w, 200, struct {
@@ -72,7 +110,8 @@ func (a *App) routes() http.Handler {
 			Packs      []Pack           `json:"packs"`
 			Adaptation Adaptation       `json:"adaptation"`
 			Results    []map[string]any `json:"results"`
-		}{a.store.state.Topics, a.store.state.Packs, a.store.state.Adaptation, results})
+			Mistakes   int              `json:"mistakes"`
+		}{a.store.state.Topics, a.store.state.Packs, a.store.state.Adaptation, results, len(a.store.state.Mistakes)})
 	})
 	mux.HandleFunc("POST /api/topics/refresh", func(w http.ResponseWriter, r *http.Request) {
 		var in struct {
@@ -211,6 +250,10 @@ func (a *App) routes() http.Handler {
 		var id string
 		err := a.store.transaction(func(st *State) error {
 			q, err := findQuiz(st, r.PathValue("id"))
+			catalogTitle := ""
+			if err != nil {
+				q, catalogTitle, err = catalogQuiz(r.PathValue("id"))
+			}
 			if err != nil {
 				return err
 			}
@@ -220,7 +263,7 @@ func (a *App) routes() http.Handler {
 			copyJSON, _ := json.Marshal(q.Questions)
 			var bank []Question
 			_ = json.Unmarshal(copyJSON, &bank)
-			topicTitle := ""
+			topicTitle := catalogTitle
 			for _, p := range st.Packs {
 				for _, quiz := range p.Quizzes {
 					if quiz.ID == q.ID {
@@ -287,18 +330,21 @@ func (a *App) routes() http.Handler {
 			}
 			correct := in.Choice == q.Correct
 			s.Answers = append(s.Answers, Answer{q.ID, in.Choice, correct})
-			before := st.Adaptation.Ability
-			signal := 0.
-			if correct {
-				signal = 1
+			recordMistake(st, s, q, correct)
+			if s.Mode != "review" {
+				before := st.Adaptation.Ability
+				signal := 0.
+				if correct {
+					signal = 1
+				}
+				st.Adaptation.Ability = .75*before + .25*signal
+				st.Adaptation.Count++
+				st.Adaptation.Events = append(st.Adaptation.Events, Event{now(), s.QuizID, q.ID, correct, before, st.Adaptation.Ability, target(st.Adaptation.Ability)})
+				if len(st.Adaptation.Events) > 100 {
+					st.Adaptation.Events = st.Adaptation.Events[1:]
+				}
 			}
-			st.Adaptation.Ability = .75*before + .25*signal
-			st.Adaptation.Count++
-			st.Adaptation.Events = append(st.Adaptation.Events, Event{now(), s.QuizID, q.ID, correct, before, st.Adaptation.Ability, target(st.Adaptation.Ability)})
-			if len(st.Adaptation.Events) > 100 {
-				st.Adaptation.Events = st.Adaptation.Events[1:]
-			}
-			if len(s.Answers) >= 4 {
+			if len(s.Answers) >= sessionGoal(s) {
 				s.Finished = true
 			} else {
 				s.Order = append(s.Order, chooseNext(s, st.Adaptation.Ability))
@@ -359,11 +405,15 @@ func (a *App) sessionView(w http.ResponseWriter, id string) {
 	if !s.Finished {
 		for _, q := range s.Bank {
 			if q.ID == s.Order[len(s.Order)-1] {
-				current = map[string]any{"id": q.ID, "prompt": q.Prompt, "options": q.Options, "kind": q.Kind, "difficulty": q.Difficulty, "image": q.Image, "imageSource": q.ImageSource}
+				subject := q.Subject
+				if q.Kind == "image" {
+					subject = ""
+				}
+				current = map[string]any{"id": q.ID, "prompt": q.Prompt, "options": q.Options, "kind": q.Kind, "difficulty": q.Difficulty, "image": q.Image, "imageSource": q.ImageSource, "subject": subject}
 			}
 		}
 	}
-	respond(w, 200, map[string]any{"id": s.ID, "quizId": s.QuizID, "title": s.Title, "version": s.Version, "finished": s.Finished, "score": score, "total": 4, "current": current, "answers": answers, "ability": a.store.state.Adaptation.Ability, "target": target(a.store.state.Adaptation.Ability)})
+	respond(w, 200, map[string]any{"id": s.ID, "quizId": s.QuizID, "title": s.Title, "version": s.Version, "finished": s.Finished, "score": score, "total": sessionGoal(s), "mode": s.Mode, "parentId": s.ParentID, "current": current, "answers": answers, "ability": a.store.state.Adaptation.Ability, "target": target(a.store.state.Adaptation.Ability)})
 }
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8080", "listen address")

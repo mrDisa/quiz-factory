@@ -34,6 +34,7 @@ type Evidence struct {
 	Retrieved string `json:"retrieved"`
 }
 type Question struct {
+	Subject     string   `json:"subject,omitempty"`
 	ID          string   `json:"id"`
 	Prompt      string   `json:"prompt"`
 	Options     []string `json:"options"`
@@ -79,6 +80,9 @@ type Answer struct {
 	Correct    bool   `json:"correct"`
 }
 type Session struct {
+	Mode     string     `json:"mode,omitempty"`
+	ParentID string     `json:"parentId,omitempty"`
+	Goal     int        `json:"goal,omitempty"`
 	ID       string     `json:"id"`
 	QuizID   string     `json:"quizId"`
 	Title    string     `json:"title"`
@@ -89,6 +93,7 @@ type Session struct {
 	Finished bool       `json:"finished"`
 }
 type State struct {
+	Mistakes   map[string]Question `json:"mistakes"`
 	Topics     []Topic             `json:"topics"`
 	Packs      []Pack              `json:"packs"`
 	Sessions   map[string]*Session `json:"sessions"`
@@ -115,6 +120,7 @@ func newStore(path string) (*Store, error) {
 	if s.state.Sessions == nil {
 		s.state.Sessions = map[string]*Session{}
 	}
+	migratePractice(&s.state)
 	return s, nil
 }
 
@@ -124,7 +130,9 @@ func (s *Store) transaction(fn func(*State) error) error {
 	defer s.mu.Unlock()
 	backup, _ := json.Marshal(s.state)
 	if err := fn(&s.state); err != nil {
-		_ = json.Unmarshal(backup, &s.state)
+		var restored State
+		_ = json.Unmarshal(backup, &restored)
+		s.state = restored
 		return err
 	}
 	b, err := json.MarshalIndent(s.state, "", "  ")
@@ -152,7 +160,9 @@ func (s *Store) transaction(fn func(*State) error) error {
 		}
 	}
 	if err != nil {
-		_ = json.Unmarshal(backup, &s.state)
+		var restored State
+		_ = json.Unmarshal(backup, &restored)
+		s.state = restored
 		return fmt.Errorf("не удалось сохранить: %w", err)
 	}
 	return nil
