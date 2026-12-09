@@ -1,5 +1,13 @@
 /* Tactile controls; movement follows focus, selection and completed actions. */
 .app-header {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  height: 76px;
+  padding-inline: max(
+    clamp(20px, 4vw, 64px),
+    calc((100% - 1600px) / 2 + clamp(20px, 4vw, 64px))
+  );
   position: sticky;
   top: 0;
   z-index: 40;
@@ -694,6 +702,9 @@
   }
 }
 @media (max-width: 1099px) {
+  .app-header {
+    height: 72px;
+  }
   .app-header nav button {
     padding: 9px;
     gap: 5px;
@@ -712,6 +723,10 @@
   }
 }
 @media (max-width: 699px) {
+  .app-header {
+    height: 64px;
+    padding-inline: 20px;
+  }
   .app-header nav {
     position: fixed;
     bottom: 0;
