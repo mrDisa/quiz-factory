@@ -106,6 +106,8 @@ func imagePage(s Summary) string {
 	host := "commons.wikimedia.org"
 	if strings.Contains(u.Path, "/wikipedia/en/") {
 		host = "en.wikipedia.org"
+	} else if strings.Contains(u.Path, "/wikipedia/ru/") {
+		host = "ru.wikipedia.org"
 	}
 	return "https://" + host + "/wiki/File:" + filename
 }

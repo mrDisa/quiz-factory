@@ -171,3 +171,11 @@ func TestArticleImportBoundariesAndPopularity(t *testing.T) {
 		t.Fatal("article lost after refresh/restart")
 	}
 }
+
+func TestImportedRussianImageSource(t *testing.T) {
+	var summary Summary
+	summary.OriginalImage.Source = "https://upload.wikimedia.org/wikipedia/ru/1/11/Poster.jpg"
+	if got := imagePage(summary); got != "https://ru.wikipedia.org/wiki/File:Poster.jpg" {
+		t.Fatal(got)
+	}
+}
