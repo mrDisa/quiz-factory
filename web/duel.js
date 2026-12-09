@@ -6,11 +6,14 @@ const madeChallenges = new Map();
 function duelURL(id) {
   return location.origin + "/#duel/" + encodeURIComponent(id);
 }
-function arenaHero() {
+function catalogMasthead() {
   const game = quickGame();
-  if (!game)
-    return '<section class="arena-intro"><h1>Во что сыграем?</h1></section>';
-  return `<section class="arena-intro"><div class="arena-title"><span class="arena-label">Твоя игровая</span><h1>Знаешь сам?<br>Проверь друга.</h1><p>Пройди короткий квиз и брось вызов.<br>Те же вопросы. Сравнение ответов. Кто кого?</p><div class="arena-actions"><button class="button primary" data-duel-seed="${esc(game.q.id)}">Начать дуэль <span aria-hidden="true">↗</span></button><button class="text-button" data-play-quiz="${esc(game.q.id)}">Сыграть соло</button></div><span class="arena-footnote">Сначала твой раунд, затем — приглашение другу.</span></div><div class="match-ticket"><div class="ticket-top"><span>ВЫЗОВ ДРУГУ</span><span class="ticket-live">Без регистрации</span></div><div class="ticket-score" aria-label="Сначала ваш результат, затем результат друга"><div><span>ТЫ</span><strong>—</strong></div><span class="ticket-versus" aria-hidden="true">:</span><div><span>ДРУГ</span><strong>?</strong></div></div><div class="ticket-bottom"><img src="${esc(game.p.topic.image)}" alt=""><div><strong>${esc(game.p.topic.title)}</strong><span>${esc(game.q.title)} · 4 вопроса</span></div><span class="ticket-arrow" aria-hidden="true">↗</span></div></div></section>`;
+  return `<section class="catalog-masthead"><div><h1>Сыграем<span>?</span></h1></div>${game ? `<button class="instant-play" data-play-quiz="${esc(game.q.id)}"><span class="instant-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="m9 5 11 7-11 7Z"/></svg></span><span><small>Быстрая игра · 4 вопроса</small><strong>${esc(game.p.topic.title)}</strong></span><span aria-hidden="true">↗</span></button>` : ""}</section>`;
+}
+function topicPoster(p, completed, index) {
+  const words = p.topic.title.split(" "),
+    last = words.pop();
+  return `<button class="person-card topic-poster" data-catalog-topic="${esc(p.topic.id)}" aria-label="${esc(p.topic.title)} — выбрать квиз"><div class="poster-image"><img src="${esc(p.topic.image)}" alt="" loading="${index < 3 ? "eager" : "lazy"}"></div><div class="poster-shade"></div><div class="poster-top"><span>${esc(categoryNames[topicGroup(p.topic)])}</span><span>${p.catalog ? "Готовая подборка" : "Мой набор"}</span></div><div class="poster-body"><h3>${words.length ? `<span>${esc(words.join(" "))}</span>` : ""}<span>${esc(last)}</span></h3><div class="poster-bottom"><span>${p.quizzes.length} ${plural(p.quizzes.length, "квиз", "квиза", "квизов")}${completed ? ` · ${completed} пройдено` : ""}</span><span class="poster-open" aria-hidden="true">↗</span></div></div><span class="poster-hint" aria-hidden="true">Выбрать квиз</span></button>`;
 }
 function challengeComposer(s) {
   const q = (state ? allPacks() : catalogPacks)

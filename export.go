@@ -54,6 +54,7 @@ func (a *App) exportQuiz(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) writeExport(w http.ResponseWriter, copyQuiz Quiz, topicTitle string, challenge map[string]any) {
+	copyQuiz.Title = strings.ReplaceAll(copyQuiz.Title, "Визуальная память", "По фотографии")
 	var allCredits []map[string]string
 	_ = readFixture("media-credits.json", &allCredits)
 	credits := []map[string]string{}
